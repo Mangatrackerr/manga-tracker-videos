@@ -121,3 +121,6 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
   (aldea, tribunal, planeta/planeta_rojo, desvan, kiosco, nevada/nevada_alba, gimnasio, aula/aula_tarde; `EC4.instalar4()`).
   Voz: "Ash" a secas lo entiende Whisper como "hasta" → usar "Ash Kétchum"; "One Punch Man" → "El manga Wan Panch Man" (sin contexto sale "Juan").
   Programados 28/11 14:30 (shojo_chicos, app) y 21:00 (conan_nombre, contenido).
+- 30/11/2026: revisión semanal (`revisiones/2026-11-30.md`). TikTok 705 visitas/vídeo (+54 %), Instagram 906 (+15 %), pero ningún vídeo rompe y casi no hay comentarios.
+  Cambios para el próximo lote: más voz de chico (rinde más en IG), 2–3 temas "explicativos útiles" que se guarden (lo que más guardados/compartidos trae), nada de cierres
+  "¿A o B? Solo uno" con personajes. Programados 01/12 14:30 (namek_cinco_minutos, contenido) y 21:00 (lista_pendientes, app). Quedan 4 temas: el próximo lote toca mañana.
