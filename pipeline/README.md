@@ -157,3 +157,19 @@ Igual que "todo animado" pero en cada vídeo cambian personaje, escenario y anim
   botón SALTAR INTRO con dedo, cartel FIN que cae, créditos, ruleta de edad).
 - Clips de `procesadas/grabacion_2026-11-02.mp4` sin pantallas de carga: manga 72.0–74.6 (pestaña Manga 0.46/0.165) · mis listas 105.0–107.4 (0.40/0.35) ·
   inicio 19.5–24 (Recomendaciones para ti 0.28/0.795) · perfil fijo 129.5 → Abandonado 0.80/0.515.
+
+
+## Estilo 3D (01/12/2026 — le encanta a Xavi)
+Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `npm install three@0.160.0`) renderizada fotograma a fotograma en Chromium headless
+(`--use-angle=swiftshader`, ~0,5 s/fotograma a 1080x1920). Encima, la capa 2D del motor de siempre (textos, subtítulos, móvil con la app, cierre con logo).
+- Pasos por vídeo: `python3 pipeline/satira/v3d.py <nombre> voz` (voz st5 cacheada en `build/v3d/vcache` + `timeline.json`) →
+  `node pipeline/satira/v3d/render.js <nombre>` (fotogramas en `build/v3d/<nombre>/frames`) → `python3 pipeline/satira/v3d.py <nombre> render`
+  (sale `videos/2026-12-01d3_<nombre>_chico.mp4`). Prueba rápida de cámara: `node pipeline/satira/v3d/render.js <nombre> 0 99999 24` (1 de cada 24).
+- Guion (`v3d_videos.py`): líneas (pantalla, voz), capa 2D por escena (`big`/`pill`/`stamp`/`count`, textos a partir de y=560 porque arriba van los subtítulos;
+  no repetir en 2D lo que ya pone un cartel 3D), clip de la app y pregunta final. La penúltima línea es la de la app; la última, la pregunta.
+- Escena (`v3d/scene_<nombre>.js`): `V3D.run(L => {...; return {update(t), keys:[[t,[pos],[mira]],...], orbit, shake, fov}})`; tiempos de escena en `L.S[i]`
+  (`s0`, `line`, `ldur`). Ayudas en `lib3d.js`: persona low-poly (`L.person`, `L.walk`), texturas de texto (`L.label`), degradados, etc.
+- Ojo: la cámara no debe atravesar objetos (usa varios fotogramas clave siguiendo el camino), los carteles de doble cara salen en espejo por detrás
+  (usa dos planos), y las luces puntuales/foco de three r160 necesitan intensidades altas (cientos).
+- Voz: "isekái" lo entiende Whisper como "y se cae" → "el isekai"; "manhwa"/"manhua" salen ambos como "manjua" (normal).
+- Primera prueba: `prueba3d_torre.py` + `torre3d/` (la torre de tu manga).

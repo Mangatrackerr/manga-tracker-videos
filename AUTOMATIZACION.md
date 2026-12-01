@@ -32,6 +32,12 @@ Instrucciones para la tarea programada (se ejecuta cada día a las 07:54 hora de
    Comprueba SIEMPRE la voz transcribiendo el audio final con Whisper (modelo `sherpa-onnx-whisper-small` de los releases de k2-fsa en GitHub,
    Hugging Face está bloqueado) y corrige lo que se entienda mal antes de publicar.
 
+10. **ESTILO 3D (pedido por Xavi el 01/12/2026: "me encanta")**: vídeos con escena 3D real (three.js renderizado con Chromium headless) + capa 2D,
+   voz de chico (`st5`), gancho en el segundo 0 y la app al final (móvil con la app + logo + "Gratis en Play Store"). Motor: `pipeline/satira/v3d.py`
+   (guiones en `v3d_videos.py`, escenas en `pipeline/satira/v3d/scene_<nombre>.js`, base común `v3d/lib3d.js`). Cada vídeo, un escenario 3D distinto.
+   Lote 2026-12-01d3 (11 vídeos, todos "app") programado del 03/12 14:30 al 08/12 14:30, por delante de los lotes 27z y 01a.
+   Mientras Xavi no diga otra cosa, los vídeos 3D llevan todos la app (su petición del 01/12), así que la alternancia contenido/app no se aplica a ellos.
+
 ## 0. Preparación
 1. Clona el repo `Mangatrackerr/manga-tracker-videos` (si no está ya) y trabaja en él.
 2. Lee `pipeline/README.md`: estilo, voces, música, subtítulos, cierre.
@@ -131,3 +137,7 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
   (imprenta, videoclub, guarida/guarida_luz, salon_nav, bosque/bosque_lluvia, festival, retro, faro; `EC5.instalar5()`).
   Voz: "Di un opening" lo entiende Whisper como "Y un opening" → "Dime… un ópening". Clips: manga 72.0–74.6 (a partir de 75 sale la carga de Manhwa),
   mis listas 105.0–107.4 (en 107.5 entra una lista cargando). Programados 02/12 14:30 (estreno_no_te_enteraste, app) y 21:00 (ash_25_anos, contenido).
+- 01/12/2026 (Xavi en directo): le encantó la prueba 3D ("la torre de tu manga") y pidió 10 más, todos con escenario distinto, voz de chico, gancho y la app al final.
+  Lote 2026-12-01d3 (estilo `3d`, motor `v3d.py`): torre_manga, gacha, laberinto, montana, isla, ascensor, reloj_arena, sistema_solar, ring_amigos, tetris_semana, tesoro.
+  Cada uno revisado con Whisper y tira de fotogramas. Programados en Metricool del 03/12 14:30 al 08/12 14:30 (ya marcados en estado.json).
+  Lo siguiente en la cola: lo que quedaba de 27z (one_punch_webcomic, nota_baja) y el lote 01a.
