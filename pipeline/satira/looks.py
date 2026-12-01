@@ -127,4 +127,37 @@ LOOKS = {
  "yuto": dict(skin=(246, 212, 182), hair=(30, 40, 90), hair_l=(70, 84, 140), hair_style="short", glasses=(40, 40, 50),
               top="uniform", top_c=(60, 64, 76), top_d=(44, 48, 58), top_l=(90, 94, 108), inner=(250, 250, 255),
               bottom="jeans", bottom_c=(110, 112, 124), shoe=(50, 36, 30), sole=(24, 18, 14)),
+ # --- lote 2026-12-01a ---
+ # impresor: pelo corto pelirrojo, camiseta blanca, delantal azul, vaqueros
+ "haru": dict(skin=(246, 210, 180), hair=(200, 80, 40), hair_l=(240, 130, 80), hair_style="short", apron=(50, 90, 160),
+              top="tee", top_c=(245, 245, 245), top_d=(215, 215, 220), top_l=(255, 255, 255), inner=(245, 245, 245),
+              bottom="jeans", bottom_c=(60, 70, 100), shoe=(60, 40, 30), sole=(30, 20, 14), blush=(240, 150, 130)),
+ # chica del videoclub: media melena morada, chaqueta vaquera, falda negra
+ "saki": dict(skin=(246, 214, 190), hair=(110, 60, 160), hair_l=(160, 110, 210), hair_style="bob", lashes=True, iris=(90, 60, 130),
+              top="jacket", top_c=(80, 120, 180), top_d=(60, 96, 150), top_l=(120, 160, 210), inner=(250, 230, 90),
+              bottom="skirt", bottom_c=(34, 30, 40), socks=(250, 250, 250), shoe=(200, 40, 60), sole=(120, 20, 30)),
+ # fan de los villanos: pelo de punta negro, chaqueta negra y roja, chándal gris oscuro
+ "daichi": dict(skin=(222, 180, 144), hair=(20, 18, 26), hair_l=(70, 60, 90), hair_style="spiky",
+                top="jacket", top_c=(30, 28, 36), top_d=(16, 14, 20), top_l=(70, 66, 80), inner=(200, 30, 40),
+                bottom="track", bottom_c=(60, 60, 70), stripe_b=(200, 30, 40), shoe=(30, 30, 36), sole=(200, 30, 40)),
+ # chica de Navidad: pelo largo castaño, cinta blanca, jersey rojo, vaqueros
+ "yuki": dict(skin=(250, 222, 200), hair=(110, 60, 30), hair_l=(160, 100, 60), hair_style="long", lashes=True, iris=(90, 60, 30), hat="headband", hat_c=(250, 250, 250),
+              top="sweater", top_c=(200, 40, 50), top_d=(160, 26, 36), top_l=(235, 90, 96), inner=(250, 250, 250),
+              bottom="jeans", bottom_c=(50, 60, 100), shoe=(110, 70, 40), sole=(60, 36, 20), blush=(255, 150, 150)),
+ # chica del bosque: coleta rubia oscura, chaqueta verde oliva, pantalón corto marrón
+ "mio": dict(skin=(240, 200, 166), hair=(190, 150, 70), hair_l=(230, 195, 120), hair_style="ponytail", lashes=True, iris=(70, 110, 60),
+             top="jacket", top_c=(110, 130, 60), top_d=(86, 104, 40), top_l=(140, 160, 90), inner=(240, 220, 180),
+             bottom="shorts", bottom_c=(120, 80, 50), socks=(240, 240, 240), shoe=(120, 70, 40), sole=(60, 36, 20), blush=(240, 150, 120)),
+ # chico del festival: pelo de punta rubio, camiseta negra, vaqueros
+ "ryo": dict(skin=(232, 190, 150), hair=(240, 200, 80), hair_l=(255, 230, 140), hair_style="spiky",
+             top="tee", top_c=(30, 30, 36), top_d=(18, 18, 22), top_l=(64, 64, 74), inner=(30, 30, 36),
+             bottom="jeans", bottom_c=(80, 110, 160), shoe=(250, 250, 250), sole=(40, 40, 46)),
+ # chica retro: moños rosas, jersey azul cielo, falda de cuadros (rojo)
+ "emi": dict(skin=(244, 206, 176), hair=(240, 130, 170), hair_l=(255, 180, 210), hair_style="buns", lashes=True, iris=(130, 60, 90),
+             top="sweater", top_c=(110, 180, 230), top_d=(80, 150, 200), top_l=(150, 210, 250), inner=(250, 250, 250),
+             bottom="skirt", bottom_c=(190, 50, 60), socks=(250, 250, 250), shoe=(40, 30, 30), sole=(20, 14, 14), blush=(255, 150, 160)),
+ # chico del faro: pelo rizado negro, gafas, jersey azul marino, pantalón beige
+ "tomo": dict(skin=(190, 140, 104), hair=(26, 22, 24), hair_l=(70, 60, 64), hair_style="curly", glasses=(40, 40, 50),
+              top="sweater", top_c=(30, 44, 90), top_d=(20, 30, 66), top_l=(60, 80, 130), inner=(250, 250, 250),
+              bottom="jeans", bottom_c=(200, 180, 140), shoe=(90, 60, 40), sole=(40, 26, 18)),
 }

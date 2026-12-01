@@ -124,3 +124,10 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
 - 30/11/2026: revisión semanal (`revisiones/2026-11-30.md`). TikTok 705 visitas/vídeo (+54 %), Instagram 906 (+15 %), pero ningún vídeo rompe y casi no hay comentarios.
   Cambios para el próximo lote: más voz de chico (rinde más en IG), 2–3 temas "explicativos útiles" que se guarden (lo que más guardados/compartidos trae), nada de cierres
   "¿A o B? Solo uno" con personajes. Programados 01/12 14:30 (namek_cinco_minutos, contenido) y 21:00 (lista_pendientes, app). Quedan 4 temas: el próximo lote toca mañana.
+- 01/12/2026 (tarea automática): lote 2026-12-01a, 8 temas (4 contenido + 4 app) ya ordenados para la alternancia (04/12 14:30 app → 07/12 21:00 app).
+  Aplicada la revisión del 30/11: mitad voz de chico (4 st5, 2 st0, 2 st4), 2 explicativos para guardar (capitulo_tomo, ova_ona, cierre "GUÁRDALO"),
+  cierres "dilo tú" / "di un número", un tema de temporada (lista_navidad) y uno de comentario fácil (primer_anime_edad).
+  Personajes nuevos en `looks.py` (haru, saki, daichi, yuki, mio, ryo, emi, tomo) y 8 escenarios nuevos + variante en `escenarios5.py`
+  (imprenta, videoclub, guarida/guarida_luz, salon_nav, bosque/bosque_lluvia, festival, retro, faro; `EC5.instalar5()`).
+  Voz: "Di un opening" lo entiende Whisper como "Y un opening" → "Dime… un ópening". Clips: manga 72.0–74.6 (a partir de 75 sale la carga de Manhwa),
+  mis listas 105.0–107.4 (en 107.5 entra una lista cargando). Programados 02/12 14:30 (estreno_no_te_enteraste, app) y 21:00 (ash_25_anos, contenido).

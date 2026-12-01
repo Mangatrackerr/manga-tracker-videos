@@ -146,3 +146,14 @@ Igual que "todo animado" pero en cada vídeo cambian personaje, escenario y anim
 - Clips extra de `procesadas/grabacion_2026-11-02.mp4`: perfil fijo 129.5 → Planificado 0.80/0.577; ficha fija 97.3 → valoración ★ 0.47/0.316; estrenos 1.2–5.5 (título 0.42/0.082).
 - Montaje: el modelo Supertonic tiene que quedar con sus archivos directamente en `pipeline/supertonic/` (no en la subcarpeta del tar).
 
+
+
+## Lote 2026-12-01a (01/12/2026)
+- `pipeline/satira/escenarios5.py`: 8 escenarios nuevos con variante (imprenta/imprenta_noche, videoclub/videoclub_noche, guarida/guarida_luz, salon_nav/salon_nav_noche,
+  bosque/bosque_lluvia, festival/festival_noche, retro/retro_noche, faro/faro_noche). `EC5.instalar5()` (registra también los de escenarios3 y 4); hoja: `python3 pipeline/satira/escenarios5.py hoja.jpg`.
+- `looks.py`: 8 personajes nuevos (haru, saki, daichi, yuki, mio, ryo, emi, tomo). Ojo: `hat="cap"` con pelo de punta también tapa los ojos.
+- `lote_2026-12-01a.py`: props nuevos (hojas impresas disparadas, revista semanal, capítulos que se apilan en un tomo, lluvia de cintas de vídeo, cinta con etiqueta,
+  tele tachada, portátil con wifi, bola de energía, pergamino, balanza héroe/villano, remolino, regalo que se abre, lista con casillas, roca rodando, ecualizador,
+  botón SALTAR INTRO con dedo, cartel FIN que cae, créditos, ruleta de edad).
+- Clips de `procesadas/grabacion_2026-11-02.mp4` sin pantallas de carga: manga 72.0–74.6 (pestaña Manga 0.46/0.165) · mis listas 105.0–107.4 (0.40/0.35) ·
+  inicio 19.5–24 (Recomendaciones para ti 0.28/0.795) · perfil fijo 129.5 → Abandonado 0.80/0.515.
