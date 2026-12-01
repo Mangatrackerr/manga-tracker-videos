@@ -1,0 +1,187 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body>
+<script src="../../build/torre3d/three.min.js"></script>
+<script>
+// "La torre de tu manga" — escena 3D determinista: renderAt(t) dibuja el instante t (s) del vídeo.
+// Todo dibujado aquí (sin imágenes ni marcas). Tiempos de las escenas en window.TL (timeline.json).
+const W = 1080, H = 1920;
+const TL = window.TL;
+const S = TL.scenes;
+const R = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+document.body.appendChild(R.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(50, W / H, 0.02, 600);
+
+// ---------- utilidades ----------
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+function canvasTex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+
+// ---------- cielo, niebla, luces ----------
+scene.background = canvasTex(4, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#2b2a78'); gr.addColorStop(0.45, '#7a4fa8'); gr.addColorStop(0.75, '#f08a8a'); gr.addColorStop(1, '#ffc58f');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+scene.fog = new THREE.Fog(0xe9a49a, 30, 150);
+scene.add(new THREE.HemisphereLight(0xbfb4ff, 0x6a5040, 0.9));
+const sun = new THREE.DirectionalLight(0xffd2a6, 2.4); sun.position.set(-30, 26, 18); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -14, right: 14, top: 22, bottom: -4, near: 1, far: 120}); sun.shadow.bias = -0.0004;
+scene.add(sun); scene.add(sun.target);
+const sunBall = new THREE.Mesh(new THREE.SphereGeometry(9, 24, 16), new THREE.MeshBasicMaterial({color: 0xffe2b0, fog: false}));
+sunBall.position.set(-150, 22, 95); scene.add(sunBall);
+
+// ---------- suelo: césped + plaza ----------
+const grass = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({color: 0x6f9a5c, roughness: 1}));
+grass.rotation.x = -Math.PI / 2; grass.receiveShadow = true; scene.add(grass);
+const plazaTex = canvasTex(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#c9bfb2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#b3a99c'; g.lineWidth = 4;
+  for (let i = 0; i <= w; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); }
+});
+plazaTex.wrapS = plazaTex.wrapT = THREE.RepeatWrapping; plazaTex.repeat.set(6, 6);
+const plaza = new THREE.Mesh(new THREE.CircleGeometry(9, 64), new THREE.MeshStandardMaterial({map: plazaTex, roughness: 0.95}));
+plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.003; plaza.receiveShadow = true; scene.add(plaza);
+
+// ---------- la torre de tomos (instanciada) ----------
+const NB = 1000, BW = 0.112, BD = 0.174, BH = 0.015;
+const hide = new THREE.MeshBasicMaterial({visible: false});
+const coverMat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.55});
+const pageTex = canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#f4efe2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d9d1bf'; g.lineWidth = 1; for (let y = 2; y < h; y += 4) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } });
+const pageMat = new THREE.MeshStandardMaterial({map: pageTex, roughness: 0.9});
+// tapa: solo caras +y, -y y lomo (-x); hojas: bloque algo más pequeño dentro
+const cover = new THREE.InstancedMesh(new THREE.BoxGeometry(BW, BH, BD), [hide, coverMat, coverMat, coverMat, hide, hide], NB);
+const pages = new THREE.InstancedMesh(new THREE.BoxGeometry(BW - 0.005, BH - 0.0016, BD - 0.007), pageMat, NB);
+cover.castShadow = pages.castShadow = true; cover.receiveShadow = pages.receiveShadow = true;
+scene.add(cover); scene.add(pages);
+const PAL = [0xe84a5f, 0xf6c445, 0x3f8fe0, 0x52c27a, 0x8a5cf0, 0xff8a3d, 0x2d2d3a, 0xf2f2f2, 0x26b5b0, 0xd84fa0];
+const books = [];
+for (let i = 0; i < NB; i++) {
+  books.push({yaw: (rnd() - 0.5) * 0.16 + (rnd() < 0.5 ? 0 : Math.PI), dx: (rnd() - 0.5) * 0.012, dz: (rnd() - 0.5) * 0.012, sp: rnd() * 6.28});
+  cover.setColorAt(i, new THREE.Color(PAL[Math.floor(rnd() * PAL.length)]));
+}
+cover.instanceColor.needsUpdate = true;
+
+// cuántos tomos hay apilados en el instante t (coincide con los contadores del vídeo)
+const s0 = S[0], s1 = S[1], s2 = S[2], s3 = S[3];
+const c2end = s2.line + 0.45 * s2.ldur, c3a = s3.s0 + 0.1, c3b = s3.line + 0.42 * s3.ldur;
+function N(t) {
+  if (t < s1.s0 - 0.2) return 6 + 24 * Math.pow(clamp(t / (s1.s0 - 0.25)), 1.6);
+  if (t < s2.s0) return 30;
+  if (t < s3.s0) return 30 + 70 * easeOut((t - s2.s0) / (c2end - s2.s0));
+  return 100 + 900 * smooth((t - c3a) / (c3b - c3a));
+}
+// instante en que aterriza cada tomo (invirtiendo N)
+const land = new Float64Array(NB); { let j = 0; for (let t = -2; t < TL.total + 1 && j < NB; t += 1 / 600) { const n = N(t); while (j < NB && j < n) { land[j] = t; j++; } } for (; j < NB; j++) land[j] = 1e9; }
+for (let j = 0; j < 6; j++) land[j] = -5; land[6] = 0.15;
+const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), SC = new THREE.Vector3(1, 1, 1), E = new THREE.Euler(), ZERO = new THREE.Vector3(0, 0, 0);
+function placeBooks(t) {
+  for (let i = 0; i < NB; i++) {
+    const b = books[i]; const fall = i < 40 ? 0.28 : 0.12, hf = i < 40 ? 0.4 : 0.35;
+    const p = (t - (land[i] - fall)) / fall;
+    let y = (i + 0.5) * BH, yaw = b.yaw, s = 1;
+    if (p < 0) { s = 0; } else if (p < 1) { y += hf * (1 - p * p); yaw += (1 - p) * 0.9; }
+    if (i === 29 && t > s1.s0 && t < s2.s0 + 0.3) { const k = smooth((t - s1.s0) / 0.5) * (1 - smooth((t - s2.s0 + 0.2) / 0.5)); y += 0.035 * k; yaw += k * (0.6 + 0.25 * (t - s1.s0)); }
+    E.set(p < 1 && p >= 0 ? (1 - p) * 0.25 * Math.sin(b.sp) : 0, yaw, 0); Q.setFromEuler(E);
+    V.set(b.dx, y, b.dz); SC.set(s, s, s); M4.compose(V, Q, SC);
+    cover.setMatrixAt(i, M4);
+    V.set(b.dx + 0.0025 * Math.cos(yaw), y, b.dz - 0.0025 * Math.sin(yaw)); M4.compose(V, Q, SC); pages.setMatrixAt(i, M4);
+  }
+  cover.instanceMatrix.needsUpdate = true; pages.instanceMatrix.needsUpdate = true;
+}
+// impactos (para la sacudida de cámara del gancho)
+function shake(t) { let a = 0; for (let i = 6; i < 40; i++) { const dt = t - land[i]; if (dt >= 0 && dt < 0.25) a += (1 - dt / 0.25) * 0.006; } return a; }
+
+// ---------- persona para la escala (1,75 m) ----------
+const person = new THREE.Group(); person.position.set(-0.45, 0, 0.02); person.rotation.y = 0.45;
+const mat = c => new THREE.MeshStandardMaterial({color: c, roughness: 0.8});
+const skin = mat(0xf0c6a0), hood = mat(0x7b3fe4), jeans = mat(0x34436e), shoe = mat(0xf4f4f4);
+function add(g, geo, m, x, y, z) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); return o; }
+for (const sx of [-0.09, 0.09]) { add(person, new THREE.CapsuleGeometry(0.065, 0.72, 6, 12), jeans, sx, 0.43, 0); add(person, new THREE.BoxGeometry(0.11, 0.07, 0.24), shoe, sx, 0.035, 0.04); }
+add(person, new THREE.CapsuleGeometry(0.19, 0.42, 8, 16), hood, 0, 1.15, 0);
+for (const sx of [-1, 1]) { const a = add(person, new THREE.CapsuleGeometry(0.055, 0.5, 6, 12), hood, sx * 0.25, 1.12, 0); a.rotation.z = sx * 0.12; add(person, new THREE.SphereGeometry(0.055, 12, 10), skin, sx * 0.285, 0.82, 0); }
+const headG = new THREE.Group(); headG.position.set(0, 1.5, 0); person.add(headG);
+add(headG, new THREE.SphereGeometry(0.12, 24, 18), skin, 0, 0.12, 0);
+const hair = add(headG, new THREE.SphereGeometry(0.128, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.55), mat(0x2a1f2a), 0, 0.135, -0.01);
+for (const sx of [-0.042, 0.042]) add(headG, new THREE.SphereGeometry(0.016, 10, 8), mat(0x1a1420), sx, 0.13, 0.11);
+add(person, new THREE.TorusGeometry(0.1, 0.03, 8, 20, Math.PI), hood, 0, 1.42, -0.08).rotation.x = -0.4;   // capucha
+scene.add(person);
+
+// ---------- edificio de 5 plantas (15 m) ----------
+const winTex = canvasTex(256, 768, (g, w, h) => {
+  g.fillStyle = '#d7cfc4'; g.fillRect(0, 0, w, h);
+  for (let f = 0; f < 5; f++) { const y0 = f * h / 5; g.fillStyle = '#b9b0a4'; g.fillRect(0, y0, w, 8);
+    for (let k = 0; k < 3; k++) { g.fillStyle = (f + k) % 3 ? '#5a6f93' : '#ffd99a'; g.fillRect(24 + k * 78, y0 + 40, 54, 80); } }
+});
+const bld = new THREE.Mesh(new THREE.BoxGeometry(5, 15, 5), new THREE.MeshStandardMaterial({map: winTex, roughness: 0.85}));
+bld.position.set(3.9, 7.5, -1.6); bld.castShadow = bld.receiveShadow = true; scene.add(bld);
+const roof = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.3, 5.3), mat(0x8c7f74)); roof.position.set(3.9, 15.15, -1.6); scene.add(roof);
+
+// ---------- ciudad lejana y árboles ----------
+const cityTex = canvasTex(64, 256, (g, w, h) => { g.fillStyle = '#9a8fa6'; g.fillRect(0, 0, w, h); for (let y = 8; y < h; y += 22) for (let x = 6; x < w; x += 18) { g.fillStyle = rnd() < 0.3 ? '#f7d49a' : '#837a95'; g.fillRect(x, y, 8, 10); } });
+cityTex.wrapS = cityTex.wrapT = THREE.RepeatWrapping; cityTex.repeat.set(3, 6);
+for (let i = 0; i < 70; i++) {
+  const a = rnd() * Math.PI * 2, r = 55 + rnd() * 80, h = 8 + rnd() * 30, w = 5 + rnd() * 8;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), new THREE.MeshStandardMaterial({map: cityTex, roughness: 1}));
+  m.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r); m.castShadow = true; scene.add(m);
+}
+for (let i = 0; i < 26; i++) {
+  const a = rnd() * Math.PI * 2, r = 10 + rnd() * 18, s = 0.8 + rnd() * 0.8; const g = new THREE.Group(); if (Math.sin(a) > 0.3) continue;
+  add(g, new THREE.CylinderGeometry(0.12 * s, 0.16 * s, 1.4 * s, 8), mat(0x6b4a32), 0, 0.7 * s, 0);
+  add(g, new THREE.IcosahedronGeometry(1.0 * s, 1), mat([0x4f8a4a, 0x5f9c52, 0xd9813f][i % 3]), 0, 2.0 * s, 0);
+  g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); scene.add(g);
+}
+
+// ---------- nubes ----------
+const clouds = []; const cm = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 1, emissive: 0xffd8d0, emissiveIntensity: 0.25});
+for (let i = 0; i < 16; i++) {
+  const g = new THREE.Group(); const n = 5 + Math.floor(rnd() * 4);
+  for (let k = 0; k < n; k++) { const s = 0.8 + rnd() * 1.4; const m = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 2), cm); m.position.set((rnd() - 0.5) * 4, (rnd() - 0.5) * 0.8, (rnd() - 0.5) * 2.4); g.add(m); }
+  let a = rnd() * Math.PI * 2, r = 9 + rnd() * 26; g.position.set(Math.cos(a) * r, 11 + rnd() * 12, Math.sin(a) * r);
+  
+  g.userData = {x0: g.position.x, v: 0.15 + rnd() * 0.2}; scene.add(g); clouds.push(g);
+}
+
+// ---------- cámara: fotogramas clave por escena ----------
+const s4 = S[4], s5 = S[5], s6 = S[6];
+const K = [
+  [0.0, [0.30, 0.07, 0.44], [0, 0.12, 0]],
+  [s1.s0 - 0.25, [0.46, 0.36, 0.66], [0, 0.30, 0]],
+  [s1.s0 + 0.05, [0.30, 0.58, 0.34], [0, 0.45, 0]],
+  [s2.s0 - 0.05, [0.22, 0.56, 0.42], [0, 0.45, 0]],
+  [s2.s0 + 0.35, [1.55, 1.05, 2.7], [-0.15, 0.85, 0]],
+  [s3.s0 - 0.05, [1.9, 1.15, 3.2], [-0.1, 0.9, 0]],
+  [s3.s0 + 0.6, [1.6, 2.4, 6.0], [0.6, 3.0, 0]],
+  [c3b, [2.5, 7.0, 21.0], [2.2, 7.5, -0.5]],
+  [s4.s0 - 0.05, [2.8, 7.6, 23.0], [2.2, 7.8, -0.5]],
+  [s4.s0 + 0.5, [0.7, 16.5, 0.7], [0, 9.5, 0]],
+];
+function camAt(t) {
+  if (t >= K[K.length - 1][0]) {   // órbita lenta alrededor de la cima
+    const k = K[K.length - 1], dt = t - k[0], a = Math.atan2(k[1][2], k[1][0]) + dt * 0.28, r = Math.hypot(k[1][0], k[1][2]) + dt * 0.02;
+    return [[Math.cos(a) * r, k[1][1] + dt * 0.04, Math.sin(a) * r], k[2]];
+  }
+  let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const a = K[i], b = K[i + 1]; const k = smooth((t - a[0]) / (b[0] - a[0]));
+  return [a[1].map((v, j) => lerp(v, b[1][j], k)), a[2].map((v, j) => lerp(v, b[2][j], k))];
+}
+
+window.renderAt = function (t) {
+  placeBooks(t);
+  const [p, tg] = camAt(t); const sh = shake(t);
+  cam.position.set(p[0] + sh * Math.sin(t * 91), p[1] + sh * Math.cos(t * 77), p[2]); cam.lookAt(tg[0], tg[1], tg[2]);
+  // la persona mira hacia arriba según crece la torre
+  headG.rotation.x = -0.75 * smooth((t - s2.s0) / (c2end - s2.s0 + 0.6)); person.visible = t > s2.s0;
+  for (const c of clouds) c.position.x = c.userData.x0 + Math.sin(t * 0.1 + c.userData.v * 10) * 1.5 + t * c.userData.v;
+  sun.target.position.set(0, 5, 0);
+  R.render(scene, cam);
+  return true;
+};
+window.READY = true;
+</script>
+</body></html>
