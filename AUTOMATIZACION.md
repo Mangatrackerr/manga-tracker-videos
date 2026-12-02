@@ -35,7 +35,7 @@ Instrucciones para la tarea programada (se ejecuta cada día a las 07:54 hora de
 10. **ESTILO 3D (pedido por Xavi el 01/12/2026: "me encanta")**: vídeos con escena 3D real (three.js renderizado con Chromium headless) + capa 2D,
    voz de chico (`st5`), gancho en el segundo 0 y la app al final (móvil con la app + logo + "Gratis en Play Store"). Motor: `pipeline/satira/v3d.py`
    (guiones en `v3d_videos.py`, escenas en `pipeline/satira/v3d/scene_<nombre>.js`, base común `v3d/lib3d.js`). Cada vídeo, un escenario 3D distinto.
-   Lote 2026-12-01d3 (11 vídeos, todos "app") programado del 03/12 14:30 al 08/12 14:30, por delante de los lotes 27z y 01a.
+   Lote 2026-12-01d3 (11 vídeos, todos "app") programado del 02/12 14:30 al 07/12 14:30 (adelantado por Xavi el 02/12), por delante de los lotes 27z y 01a.
    Mientras Xavi no diga otra cosa, los vídeos 3D llevan todos la app (su petición del 01/12), así que la alternancia contenido/app no se aplica a ellos.
 
 ## 0. Preparación
@@ -141,3 +141,5 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
   Lote 2026-12-01d3 (estilo `3d`, motor `v3d.py`): torre_manga, gacha, laberinto, montana, isla, ascensor, reloj_arena, sistema_solar, ring_amigos, tetris_semana, tesoro.
   Cada uno revisado con Whisper y tira de fotogramas. Programados en Metricool del 03/12 14:30 al 08/12 14:30 (ya marcados en estado.json).
   Lo siguiente en la cola: lo que quedaba de 27z (one_punch_webcomic, nota_baja) y el lote 01a.
+- 02/12/2026 (Xavi en directo): pidió ver ya los 3D. Se adelantó todo el lote 01d3 dos huecos (02/12 14:30 torre_manga → 07/12 14:30 tesoro)
+  y los dos de 27z que tocaban hoy pasaron detrás: estreno_no_te_enteraste 07/12 21:00 y ash_25_anos 08/12 14:30. Cola cubierta hasta el 08/12 14:30.
