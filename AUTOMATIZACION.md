@@ -143,3 +143,6 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
   Lo siguiente en la cola: lo que quedaba de 27z (one_punch_webcomic, nota_baja) y el lote 01a.
 - 02/12/2026 (Xavi en directo): pidió ver ya los 3D. Se adelantó todo el lote 01d3 dos huecos (02/12 14:30 torre_manga → 07/12 14:30 tesoro)
   y los dos de 27z que tocaban hoy pasaron detrás: estreno_no_te_enteraste 07/12 21:00 y ash_25_anos 08/12 14:30. Cola cubierta hasta el 08/12 14:30.
+- 07/12/2026: revisión semanal (`revisiones/2026-12-07.md`). TikTok 637 visitas/vídeo (−10 %), Instagram 1.368 (+50 %, 111 comentarios en anime_sobrevalorado). Cambios para el próximo lote:
+  3 temas de opinión polémica y 1–2 de "elige solo tres", menos "di un número"; si hay más 3D, intercalarlos con contenido. Programado 08/12 21:00 (nota_baja, app). Quedan 9 temas;
+  el siguiente hueco (09/12 14:30) toca app y el de las 21:00 contenido. Repo en 1,9 GB en disco (aviso a Xavi al pasar de 2 GB).
