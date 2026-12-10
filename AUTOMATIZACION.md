@@ -152,7 +152,7 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
   Personajes nuevos en `looks.py` (airi, shin, kaede, kei, hina, sara, jun, nao) y 8 escenarios nuevos + variante en `escenarios6.py`
   (mirador, teatro/teatro_vacio, parque/parque_tarde, libreria, ruinas/ruinas_niebla, plato/plato_azul, mercadillo, acuario/acuario_azul; `EC6.instalar6()`).
   Cola ya ordenada en estado.json para alternar: 12/12 14:30 openings (c) · 21:00 vacio_post_anime (app) · 13/12 anio_en_anime (app) · primer_anime_edad (c) · 14/12 final_arruino (c) ·
-  amigo_ya_la_vere (app) · 15/12 one_shot (app) · equipo_tres (c) · 16/12 manga_mejor_anime (c) · amigo_invisible (app) · 17/12 14:30 popular_no_aguantas (c; aquí se rompe la alternancia,
-  el siguiente lote debe empezar por un "contenido"... o mejor un "app" a las 21:00 del 17/12). Voz: "Diciembre" a secas sale "Visiembre" en Whisper → "Llega diciembre".
+  amigo_ya_la_vere (app) · 15/12 one_shot (app) · equipo_tres (c) · 16/12 manga_mejor_anime (c) · amigo_invisible (app) · 17/12 14:30 popular_no_aguantas (c; aquí se rompe la alternancia:
+  el siguiente lote debe empezar por un "app" para el 17/12 21:00 y seguir 18/12 contenido → app). Voz: "Diciembre" a secas sale "Visiembre" en Whisper → "Llega diciembre".
   Clip nuevo: perfil de un amigo (estadísticas) 121.45 fijo → "15 Viendo" 0.81/0.46. Ojo: en los props `u` va en SEGUNDOS desde que aparece el prop.
 
