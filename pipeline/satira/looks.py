@@ -160,4 +160,37 @@ LOOKS = {
  "tomo": dict(skin=(190, 140, 104), hair=(26, 22, 24), hair_l=(70, 60, 64), hair_style="curly", glasses=(40, 40, 50),
               top="sweater", top_c=(30, 44, 90), top_d=(20, 30, 66), top_l=(60, 80, 130), inner=(250, 250, 250),
               bottom="jeans", bottom_c=(200, 180, 140), shoe=(90, 60, 40), sole=(40, 26, 18)),
+ # --- lote 2026-12-10b ---
+ # chica del mirador: melena larga negra, gorro de lana (cinta) granate, chaqueta mostaza, vaqueros
+ "airi": dict(skin=(248, 216, 192), hair=(30, 24, 36), hair_l=(80, 70, 96), hair_style="long", lashes=True, iris=(70, 50, 40), hat="headband", hat_c=(150, 40, 60),
+              top="jacket", top_c=(220, 170, 60), top_d=(190, 140, 40), top_l=(245, 200, 100), inner=(250, 250, 250),
+              bottom="jeans", bottom_c=(40, 50, 90), shoe=(250, 250, 250), sole=(60, 60, 70), blush=(250, 150, 140)),
+ # chico del teatro: pelo corto castaño claro, jersey negro, pantalón gris
+ "shin": dict(skin=(236, 196, 160), hair=(150, 100, 60), hair_l=(200, 150, 100), hair_style="short",
+              top="sweater", top_c=(36, 34, 40), top_d=(22, 20, 26), top_l=(70, 66, 76), inner=(220, 220, 220),
+              bottom="jeans", bottom_c=(110, 110, 120), shoe=(60, 40, 30), sole=(30, 20, 14)),
+ # chica del parque: media melena pelirroja, camiseta verde, pantalón corto vaquero
+ "kaede": dict(skin=(250, 220, 196), hair=(200, 80, 40), hair_l=(240, 130, 80), hair_style="bob", lashes=True, iris=(60, 110, 70),
+               top="tee", top_c=(70, 170, 110), top_d=(50, 140, 86), top_l=(110, 200, 140), inner=(70, 170, 110),
+               bottom="shorts", bottom_c=(70, 100, 160), socks=(250, 250, 250), shoe=(240, 240, 240), sole=(200, 60, 60), blush=(255, 150, 140)),
+ # chico de la librería: pelo rizado castaño, gafas, delantal de librero, camisa azul
+ "kei": dict(skin=(210, 160, 120), hair=(90, 60, 40), hair_l=(140, 100, 70), hair_style="curly", glasses=(30, 30, 40), apron=(60, 110, 80),
+             top="tee", top_c=(90, 140, 200), top_d=(70, 116, 170), top_l=(130, 170, 230), inner=(90, 140, 200),
+             bottom="jeans", bottom_c=(50, 50, 60), shoe=(90, 60, 40), sole=(40, 26, 18)),
+ # chica superviviente: coleta castaña, pañuelo rojo, chaqueta caqui, chándal negro
+ "hina": dict(skin=(232, 190, 156), hair=(100, 60, 36), hair_l=(150, 100, 66), hair_style="ponytail", lashes=True, iris=(80, 60, 40), hat="bandana", hat_c=(200, 40, 40),
+              top="jacket", top_c=(130, 120, 80), top_d=(104, 96, 60), top_l=(160, 150, 110), inner=(40, 40, 40),
+              bottom="track", bottom_c=(36, 36, 40), stripe_b=(200, 40, 40), shoe=(60, 50, 40), sole=(30, 24, 20), blush=(240, 150, 130)),
+ # presentadora del debate: moños negros, uniforme azul marino, falda gris
+ "sara": dict(skin=(200, 150, 116), hair=(24, 20, 26), hair_l=(70, 60, 76), hair_style="buns", lashes=True, iris=(60, 40, 30),
+              top="uniform", top_c=(30, 40, 80), top_d=(20, 28, 60), top_l=(60, 74, 120), inner=(250, 250, 250),
+              bottom="skirt", bottom_c=(110, 110, 120), socks=(30, 30, 40), shoe=(30, 26, 30), sole=(14, 12, 14), blush=(230, 130, 120)),
+ # chico del mercadillo: pelo de punta blanco, gorra no (cinta azul), sudadera roja, vaqueros
+ "jun": dict(skin=(244, 206, 176), hair=(235, 235, 240), hair_l=(255, 255, 255), hair_style="short", hat="headband", hat_c=(60, 120, 220),
+             top="hoodie", top_c=(210, 50, 50), top_d=(170, 34, 34), top_l=(240, 100, 96), inner=(250, 250, 250),
+             bottom="jeans", bottom_c=(50, 70, 120), shoe=(30, 30, 36), sole=(240, 240, 240)),
+ # chico del acuario: pelo azul oscuro de punta, camiseta de tirantes blanca, pantalón de chándal azul
+ "nao": dict(skin=(226, 182, 146), hair=(30, 50, 110), hair_l=(70, 100, 170), hair_style="spiky",
+             top="tank", top_c=(245, 245, 245), top_d=(210, 210, 214), top_l=(255, 255, 255), inner=(245, 245, 245),
+             bottom="track", bottom_c=(40, 80, 160), stripe_b=(250, 250, 250), shoe=(250, 200, 60), sole=(60, 50, 30)),
 }

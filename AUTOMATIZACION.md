@@ -146,3 +146,13 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
 - 07/12/2026: revisión semanal (`revisiones/2026-12-07.md`). TikTok 637 visitas/vídeo (−10 %), Instagram 1.368 (+50 %, 111 comentarios en anime_sobrevalorado). Cambios para el próximo lote:
   3 temas de opinión polémica y 1–2 de "elige solo tres", menos "di un número"; si hay más 3D, intercalarlos con contenido. Programado 08/12 21:00 (nota_baja, app). Quedan 9 temas;
   el siguiente hueco (09/12 14:30) toca app y el de las 21:00 contenido. Repo en 1,9 GB en disco (aviso a Xavi al pasar de 2 GB).
+- 10/12/2026 (tarea automática): programados 11/12 14:30 (abandonar, app) y 21:00 (ova_ona, contenido). Quedaban 3 temas → lote 2026-12-10b, 8 temas (4 contenido + 4 app).
+  Aplicada la revisión del 07/12: 3 de opinión polémica (final_arruino, manga_mejor_anime, popular_no_aguantas), 1 "elige solo tres" (equipo_tres), un solo "di un número"
+  (anio_en_anime), 1 explicativo para guardar (one_shot), 2 que piden etiquetar a un amigo (amigo_ya_la_vere, amigo_invisible). Voces: 4 st5, 2 st0, 2 st4.
+  Personajes nuevos en `looks.py` (airi, shin, kaede, kei, hina, sara, jun, nao) y 8 escenarios nuevos + variante en `escenarios6.py`
+  (mirador, teatro/teatro_vacio, parque/parque_tarde, libreria, ruinas/ruinas_niebla, plato/plato_azul, mercadillo, acuario/acuario_azul; `EC6.instalar6()`).
+  Cola ya ordenada en estado.json para alternar: 12/12 14:30 openings (c) · 21:00 vacio_post_anime (app) · 13/12 anio_en_anime (app) · primer_anime_edad (c) · 14/12 final_arruino (c) ·
+  amigo_ya_la_vere (app) · 15/12 one_shot (app) · equipo_tres (c) · 16/12 manga_mejor_anime (c) · amigo_invisible (app) · 17/12 14:30 popular_no_aguantas (c; aquí se rompe la alternancia,
+  el siguiente lote debe empezar por un "contenido"... o mejor un "app" a las 21:00 del 17/12). Voz: "Diciembre" a secas sale "Visiembre" en Whisper → "Llega diciembre".
+  Clip nuevo: perfil de un amigo (estadísticas) 121.45 fijo → "15 Viendo" 0.81/0.46. Ojo: en los props `u` va en SEGUNDOS desde que aparece el prop.
+

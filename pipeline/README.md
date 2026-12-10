@@ -173,3 +173,15 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
   (usa dos planos), y las luces puntuales/foco de three r160 necesitan intensidades altas (cientos).
 - Voz: "isekái" lo entiende Whisper como "y se cae" → "el isekai"; "manhwa"/"manhua" salen ambos como "manjua" (normal).
 - Primera prueba: `prueba3d_torre.py` + `torre3d/` (la torre de tu manga).
+
+
+## Lote 2026-12-10b (10/12/2026)
+- `pipeline/satira/escenarios6.py`: 8 escenarios nuevos con variante (mirador/mirador_noche, teatro/teatro_vacio, parque/parque_tarde, libreria/libreria_noche,
+  ruinas/ruinas_niebla, plato/plato_azul, mercadillo/mercadillo_noche, acuario/acuario_azul). `EC6.instalar6()` (registra también los de escenarios3, 4 y 5); hoja: `python3 pipeline/satira/escenarios6.py hoja.jpg`.
+- `looks.py`: 8 personajes nuevos (airi, shin, kaede, kei, hina, sara, jun, nao).
+- `lote_2026-12-10b.py`: props nuevos (hojas de calendario arrancándose, burbujas con números, castillo de naipes que se derrumba, pulgar abajo, copa que se agrieta,
+  burbujas de chat, palomas que salen volando, librito que suelta páginas, pila de tomos, manos zombi, tres cartas que se dan la vuelta con iconos, candado,
+  libro que cae con ondas, viñetas que se llenan, micrófono con notas, marcador de debate, regalos que saltan, taza que cae, corazones del público, termómetro de HYPE, boca con cremallera).
+- Clips de `procesadas/grabacion_2026-11-02.mp4`: perfil de un amigo con estadísticas fijo 121.45 (15 Viendo 0.81/0.46) · mi perfil fijo 127.75 (100 Completados 0.73/0.487).
+- En los props `draw`, `u` son segundos desde que aparece el prop (no una fracción de la escena). Los sellos (`stamp`) en color oscuro no se leen sobre escenarios oscuros.
+
