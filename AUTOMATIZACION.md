@@ -155,4 +155,4 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
   amigo_ya_la_vere (app) · 15/12 one_shot (app) · equipo_tres (c) · 16/12 manga_mejor_anime (c) · amigo_invisible (app) · 17/12 14:30 popular_no_aguantas (c; aquí se rompe la alternancia:
   el siguiente lote debe empezar por un "app" para el 17/12 21:00 y seguir 18/12 contenido → app). Voz: "Diciembre" a secas sale "Visiembre" en Whisper → "Llega diciembre".
   Clip nuevo: perfil de un amigo (estadísticas) 121.45 fijo → "15 Viendo" 0.81/0.46. Ojo: en los props `u` va en SEGUNDOS desde que aparece el prop.
-
+- 11/12/2026 (tarea automática): programados 12/12 14:30 (openings, contenido) y 21:00 (vacio_post_anime, app). Quedan 9 temas: no hace falta lote nuevo.
