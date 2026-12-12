@@ -156,3 +156,4 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
   el siguiente lote debe empezar por un "app" para el 17/12 21:00 y seguir 18/12 contenido → app). Voz: "Diciembre" a secas sale "Visiembre" en Whisper → "Llega diciembre".
   Clip nuevo: perfil de un amigo (estadísticas) 121.45 fijo → "15 Viendo" 0.81/0.46. Ojo: en los props `u` va en SEGUNDOS desde que aparece el prop.
 - 11/12/2026 (tarea automática): programados 12/12 14:30 (openings, contenido) y 21:00 (vacio_post_anime, app). Quedan 9 temas: no hace falta lote nuevo.
+- 12/12/2026 (tarea automática): programados 13/12 14:30 (anio_en_anime, app) y 21:00 (primer_anime_edad, contenido). Quedan 7 temas: no hace falta lote nuevo.
