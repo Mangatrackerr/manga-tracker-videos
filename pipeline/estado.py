@@ -2,6 +2,7 @@
 
 Uso:
   python3 pipeline/estado.py alta <id> <post.json> [estilo=resumen]   # añade videos/<id>.mp4 con el título/texto/primer comentario de post.json
+  python3 pipeline/estado.py registrar <lote> <textos.json> animado   # reserva: alta de un lote animado (videos/<lote>_*.mp4)
   python3 pipeline/estado.py elegir <n>                            # los n siguientes vídeos sin publicar (JSON)
   python3 pipeline/estado.py marcar <id> <YYYY-MM-DDTHH:MM>        # registra que <id> se ha programado para esa fecha
   python3 pipeline/estado.py desmarcar <id> <YYYY-MM-DDTHH:MM>

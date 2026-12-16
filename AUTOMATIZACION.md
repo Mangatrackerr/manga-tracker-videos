@@ -6,13 +6,18 @@ El repo se vació y se rehízo desde cero el 16/12/2026: solo queda el formato n
 ## REGLAS VIGENTES (16/12/2026 — mandan sobre todo lo demás, también sobre lo que diga el texto de la tarea programada)
 1. **2 publicaciones al día: 14:30 y 21:00** (Europe/Madrid), las dos en **TikTok + Instagram (Reel) + YouTube (Short)**.
 2. **Formato único: resumen del capítulo 1 de una obra** (manhwa/manga/manhua), hecho con `pipeline/resumen/` (ver `pipeline/README.md`).
-   El estilo "todo animado", los vídeos 3D y la alternancia contenido/app quedan retirados. Todos los resúmenes llevan la app
+   Los vídeos 3D quedan retirados; el estilo "todo animado" solo como reserva (regla 4). Todos los resúmenes llevan la app
    en mitad del vídeo (grabación de Xavi dentro de un móvil) y al final (pregunta + Manga Tracker + "Gratis en Play Store").
 3. **Nunca se repite un vídeo.** Sin resubidas.
-4. **Los resúmenes solo se pueden hacer con los capítulos que pasa Xavi** (PDF). La tarea automática NO crea vídeos por su cuenta:
-   - Si `python3 pipeline/estado.py quedan` da **menos de 4**, envía a Xavi una notificación pidiéndole más capítulos 1 (di cuántos quedan y hasta qué día llega la cola).
-     Esto sustituye al antiguo "si quedan menos de 6, crea un lote".
-   - Si no hay vídeo para un hueco, déjalo vacío y avísalo. NUNCA repitas un vídeo.
+4. **Los resúmenes solo se pueden hacer con los capítulos que pasa Xavi** (PDF); la tarea automática no los crea. **Reserva** (decidido por Xavi el 16/12):
+   - Si `python3 pipeline/estado.py quedan` da **menos de 4**, crea HOY un lote de **4 vídeos de estilo "todo animado"** (2 días más de cola) siguiendo
+     `pipeline/satira/GUIA_ANIMADO.md` (sección "1. ¿Hace falta un lote nuevo?" y reglas de estilo 3–9: personaje, escenario y animación distintos en cada vídeo,
+     gancho en el fotograma 0, voz revisada con Whisper, una sola voz por tema, 2 "contenido" sin app + 2 con la app integrada). Lote de referencia: `pipeline/satira/lote_2026-12-14c.py`.
+     Temas nuevos de verdad: comprueba `pipeline/satira/temas_usados.txt` y no repitas ninguno (añade allí los nuevos).
+     Regístralo con `python3 pipeline/estado.py registrar <lote> pipeline/textos_<lote>.json animado`, commit + push.
+   - Se repite cada vez que la cola baje de 4, hasta que Xavi pase capítulos nuevos. Los resúmenes tienen prioridad en la cola: en cuanto haya, salen antes que los animados.
+   - Si no hay vídeo para un hueco (falla el lote), déjalo vacío y avísalo. NUNCA repitas un vídeo.
+   - Cuando crees un lote animado, notifica a Xavi (lote creado y que puede pasarte capítulos 1 cuando quiera para volver a los resúmenes).
 5. **Texto del post**: el nombre de la obra va en el texto y en el primer comentario, nunca en pantalla. El texto acaba con la pregunta para comentarios.
 6. **Revisión semanal (cada lunes)**: sección 3.
 
@@ -53,3 +58,4 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 16/12/2026: Xavi aprueba el formato "resumen del capítulo 1" (voz de chico st5 natural, anuncio de la app en mitad con su grabación
   `procesadas/grabacion_2026-12-16_anuncio.mp4`, cierre con pregunta + app, nombre de la obra solo en el texto). Se vacía el repo (historial nuevo)
   y la cola queda con 3 resúmenes: doncella, casado, futuro. Ya programados en Metricool antes del cambio: 16/12 y 17/12 (vídeos animados antiguos).
+- 16/12/2026: se recupera el código del estilo animado (`pipeline/satira/`, guía en `GUIA_ANIMADO.md`) como reserva: si quedan menos de 4, lote de 4 animados.
