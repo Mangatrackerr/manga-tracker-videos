@@ -13,7 +13,12 @@ mkdir -p pipeline/whisper && cd pipeline/whisper && curl -sSL https://github.com
 ```
 Necesita también `pdfimages` (poppler-utils) y `ffmpeg`.
 
-Voz Chatterbox (en prueba desde el 16/12, `VOZ=cb`): necesita que Hugging Face esté permitido (ya lo está en la cuenta de Xavi) y un entorno aparte (~6 GB, ~10 min):
+Voz Qwen3-TTS (LA BUENA desde el 16/12, `VOZ = "qw"` + `VOZ_PERFIL` en el guion; voces fijas en `resumen/voces/`, ver su README):
+```bash
+python3 -m venv /home/claude/qwenv && /home/claude/qwenv/bin/pip install -q -U qwen-tts   # ~6 GB, ~10 min; los modelos se bajan de Hugging Face
+python3 pipeline/resumen/render.py ...   # ~6 s de cálculo por segundo de voz (un resumen ≈ 12–15 min). Pruebas cortas: MAX_LINEAS=4
+```
+Voz Chatterbox (descartada el 16/12, sonaba igual que st5; `VOZ=cb`): necesita que Hugging Face esté permitido (ya lo está en la cuenta de Xavi) y un entorno aparte (~6 GB, ~10 min):
 ```bash
 python3 -m venv /home/claude/cbenv && /home/claude/cbenv/bin/pip install -q chatterbox-tts==0.1.7 "setuptools<81"
 VOZ=cb python3 pipeline/resumen/render.py ...   # ~10 s de cálculo por cada segundo de voz (un resumen ≈ 20 min); revisa con Whisper: a veces añade muletillas ("ehh", palabras repetidas) → borra ese cb_LL_F.wav y vuelve a lanzar
@@ -39,7 +44,7 @@ VOZ=cb python3 pipeline/resumen/render.py ...   # ~10 s de cálculo por cada seg
    - Resumen fiel y literal del capítulo, contado seguido; ¡! para énfasis y ¿…? para duda, "…" para pausas.
    - Anuncio de mitad (en el punto más tenso, ~40–50 % del vídeo): la línea `("¡Por cierto! …", ("APP", [clips con CAP]))` igual que en los guiones existentes.
    - Última frase: pregunta para comentarios + "apúntala en Manga Tracker…". Luego sale sola la pantalla final (¿Parte 2? + logo + Gratis en Play Store).
-   - `VOZ = "st5"`, `SUBS` para pronunciación (manhwa→manjua, Manga Tracker→Manga Tráker, nombres extranjeros), `CLAVE` = palabras en amarillo.
+   - `VOZ = "qw"` + `VOZ_PERFIL` (según el tono de la obra), `SUBS` para pronunciación (manhwa→manjua, Manga Tracker→Manga Tráker, nombres extranjeros), `CLAVE` = palabras en amarillo.
    - Nada de viñetas con sexo explícito ni de autolesiones (se cuentan con tacto, sin mostrarlas).
 4. Hoja de tomas antes de renderizar (miniaturas de cada toma) → render → tira de fotogramas a 1/s → `python3 pipeline/comun/revisar_voz.py` sobre trozos de 25 s.
    Corrige lo que Whisper entienda mal (reescribe la frase y borra su `.wav` de la carpeta de trabajo: `<voz>_<línea>_<frase>.wav`).

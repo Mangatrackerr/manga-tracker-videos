@@ -28,6 +28,9 @@ if VOZ in EXT:   # voces externas (Chatterbox / Qwen3-TTS): se generan todas las
     job = {"ref": os.environ.get("VOZ_REF", os.path.join(HERE, "voz_ref_chico.wav")), "frases": []}
     if getattr(G, "VOZ_DESC", None) or os.environ.get("VOZ_DESC"): job["voz"] = os.environ.get("VOZ_DESC") or G.VOZ_DESC   # Qwen: descripción de la voz
     if os.environ.get("F0_MAX"): job["f0_max"] = float(os.environ["F0_MAX"])
+    perfil = os.environ.get("VOZ_PERFIL") or getattr(G, "VOZ_PERFIL", None)   # voz fija de pipeline/resumen/voces/
+    if VOZ == "qw" and perfil:
+        import shutil; shutil.copy(os.path.join(HERE, "voces", perfil + ".wav"), f"{WD}/qw_ref.wav")
     for li, (txt, shots) in enumerate(G.LINEAS):
         for pi, p in enumerate(VN.frases(txt)):
             fn = f"{WD}/{VOZ}_{li:02d}_{pi}.wav"
@@ -153,7 +156,7 @@ logo = Image.open(f"{P}/logo.png").convert("RGBA").resize((300, 300))
 # ---------- anuncio de la app: fondo = última viñeta difuminada, logo arriba y móvil con la grabación ----------
 app_bg = None; APP_T0 = min([p_[0] for p_ in plan if p_[2] == "APP"], default=0)
 logo_s = Image.open(f"{P}/logo.png").convert("RGBA").resize((150, 150)); mt = text_img("MANGA TRACKER", F_END, (255, 255, 255), 10)
-SX, SY, SW, SHh = (W - 620) // 2, 330, 620, int(620 * (1582 - REC_TOP) / 720)
+SX, SY, SW, SHh = (W - 620) // 2, 372, 620, int(620 * (1582 - REC_TOP) / 720)
 mask_r = Image.new("L", (SW, SHh)); ImageDraw.Draw(mask_r).rounded_rectangle([0, 0, SW - 1, SHh - 1], 38, fill=255)
 def app_frame(tt, a, b, clip, k):
     global app_bg
@@ -167,7 +170,8 @@ def app_frame(tt, a, b, clip, k):
     row.alpha_composite(mt, (170, (row.height - mt.height) // 2))
     if row.width > W - 60: row = row.resize((W - 60, int(row.height * (W - 60) / row.width)))
     rr = row.resize((max(1, int(row.width * s)), max(1, int(row.height * s))))
-    img.alpha_composite(rr, ((W - rr.width) // 2, 215 - rr.height // 2))
+    img.alpha_composite(rr, ((W - rr.width) // 2, 200 - rr.height // 2))
+    sub = text_img("TRACKEA LO QUE LEES Y VES", F_SM, YEL, 6); img.alpha_composite(sub, ((W - sub.width) // 2, 300 - sub.height // 2))
     # móvil: entra desde abajo en el primer clip
     dy = int(900 * (1 - min(1, ua / 0.35)) ** 2)
     fr = Image.open(f"{d}/{files[min(len(files) - 1, int(u * len(files)))]}").convert("RGB").resize((SW, SHh))
@@ -217,7 +221,8 @@ for f in range(NF):
             endbg = last.filter(ImageFilter.GaussianBlur(18)); endbg = Image.blend(endbg, Image.new("RGB", (W, H)), 0.55)
             ee = endbg.convert("RGBA"); ee.alpha_composite(logo, ((W - 300) // 2, 560))
             for txt, y, col, fnt in (("¿PARTE 2?", 380, YEL, F_END), ("MANGA TRACKER", 950, (255, 255, 255), F_END),
-                                     ("GRATIS EN PLAY STORE", 1080, YEL, F_HOOK), ("ENLACE EN MI PERFIL", 1200, (255, 255, 255), F_HOOK)):
+                                     ("TRACKEA LO QUE LEES Y VES", 1065, (255, 255, 255), F_HOOK),   # deja claro que la app solo registra (Xavi, 16/12)
+                                     ("GRATIS EN PLAY STORE", 1185, YEL, F_HOOK), ("ENLACE EN MI PERFIL", 1305, (255, 255, 255), F_HOOK)):
                 ti = text_img(txt, fnt, col, 10)
                 if ti.width > W - 80: ti = ti.resize((W - 80, int(ti.height * (W - 80) / ti.width)))
                 ee.alpha_composite(ti, ((W - ti.width) // 2, y - ti.height // 2))

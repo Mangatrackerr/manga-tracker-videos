@@ -18,8 +18,11 @@ El repo se vació y se rehízo desde cero el 16/12/2026: solo queda el formato n
    - Se repite cada vez que la cola baje de 4, hasta que Xavi pase capítulos nuevos. Los resúmenes tienen prioridad en la cola: en cuanto haya, salen antes que los animados.
    - Si no hay vídeo para un hueco (falla el lote), déjalo vacío y avísalo. NUNCA repitas un vídeo.
    - Cuando crees un lote animado, notifica a Xavi (lote creado y que puede pasarte capítulos 1 cuando quiera para volver a los resúmenes).
-5. **Texto del post**: el nombre de la obra va en el texto y en el primer comentario, nunca en pantalla. El texto acaba con la pregunta para comentarios.
-6. **Revisión semanal (cada lunes)**: sección 3.
+5. **Voz de los resúmenes (16/12)**: Qwen3-TTS con las voces fijas de `pipeline/resumen/voces/` (`VOZ = "qw"`, `VOZ_PERFIL`), elegida según la sinopsis:
+   `misteriosa` (terror, suspense, drama oscuro), `locutor` (acción/épica; la favorita de Xavi y la de por defecto), `joven` (comedia, romance ligero, isekai desenfadado),
+   `latino` (reserva). Nunca voz de chica. Los vídeos animados de reserva siguen con sus voces Supertonic (st5/st0/st4).
+6. **Texto del post**: el nombre de la obra va en el texto y en el primer comentario, nunca en pantalla. El texto acaba con la pregunta para comentarios.
+7. **Revisión semanal (cada lunes)**: sección 3.
 
 ## 1. Programar publicaciones (siempre)
 Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:00**, saltando los que ya hayan pasado.
@@ -58,4 +61,5 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 16/12/2026: Xavi aprueba el formato "resumen del capítulo 1" (voz de chico st5 natural, anuncio de la app en mitad con su grabación
   `procesadas/grabacion_2026-12-16_anuncio.mp4`, cierre con pregunta + app, nombre de la obra solo en el texto). Se vacía el repo (historial nuevo)
   y la cola queda con 3 resúmenes: doncella, casado, futuro. Ya programados en Metricool antes del cambio: 16/12 y 17/12 (vídeos animados antiguos).
+- 16/12/2026: voces nuevas con Qwen3-TTS (gratis, Apache-2.0; Hugging Face permitido en la cuenta de Xavi): doncella=misteriosa, futuro=locutor, casado=joven.
 - 16/12/2026: se recupera el código del estilo animado (`pipeline/satira/`, guía en `GUIA_ANIMADO.md`) como reserva: si quedan menos de 4, lote de 4 animados.

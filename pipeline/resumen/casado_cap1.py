@@ -23,7 +23,7 @@ LINEAS = [
      [(6, 2, 330), (6, 1, 560), (6, 2, 900)]),
     ("Juhwan sale corriendo, pensando que está chiflado… y se queda dormido en el metro.",
      [(7, 0, 250), (7, 1, 650), (7, 3, 140), (7, 3, 1060)]),
-    ("¡Por cierto! Si te está gustando, búscala en Manga Tracker… y guárdala en tu lista con un solo toque. Ahí llevas el registro de todo el manga, manhwa, manhua y anime que sigues: tus listas, tus amigos, tus estadísticas… ¡y hasta medallas! Y todo, gratis.",
+    ("¡Por cierto! Si te está gustando, apúntala en Manga Tracker, la app para trackear lo que lees… y guárdala en tu lista con un solo toque. Ahí llevas el registro de todo el manga, manhwa, manhua y anime que sigues: tus listas, tus amigos, tus estadísticas… ¡y hasta medallas! Solo para trackear… y gratis.",
      ("APP", [(0.0, 5.0, None, None, 3.5, CAP), (5.0, 10.0, None, None, 3.0, CAP), (10.0, 12.0, None, None, 4.0, CAP),
               (12.0, 13.0, None, None, 1.2, CAP), (13.0, 14.3, None, None, 1.2, CAP), (14.3, 16.2, None, None, 3.5, CAP)])),
     ("Pero al despertar… ¡está sin camiseta, encerrado en una jaula, sobre un carruaje!",
@@ -40,14 +40,15 @@ LINEAS = [
      [(19, 0, 400), (19, 1, 330), (19, 2, 420), (19, 3, 180, 1.15)]),
     ("¿Serán la esposa y la hija que le prometió Papá Noel?",
      [(19, 0, 1150), (19, 3, 1100)]),
-    ("¿Tú qué crees?… Te leo en comentarios. Y si la vas a leer, apúntala en Manga Tracker, para no perderte ni un capítulo.",
+    ("¿Tú qué crees?… Te leo en comentarios. Y si la vas a leer, apúntala en Manga Tracker, la app para trackear lo que lees.",
      [(20, 0, 140), (19, 3, 180, 1.4)]),
 ]
 GANCHO = "PIDIÓ UNA FAMILIA… Y ACABÓ ESCLAVO"
 TITULO = "CÓMO ME CONVERTÍ EN UN HOMBRE CASADO EN OTRO MUNDO · CAP. 1"
-VOZ = "st5"
+VOZ = "qw"
+VOZ_PERFIL = "joven"
 CLAVE = {"papá", "noel", "familia", "mundo", "nochebuena", "solo", "padres", "accidente", "limosna", "soltarse", "deseo", "lotería",
          "sincero", "esposa", "conejo", "hija", "mangosta", "loco", "nieve", "preciosa", "metro", "jaula", "carruaje", "esclavos",
          "venderlos", "nadie", "esperanza", "felicidad", "pan", "niña", "rubia", "comentarios", "manga", "tracker", "gratis",
          "planificado", "registro", "capítulo", "listas", "estadísticas", "medallas"}
-SUBS = [("Juhwan", "Yujuán"), ("Manga Tracker", "Manga Tráker"), ("manhwa", "manjua"), ("manhua", "manjúa")]
+SUBS = [("trackear", "trakear"), ("Juhwan", "Yujuán"), ("Manga Tracker", "Manga Tráker"), ("manhwa", "manjua"), ("manhua", "manjúa")]

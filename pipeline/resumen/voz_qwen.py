@@ -32,9 +32,13 @@ if pend:   # 2) todas las frases con esa misma voz (clon) → timbre estable; la
     t0 = time.time(); m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.bfloat16)
     prompt = m.create_voice_clone_prompt(ref_audio=ref, ref_text=REF_TXT); print("modelo cargado", round(time.time() - t0), "s", flush=True)
 for i, f in enumerate(pend):
-    t = time.time(); torch.manual_seed(job.get("seed", 7) + i)
-    w, sr = m.generate_voice_clone(text=f["texto"], language="Spanish", voice_clone_prompt=prompt)
-    x = np.asarray(w[0], dtype=np.float32)
+    t = time.time(); esperado = len(f["texto"]) / 14 + 1.5          # segundos aproximados (~14 letras por segundo)
+    for intento in range(3):   # a veces el modelo no sabe parar: tope de tokens (12 por segundo) y reintento si sale demasiado larga o corta
+        torch.manual_seed(job.get("seed", 7) + i + 1000 * intento)
+        w, sr = m.generate_voice_clone(text=f["texto"], language="Spanish", voice_clone_prompt=prompt, max_new_tokens=int(12 * esperado * 2.2) + 24)
+        x = np.asarray(w[0], dtype=np.float32); d = len(x) / sr
+        if 0.45 * esperado < d < 1.9 * esperado: break
+        print(f"  frase {i + 1}: {d:.1f}s (esperado ~{esperado:.1f}s), reintento", flush=True)
     n = int(len(x) * 44100 / sr); x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x)
     sf.write(f["salida"], x, 44100)
     print(f"{i + 1}/{len(pend)} {n / 44100:.1f}s en {time.time() - t:.0f}s", flush=True)

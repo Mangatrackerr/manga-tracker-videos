@@ -24,7 +24,7 @@ LINEAS = [
      [(7, 3, 130), (7, 3, 650)]),
     ("¡Y su padre la vendió sin pensarlo!",
      [(8, 0, 420), (8, 1, 200, 1.3)]),
-    ("¡Por cierto! Si te está gustando, búscala en Manga Tracker… y guárdala en tu lista con un solo toque. Ahí llevas el registro de todo el manga, manhwa, manhua y anime que sigues: tus listas, tus amigos, tus estadísticas… ¡y hasta medallas! Y todo, gratis.",
+    ("¡Por cierto! Si te está gustando, apúntala en Manga Tracker, la app para trackear lo que lees… y guárdala en tu lista con un solo toque. Ahí llevas el registro de todo el manga, manhwa, manhua y anime que sigues: tus listas, tus amigos, tus estadísticas… ¡y hasta medallas! Solo para trackear… y gratis.",
      ("APP", [(0.0, 5.0, None, None, 3.5, CAP), (5.0, 10.0, None, None, 3.0, CAP), (10.0, 12.0, None, None, 4.0, CAP),
               (12.0, 13.0, None, None, 1.2, CAP), (13.0, 14.3, None, None, 1.2, CAP), (14.3, 16.2, None, None, 3.5, CAP)])),
     ("Pero antes de irse, Paula le soltó a su hermana: Alicia, cuida bien esa cara tan bonita… ¡es lo único que tienes!",
@@ -39,14 +39,15 @@ LINEAS = [
      [(16, 1, 150), (16, 1, 1050), (16, 2, 300)]),
     ("Y lo que encontró dentro… ¡lo cambiaría todo!",
      [(16, 3, 620), (17, 2, 1020, 1.2)]),
-    ("¿Qué crees que esconde el señor?… Te leo en comentarios. Y si la vas a leer, apúntala en Manga Tracker, para no perderte ni un capítulo.",
+    ("¿Qué crees que esconde el señor?… Te leo en comentarios. Y si la vas a leer, apúntala en Manga Tracker, la app para trackear lo que lees.",
      [(17, 3, 600, 1.1), (16, 2, 300, 1.3), (17, 2, 1020, 1.5)]),
 ]
 GANCHO = "LA VENDIERON POR ORO…"  # ≤ 8 palabras, en pantalla desde el segundo 0
 TITULO = "LA DONCELLA SECRETA DEL CONDE · CAP. 1"
-VOZ = "st5"
+VOZ = "qw"
+VOZ_PERFIL = "misteriosa"
 # palabras en color (como en los ejemplos)
 CLAVE = {"padre", "oro", "libre", "paula", "fea", "polvo", "monstruo", "cinco", "madre", "huyó", "hermanas", "sálvame", "muerta",
          "enfermedad", "hambre", "brazos", "alicia", "guapa", "misterioso", "vendió", "bonita", "único", "mansión", "bellunita",
          "isabella", "sola", "señor", "silencio", "castigo", "puerta", "todo", "comentarios", "manga", "tracker", "dos", "gratis", "planificado", "registro", "capítulo", "listas", "estadísticas", "medallas"}
-SUBS = [("Bellunita", "Belunita"), ("Isabella", "Isabela"), ("Manga Tracker", "Manga Tráker"), ("manhwa", "manjua"), ("manhua", "manjúa")]
+SUBS = [("trackear", "trakear"), ("Bellunita", "Belunita"), ("Isabella", "Isabela"), ("Manga Tracker", "Manga Tráker"), ("manhwa", "manjua"), ("manhua", "manjúa")]
