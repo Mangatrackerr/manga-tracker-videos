@@ -26,6 +26,8 @@ if VOZ in EXT:   # voces externas (Chatterbox / Qwen3-TTS): se generan todas las
     import json
     env_py, def_py, script = EXT[VOZ]
     job = {"ref": os.environ.get("VOZ_REF", os.path.join(HERE, "voz_ref_chico.wav")), "frases": []}
+    if getattr(G, "VOZ_DESC", None) or os.environ.get("VOZ_DESC"): job["voz"] = os.environ.get("VOZ_DESC") or G.VOZ_DESC   # Qwen: descripción de la voz
+    if os.environ.get("F0_MAX"): job["f0_max"] = float(os.environ["F0_MAX"])
     for li, (txt, shots) in enumerate(G.LINEAS):
         for pi, p in enumerate(VN.frases(txt)):
             fn = f"{WD}/{VOZ}_{li:02d}_{pi}.wav"
