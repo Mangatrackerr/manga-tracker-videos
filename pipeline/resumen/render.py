@@ -9,6 +9,7 @@ sys.path.insert(0, HERE); import voz_natural as VN
 guion, strip_f, cum_f, WD, OUT = sys.argv[1:6]
 spec = importlib.util.spec_from_file_location("g", guion); G = importlib.util.module_from_spec(spec); spec.loader.exec_module(G)
 os.makedirs(WD, exist_ok=True)
+if os.environ.get("MAX_LINEAS"): G.LINEAS = G.LINEAS[:int(os.environ["MAX_LINEAS"])]   # pruebas cortas (p. ej. los primeros ~20 s)
 W, H, FPS = 1080, 1920, 30
 F_BIG = ImageFont.truetype(f"{P}/LuckiestGuy.ttf", 118); F_HOOK = ImageFont.truetype(f"{P}/LuckiestGuy.ttf", 104)
 F_SM = ImageFont.truetype(f"{P}/Montserrat-Black.ttf", 40); F_END = ImageFont.truetype(f"{P}/LuckiestGuy.ttf", 92)
@@ -20,16 +21,18 @@ def say(t):
 
 # ---------- 1) voz: frase a frase para saber dónde cae cada palabra ----------
 VOZ = os.environ.get("VOZ", G.VOZ)   # "st5" (Supertonic) o "cb" (Chatterbox, entorno propio en CB_PY)
-if VOZ == "cb":   # Chatterbox: se generan todas las frases que falten de una vez (el modelo tarda en cargar)
+EXT = {"cb": ("CB_PY", "/home/claude/cbenv/bin/python", "voz_chatterbox.py"), "qw": ("QW_PY", "/home/claude/qwenv/bin/python", "voz_qwen.py")}
+if VOZ in EXT:   # voces externas (Chatterbox / Qwen3-TTS): se generan todas las frases que falten de una vez (el modelo tarda en cargar)
     import json
-    job = {"ref": os.path.join(HERE, "voz_ref_chico.wav"), "frases": []}
+    env_py, def_py, script = EXT[VOZ]
+    job = {"ref": os.environ.get("VOZ_REF", os.path.join(HERE, "voz_ref_chico.wav")), "frases": []}
     for li, (txt, shots) in enumerate(G.LINEAS):
         for pi, p in enumerate(VN.frases(txt)):
-            fn = f"{WD}/cb_{li:02d}_{pi}.wav"
+            fn = f"{WD}/{VOZ}_{li:02d}_{pi}.wav"
             if not os.path.exists(fn): job["frases"].append({"texto": say(p), "tipo": VN.tipo(p), "salida": fn})
     if job["frases"]:
-        json.dump(job, open(f"{WD}/cb_trabajo.json", "w", encoding="utf-8"), ensure_ascii=False)
-        subprocess.run([os.environ.get("CB_PY", "/home/claude/cbenv/bin/python"), os.path.join(HERE, "voz_chatterbox.py"), f"{WD}/cb_trabajo.json"], check=True)
+        json.dump(job, open(f"{WD}/{VOZ}_trabajo.json", "w", encoding="utf-8"), ensure_ascii=False)
+        subprocess.run([os.environ.get(env_py, def_py), os.path.join(HERE, script), f"{WD}/{VOZ}_trabajo.json"], check=True)
 def _recorta(a):   # quita silencios del principio y del final (Chatterbox los deja)
     thr = 0.02 * np.abs(a).max(); idx = np.where(np.abs(a) > thr)[0]
     a = a[max(0, idx[0] - 600):idx[-1] + 2400].copy(); n = min(len(a), 1300); a[-n:] *= np.linspace(1, 0, n)
@@ -45,7 +48,7 @@ for li, (txt, shots) in enumerate(G.LINEAS):
             a, sr = VN.generar(say(p), VOZ, seed=li * 10 + pi); sf.write(fn, a, sr)
         a, sr = sf.read(fn); assert sr == SR
         if a.ndim > 1: a = a.mean(1)
-        if VOZ == "cb": a = _recorta(a) * 10 ** (VN.GAIN_DB[VN.tipo(p)] / 20)
+        if VOZ in EXT: a = _recorta(a) * 10 ** (VN.GAIN_DB[VN.tipo(p)] / 20)
         # palabras repartidas por nº de letras dentro de la frase; tras "…" o "," se suma el hueco de la pausa
         ws = p.split(); L = [len(re.sub(r"\W", "", w)) + 1.5 for w in ws]
         P_ = [6.0 if w.endswith("…") else 2.5 if w.endswith((",", ":")) else 0 for w in ws]
