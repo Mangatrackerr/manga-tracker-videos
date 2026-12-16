@@ -37,7 +37,9 @@ if VOZ in EXT:   # voces externas (Chatterbox / Qwen3-TTS): se generan todas las
             if not os.path.exists(fn): job["frases"].append({"texto": say(p), "tipo": VN.tipo(p), "salida": fn})
     if job["frases"]:
         json.dump(job, open(f"{WD}/{VOZ}_trabajo.json", "w", encoding="utf-8"), ensure_ascii=False)
-        subprocess.run([os.environ.get(env_py, def_py), os.path.join(HERE, script), f"{WD}/{VOZ}_trabajo.json"], check=True)
+        for _ in range(20):   # el script genera unas pocas frases por proceso; se relanza hasta que no falte ninguna
+            subprocess.run([os.environ.get(env_py, def_py), os.path.join(HERE, script), f"{WD}/{VOZ}_trabajo.json"], check=True)
+            if all(os.path.exists(f["salida"]) for f in job["frases"]): break
 def _recorta(a):   # quita silencios del principio y del final (Chatterbox los deja)
     thr = 0.02 * np.abs(a).max(); idx = np.where(np.abs(a) > thr)[0]
     a = a[max(0, idx[0] - 600):idx[-1] + 2400].copy(); n = min(len(a), 1300); a[-n:] *= np.linspace(1, 0, n)

@@ -26,7 +26,7 @@ LINEAS = [
     ("¡Por cierto! Si te está gustando, apúntala en Manga Tracker, la app para trackear lo que lees… y guárdala en tu lista con un solo toque. Ahí llevas el registro de todo el manga, manhwa, manhua y anime que sigues: tus listas, tus amigos, tus estadísticas… ¡y hasta medallas! Solo para trackear… y gratis.",
      ("APP", [(0.0, 5.0, None, None, 3.5, CAP), (5.0, 10.0, None, None, 3.0, CAP), (10.0, 12.0, None, None, 4.0, CAP),
               (12.0, 13.0, None, None, 1.2, CAP), (13.0, 14.3, None, None, 1.2, CAP), (14.3, 16.2, None, None, 3.5, CAP)])),
-    ("Pero al despertar… ¡está sin camiseta, encerrado en una jaula, sobre un carruaje!",
+    ("Pero al despertar… ¡está medio desnudo, encerrado en una jaula, sobre un carruaje!",
      [(9, 1, 150), (9, 2, 900), (9, 3, 250)]),
     ("Gente que habla un idioma que nunca ha oído, soldados con armadura… ¡Ha caído en otro mundo!",
      [(10, 1, 500), (10, 3, 860), (11, 0, 300), (11, 1, 120)]),

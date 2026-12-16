@@ -2,7 +2,9 @@
 # Uso: /home/claude/qwenv/bin/python pipeline/resumen/voz_qwen.py <trabajo.json>
 # 1) VoiceDesign crea la voz una vez a partir de una descripción (VOZ_QW); 2) el modelo Base la clona en todas las frases (timbre estable).
 # (Pedir la emoción frase a frase con VoiceDesign cambiaba el timbre de una frase a otra.)
-import sys, json, os, time, torch, soundfile as sf, numpy as np
+import sys, json, os, time, gc, signal, torch, soundfile as sf, numpy as np
+def _alarma(*a): raise TimeoutError()
+signal.signal(signal.SIGALRM, _alarma)
 from qwen_tts import Qwen3TTSModel
 torch.set_num_threads(os.cpu_count() or 2)
 job = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -15,7 +17,7 @@ EMO = {"!": "Dilo con mucha energía y emoción, con énfasis, casi exclamando."
        ".": "Dilo con tono de narrador, natural y fluido."}
 REF_TXT = "No te imaginas lo que pasó después… Nadie se lo esperaba. Y lo peor es que, al final, todo cambió para siempre."
 ref = os.path.join(os.path.dirname(job["frases"][0]["salida"]) if job["frases"] else ".", "qw_ref.wav")
-pend = [f for f in job["frases"] if not os.path.exists(f["salida"])]
+pend = [f for f in job["frases"] if not os.path.exists(f["salida"])][:job.get("max_por_proceso", 7)]   # tras ~10 frases el proceso se atasca: se reinicia cada 7
 if pend and not os.path.exists(ref):   # 1) se diseña la voz UNA vez (descripción en texto) y se guarda como referencia
     t0 = time.time(); d = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
     import librosa
@@ -35,7 +37,13 @@ for i, f in enumerate(pend):
     t = time.time(); esperado = len(f["texto"]) / 14 + 1.5          # segundos aproximados (~14 letras por segundo)
     for intento in range(3):   # a veces el modelo no sabe parar: tope de tokens (12 por segundo) y reintento si sale demasiado larga o corta
         torch.manual_seed(job.get("seed", 7) + i + 1000 * intento)
-        w, sr = m.generate_voice_clone(text=f["texto"], language="Spanish", voice_clone_prompt=prompt, max_new_tokens=int(12 * esperado * 2.2) + 24)
+        signal.alarm(int(60 + 25 * esperado))   # si una frase se atasca, se corta y se reintenta con otra semilla
+        try:
+            w, sr = m.generate_voice_clone(text=f["texto"], language="Spanish", voice_clone_prompt=prompt, max_new_tokens=int(12 * esperado * 2.2) + 24)
+        except TimeoutError:
+            print(f"  frase {i + 1}: atascada, reintento", flush=True); continue
+        finally:
+            signal.alarm(0); gc.collect()
         x = np.asarray(w[0], dtype=np.float32); d = len(x) / sr
         if 0.45 * esperado < d < 1.9 * esperado: break
         print(f"  frase {i + 1}: {d:.1f}s (esperado ~{esperado:.1f}s), reintento", flush=True)
