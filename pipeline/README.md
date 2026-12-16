@@ -13,6 +13,12 @@ mkdir -p pipeline/whisper && cd pipeline/whisper && curl -sSL https://github.com
 ```
 Necesita también `pdfimages` (poppler-utils) y `ffmpeg`.
 
+Voz Chatterbox (en prueba desde el 16/12, `VOZ=cb`): necesita que Hugging Face esté permitido (ya lo está en la cuenta de Xavi) y un entorno aparte (~6 GB, ~10 min):
+```bash
+python3 -m venv /home/claude/cbenv && /home/claude/cbenv/bin/pip install -q chatterbox-tts==0.1.7 "setuptools<81"
+VOZ=cb python3 pipeline/resumen/render.py ...   # ~10 s de cálculo por cada segundo de voz (un resumen ≈ 20 min); revisa con Whisper: a veces añade muletillas ("ehh", palabras repetidas) → borra ese cb_LL_F.wav y vuelve a lanzar
+```
+
 ## Archivos
 - `resumen/render.py` — motor. `python3 pipeline/resumen/render.py <guion.py> <strip_limpia.png> <cum.npy> <carpeta_trabajo> <salida.mp4>`
 - `resumen/voz_natural.py` — voz "natural" (frase entera, varias tomas, énfasis en ¡! y duda en ¿?, sin procesado extra). Usa `comun/voz_viva.py`.
