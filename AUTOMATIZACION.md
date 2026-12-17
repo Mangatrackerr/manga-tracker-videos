@@ -63,3 +63,4 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
   y la cola queda con 3 resúmenes: doncella, casado, futuro. Ya programados en Metricool antes del cambio: 16/12 y 17/12 (vídeos animados antiguos).
 - 16/12/2026: voces nuevas con Qwen3-TTS (gratis, Apache-2.0; Hugging Face permitido en la cuenta de Xavi): doncella=misteriosa, futuro=locutor, casado=joven.
 - 16/12/2026: se recupera el código del estilo animado (`pipeline/satira/`, guía en `GUIA_ANIMADO.md`) como reserva: si quedan menos de 4, lote de 4 animados.
+- 17/12/2026 (sesión en directo): la tarea de las 07:54 no llegó a ejecutarse (límite de uso). Programados a mano 18/12 14:30 (doncella) y 21:00 (casado).
