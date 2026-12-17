@@ -40,6 +40,8 @@ VOZ=cb python3 pipeline/resumen/render.py ...   # ~10 s de cálculo por cada seg
    Nunca uses páginas de publicidad del grupo, créditos ni el cartel final.
 3. Guion `pipeline/resumen/<obra>_cap1.py` (copia `casado_cap1.py`):
    - `LINEAS = [(frase, [tomas])]`, toma = `(hoja, columna, y_en_hoja[, zoom])`; cambia de viñeta cada 1,5–3 s.
+   - **Manda la imagen, no el texto** (Xavi, 17/12): tomas de dibujo (personajes, acción, caras, escenarios); nada de tomas dominadas por bocadillos
+     o cajas de narración; si una viñeta buena tiene bocadillos, encuadra con zoom (1.2–1.6) sobre el dibujo dejándolos fuera.
    - Primera frase = gancho fuerte (¡…!), `GANCHO` = texto en pantalla ≤ 8 palabras desde el fotograma 0.
    - Resumen fiel y literal del capítulo, contado seguido; ¡! para énfasis y ¿…? para duda, "…" para pausas.
    - Anuncio de mitad (en el punto más tenso, ~40–50 % del vídeo): la línea `("¡Por cierto! …", ("APP", [clips con CAP]))` igual que en los guiones existentes.
