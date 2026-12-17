@@ -47,6 +47,7 @@ GANCHO = "PIDIÓ UNA FAMILIA… Y ACABÓ ESCLAVO"
 TITULO = "CÓMO ME CONVERTÍ EN UN HOMBRE CASADO EN OTRO MUNDO · CAP. 1"
 VOZ = "qw"
 VOZ_PERFIL = "joven"
+MUSICA = "drama"   # ambiente de la música (pipeline/comun/musica.py)
 CLAVE = {"papá", "noel", "familia", "mundo", "nochebuena", "solo", "padres", "accidente", "limosna", "soltarse", "deseo", "lotería",
          "sincero", "esposa", "conejo", "hija", "mangosta", "loco", "nieve", "preciosa", "metro", "jaula", "carruaje", "esclavos",
          "venderlos", "nadie", "esperanza", "felicidad", "pan", "niña", "rubia", "comentarios", "manga", "tracker", "gratis",

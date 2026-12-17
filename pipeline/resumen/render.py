@@ -73,13 +73,12 @@ voz = np.concatenate(audio); voz = np.pad(voz, (0, int(TOTAL * SR) - len(voz) + 
 sf.write(f"{WD}/voz.wav", voz, SR)
 print("duración", round(TOTAL, 1), "s")
 
-# ---------- 2) música oscura original (sin batería) ----------
-mus = f"{WD}/musica.wav"
-if not os.path.exists(mus):
-    lofi.OUTD = WD
-    bpm = 64; bars = int(TOTAL / (4 * 60 / bpm)) + 2
-    lofi.track("musica", bpm, [[45, 57, 60, 64, 69], [41, 57, 60, 65, 69], [38, 57, 62, 65, 69], [40, 56, 59, 64, 68]],
-               lead="pad", seed=29, bars=bars, mel_density=0.22, drums=False)
+# ---------- 2) música original, distinta en cada vídeo y según el ambiente (G.MUSICA), sin copyright ----------
+import zlib, musica as MU
+AMBIENTE = os.environ.get("MUSICA") or getattr(G, "MUSICA", "tension")
+SEMILLA = zlib.crc32(os.path.basename(guion).encode()) % 100000          # semilla propia de cada obra → pista única
+mus = f"{WD}/musica_{AMBIENTE}_{SEMILLA}.wav"
+if not os.path.exists(mus): print("música:", MU.generar(AMBIENTE, SEMILLA, TOTAL + 2, mus))
 
 # ---------- 3) tomas sobre la tira ----------
 S = cv2.imread(strip_f); cum = np.load(cum_f); SH = S.shape[0]

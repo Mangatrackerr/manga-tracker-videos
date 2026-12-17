@@ -46,6 +46,7 @@ GANCHO = "LA VENDIERON POR ORO…"  # ≤ 8 palabras, en pantalla desde el segun
 TITULO = "LA DONCELLA SECRETA DEL CONDE · CAP. 1"
 VOZ = "qw"
 VOZ_PERFIL = "misteriosa"
+MUSICA = "tension"   # ambiente de la música (pipeline/comun/musica.py)
 # palabras en color (como en los ejemplos)
 CLAVE = {"padre", "oro", "libre", "paula", "fea", "polvo", "monstruo", "cinco", "madre", "huyó", "hermanas", "sálvame", "muerta",
          "enfermedad", "hambre", "brazos", "alicia", "guapa", "misterioso", "vendió", "bonita", "único", "mansión", "bellunita",

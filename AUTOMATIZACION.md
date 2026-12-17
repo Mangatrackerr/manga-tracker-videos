@@ -20,7 +20,7 @@ El repo se vació y se rehízo desde cero el 16/12/2026: solo queda el formato n
    - Cuando crees un lote animado, notifica a Xavi (lote creado y que puede pasarte capítulos 1 cuando quiera para volver a los resúmenes).
 5. **Voz de los resúmenes (16/12)**: Qwen3-TTS con las voces fijas de `pipeline/resumen/voces/` (`VOZ = "qw"`, `VOZ_PERFIL`), elegida según la sinopsis:
    `misteriosa` (terror, suspense, drama oscuro), `locutor` (acción/épica; la favorita de Xavi y la de por defecto), `joven` (comedia, romance ligero, isekai desenfadado),
-   `latino` (reserva). Nunca voz de chica. Los vídeos animados de reserva siguen con sus voces Supertonic (st5/st0/st4).
+   `latino` (reserva). Nunca voz de chica. Música propia distinta en cada vídeo según el ambiente (`MUSICA`, ver pipeline/README.md). Los vídeos animados de reserva siguen con sus voces Supertonic (st5/st0/st4).
 6. **Texto del post**: el nombre de la obra va en el texto y en el primer comentario, nunca en pantalla. El texto acaba con la pregunta para comentarios.
 7. **Revisión semanal (cada lunes)**: sección 3.
 

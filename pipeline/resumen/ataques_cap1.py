@@ -50,6 +50,7 @@ GANCHO = "SUS ATAQUES BÁSICOS LO ROBAN TODO"
 TITULO = "MIS ATAQUES BÁSICOS LO ROBAN TODO · CAP. 1"
 VOZ = "qw"
 VOZ_PERFIL = "locutor"   # acción / juego / épica
+MUSICA = "epica"   # ambiente de la música (pipeline/comun/musica.py)
 CLAVE = {"básicos", "robarlo", "todo", "cima", "dioses", "cerbero", "infierno", "bestia", "qingge", "cuarto", "juego", "renacido",
          "viva", "hielo", "monstruos", "tragedia", "casco", "superdivino", "hurto", "arcano", "atributos", "identidad", "vida",
          "arquero", "tiandi", "aldea", "espinas", "defensa", "robar", "nivel", "objetos", "espalda", "flecha", "doscientos", "piedad",

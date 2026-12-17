@@ -47,6 +47,7 @@ GANCHO = "ROBA PODER A LOS MONSTRUOS"  # ≤ 8 palabras, en pantalla desde el se
 TITULO = "INICIANDO SESIÓN EN 10.000 AÑOS EN EL FUTURO · CAP. 1"
 VOZ = "qw"
 VOZ_PERFIL = "locutor"
+MUSICA = "epica"   # ambiente de la música (pipeline/comun/musica.py)
 CLAVE = {"monstruo", "monstruos", "fuerza", "pesadilla", "pesadillas", "lu", "sheng", "reencarnó", "trescientos", "grietas", "cielo",
          "humanidad", "poder", "artes", "marciales", "problema", "salud", "siete", "ocho", "durmiendo", "ruinas", "doscientos",
          "examen", "cajas", "padre", "veinte", "mil", "hermana", "nueve", "igual", "entrenar", "seis", "rendido", "zombi",

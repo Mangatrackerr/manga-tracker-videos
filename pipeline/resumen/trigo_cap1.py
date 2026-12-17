@@ -57,6 +57,7 @@ GANCHO = "SE CASÓ… Y DESAPARECIÓ"
 TITULO = "MI ESPOSA ME ESPERABA EN EL CAMPO DE TRIGO · CAP. 1"
 VOZ = "qw"
 VOZ_PERFIL = "locutor"
+MUSICA = "drama"   # ambiente de la música (pipeline/comun/musica.py)
 CLAVE = {"primer", "amor", "desapareció", "elric", "catorce", "padre", "casar", "tiria", "wibin", "preciosa", "noble", "comerciante",
          "sentido", "dorado", "trigo", "verdes", "anillos", "casaron", "criada", "verdad", "deudas", "boda", "vendida", "disculparse",
          "llorando", "cama", "anular", "nobles", "herramienta", "madre", "desaparecer", "dinero", "planes", "lluvia", "kashar",

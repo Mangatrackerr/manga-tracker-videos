@@ -47,7 +47,7 @@ VOZ=cb python3 pipeline/resumen/render.py ...   # ~10 s de cálculo por cada seg
    - Resumen fiel y literal del capítulo, contado seguido; ¡! para énfasis y ¿…? para duda, "…" para pausas.
    - Anuncio de mitad (en el punto más tenso, ~40–50 % del vídeo): la línea `("¡Por cierto! …", ("APP", [clips con CAP]))` igual que en los guiones existentes.
    - Última frase: pregunta para comentarios + "apúntala en Manga Tracker…". Luego sale sola la pantalla final (¿Parte 2? + logo + Gratis en Play Store).
-   - `VOZ = "qw"` + `VOZ_PERFIL` (según el tono de la obra), `SUBS` para pronunciación (manhwa→manjua, Manga Tracker→Manga Tráker, nombres extranjeros), `CLAVE` = palabras en amarillo.
+   - `VOZ = "qw"` + `VOZ_PERFIL` y `MUSICA` (según el tono de la obra), `SUBS` para pronunciación (manhwa→manjua, Manga Tracker→Manga Tráker, nombres extranjeros), `CLAVE` = palabras en amarillo.
    - Nada de viñetas con sexo explícito ni de autolesiones (se cuentan con tacto, sin mostrarlas).
 4. Hoja de tomas antes de renderizar (miniaturas de cada toma) → render → tira de fotogramas a 1/s → `python3 pipeline/comun/revisar_voz.py` sobre trozos de 25 s.
    Corrige lo que Whisper entienda mal (reescribe la frase y borra su `.wav` de la carpeta de trabajo: `<voz>_<línea>_<frase>.wav`).
@@ -56,7 +56,8 @@ VOZ=cb python3 pipeline/resumen/render.py ...   # ~10 s de cálculo por cada seg
 ## Estilo fijado
 - Viñetas con golpe de cámara al entrar + zoom/paneo lento; sin título de la obra en pantalla.
 - Subtítulos Luckiest Guy 118, blanco con contorno negro, palabras clave en amarillo #FFE14D, 1–3 palabras, centrados (y=1250; y=1760 durante el anuncio).
-- Música original oscura (pad, 64 bpm, sin batería) a 0,22 con sidechain; mezcla a −14 LUFS.
+- Música original DISTINTA en cada vídeo (`comun/musica.py`, sin copyright): en el guion `MUSICA = "tension" | "epica" | "oscura_epica" | "drama" | "ligera"`
+  según lo que se narra; la semilla sale del nombre de la obra (cambian progresión, tono, tempo, instrumentos y melodía). A 0,22 con sidechain; mezcla a −14 LUFS.
 - Anuncio de mitad: viñeta difuminada de fondo, logo + "MANGA TRACKER" arriba, móvil con la grabación de Xavi que sube desde abajo.
 - Funciones reales de la app (no inventar otras): buscar anime/manga/manhwa/manhua/novelas, filtros, Mi Lista con estados (viendo, completado,
   en pausa, abandonado, planificado) y capítulo exacto, listas personalizadas públicas/privadas, ficha, recomendaciones, nuevos capítulos,

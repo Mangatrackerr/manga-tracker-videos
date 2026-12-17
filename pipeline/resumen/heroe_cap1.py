@@ -59,6 +59,7 @@ GANCHO = "LO TRAICIONARON… Y HA VUELTO"
 TITULO = "LA RESURRECCIÓN DEL CATASTRÓFICO HÉROE · CAP. 1"
 VOZ = "qw"
 VOZ_PERFIL = "locutor"   # acción épica, venganza
+MUSICA = "oscura_epica"   # ambiente de la música (pipeline/comun/musica.py)
 CLAVE = {"héroe", "fuerte", "traicionaron", "lee", "gun", "trece", "pollo", "hugo", "morir", "mañana", "catástrofes", "santos",
          "torre", "diablo", "humanidad", "dioses", "despertados", "poder", "decimotercero", "monstruos", "solo", "ojo", "rojo",
          "dinero", "recompensa", "fuego", "corriendo", "consiguió", "espalda", "trampa", "parar", "sobrevivir", "vengarse", "veinte",
