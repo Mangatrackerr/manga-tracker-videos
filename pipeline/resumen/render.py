@@ -111,7 +111,9 @@ for li, (txt, shots) in enumerate(G.LINEAS):
         plan.append((a + (b - a) * si / n, a + (b - a) * (si + 1) / n, strip_y(*sh[:3]), z))
 plan[0] = (0, plan[0][1], plan[0][2], plan[0][3])
 def view(cy, z, u, seed):
-    rr = random.Random(seed); zz = z * (1.0 + 0.09 * u) * (1.07 - 0.07 * min(1, u * 8))   # golpe de cámara al entrar + zoom lento
+    # manhwa = formato vertical para móvil: encuadre a TODO el ancho de la viñeta; zoom máximo 1.1 (Xavi, 17/12: "demasiado zoom")
+    z = min(z, float(os.environ.get("ZOOM_MAX", getattr(G, "ZOOM_MAX", 1.1))))
+    rr = random.Random(seed); zz = z * (1.0 + 0.04 * u) * (1.03 - 0.03 * min(1, u * 8))   # golpe de cámara suave al entrar + zoom muy lento
     ww = 720 / zz; hh = ww * H / W
     dx = (rr.uniform(-1, 1) * 0.5 * (720 - ww)) * (1 - u) if ww < 720 else 0
     dy = rr.uniform(-1, 1) * 60 * (u - 0.5)
