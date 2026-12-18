@@ -10,12 +10,12 @@ El repo se vació y se rehízo desde cero el 16/12/2026: solo queda el formato n
    en mitad del vídeo (grabación de Xavi dentro de un móvil) y al final (pregunta + Manga Tracker + "Gratis en Play Store").
 3. **Nunca se repite un vídeo.** Sin resubidas.
 4. **Los resúmenes solo se pueden hacer con los capítulos que pasa Xavi** (PDF); la tarea automática no los crea. **Reserva** (decidido por Xavi el 16/12):
-   - Si `python3 pipeline/estado.py quedan` da **menos de 4**, crea HOY un lote de **4 vídeos de estilo "todo animado"** (2 días más de cola) siguiendo
+   - Si `python3 pipeline/estado.py quedan` da **2 o menos**, crea HOY un lote de **4 vídeos de estilo "todo animado"** (2 días más de cola) siguiendo
      `pipeline/satira/GUIA_ANIMADO.md` (sección "1. ¿Hace falta un lote nuevo?" y reglas de estilo 3–9: personaje, escenario y animación distintos en cada vídeo,
      gancho en el fotograma 0, voz revisada con Whisper, una sola voz por tema, 2 "contenido" sin app + 2 con la app integrada). Lote de referencia: `pipeline/satira/lote_2026-12-14c.py`.
      Temas nuevos de verdad: comprueba `pipeline/satira/temas_usados.txt` y no repitas ninguno (añade allí los nuevos).
      Regístralo con `python3 pipeline/estado.py registrar <lote> pipeline/textos_<lote>.json animado`, commit + push.
-   - Se repite cada vez que la cola baje de 4, hasta que Xavi pase capítulos nuevos. Los resúmenes tienen prioridad en la cola: en cuanto haya, salen antes que los animados.
+   - Se repite cada vez que la cola baje a 2 o menos, hasta que Xavi pase capítulos nuevos. Los resúmenes tienen prioridad en la cola: en cuanto haya, salen antes que los animados.
    - Si no hay vídeo para un hueco (falla el lote), déjalo vacío y avísalo. NUNCA repitas un vídeo.
    - Cuando crees un lote animado, notifica a Xavi (lote creado y que puede pasarte capítulos 1 cuando quiera para volver a los resúmenes).
 5. **Voz de los resúmenes (16/12)**: Qwen3-TTS con las voces fijas de `pipeline/resumen/voces/` (`VOZ = "qw"`, `VOZ_PERFIL`), elegida según la sinopsis:
@@ -66,3 +66,4 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 17/12/2026 (sesión en directo): la tarea de las 07:54 no llegó a ejecutarse (límite de uso). Programados a mano 18/12 14:30 (doncella) y 21:00 (casado).
 - 17/12/2026: 3 resúmenes nuevos (Xavi pide que manden las imágenes, no los bocadillos): heroe (locutor), trigo (locutor), ataques (locutor). Cola: futuro, heroe, trigo, ataques.
 - 18/12/2026 (tarea automática): 18/12 ya estaba programado. Programados 19/12 14:30 (futuro) y 21:00 (heroe). Cola: trigo, ataques (2).
+- 18/12/2026: Xavi cambia el umbral del lote animado de reserva: se crea cuando `quedan` da 2 o menos (antes, menos de 4).

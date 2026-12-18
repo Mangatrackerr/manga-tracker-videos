@@ -52,7 +52,7 @@ Instrucciones para la tarea programada (se ejecuta cada día a las 07:54 hora de
    Para los vídeos de "contenido" (sin app) no uses `A_app` ni `A_send` con la app; cierra con `A_fin` sin el texto "Gratis en Play Store" (o sin `A_fin`).
 
 ## 1. ¿Hace falta un lote nuevo?
-Ejecuta `python3 pipeline/estado.py quedan` (nº de temas nuevos sin publicar). **Si quedan menos de 6**, crea un lote nuevo HOY
+Ejecuta `python3 pipeline/estado.py quedan` (nº de temas nuevos sin publicar). **Si quedan 2 o menos** (umbral vigente desde el 18/12/2026; antes menos de 6 y luego menos de 4), crea un lote nuevo HOY
 (haya o no grabaciones nuevas). Si hay grabaciones nuevas en `grabaciones/`, úsalas para las escenas de la app; si no, usa la más reciente de `procesadas/`.
 1. Monta el entorno (sección "Montaje del entorno" del README). Fuentes: `pipeline/*.ttf` → `pipeline/fonts/`. Logo: `pipeline/logo.png`.
 2. Grabación nueva: si pesa mucho o va a 60 fps, recomprímela a 30 fps sin audio (CRF 25). Analízala (fotogramas a 1/s) y haz un mapa segundo a segundo.
