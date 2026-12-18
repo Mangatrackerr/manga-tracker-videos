@@ -65,3 +65,4 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 16/12/2026: se recupera el código del estilo animado (`pipeline/satira/`, guía en `GUIA_ANIMADO.md`) como reserva: si quedan menos de 4, lote de 4 animados.
 - 17/12/2026 (sesión en directo): la tarea de las 07:54 no llegó a ejecutarse (límite de uso). Programados a mano 18/12 14:30 (doncella) y 21:00 (casado).
 - 17/12/2026: 3 resúmenes nuevos (Xavi pide que manden las imágenes, no los bocadillos): heroe (locutor), trigo (locutor), ataques (locutor). Cola: futuro, heroe, trigo, ataques.
+- 18/12/2026 (tarea automática): 18/12 ya estaba programado. Programados 19/12 14:30 (futuro) y 21:00 (heroe). Cola: trigo, ataques (2).
