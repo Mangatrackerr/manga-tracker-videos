@@ -9,15 +9,26 @@ El repo se vació y se rehízo desde cero el 16/12/2026: solo queda el formato n
    Los vídeos 3D quedan retirados; el estilo "todo animado" solo como reserva (regla 4). Todos los resúmenes llevan la app
    en mitad del vídeo (grabación de Xavi dentro de un móvil) y al final (pregunta + Manga Tracker + "Gratis en Play Store").
 3. **Nunca se repite un vídeo.** Sin resubidas.
-4. **Los resúmenes solo se pueden hacer con los capítulos que pasa Xavi** (PDF); la tarea automática no los crea. **Reserva** (decidido por Xavi el 16/12):
-   - Si `python3 pipeline/estado.py quedan` da **2 o menos**, crea HOY un lote de **4 vídeos de estilo "todo animado"** (2 días más de cola) siguiendo
-     `pipeline/satira/GUIA_ANIMADO.md` (sección "1. ¿Hace falta un lote nuevo?" y reglas de estilo 3–9: personaje, escenario y animación distintos en cada vídeo,
-     gancho en el fotograma 0, voz revisada con Whisper, una sola voz por tema, 2 "contenido" sin app + 2 con la app integrada). Lote de referencia: `pipeline/satira/lote_2026-12-14c.py`.
-     Temas nuevos de verdad: comprueba `pipeline/satira/temas_usados.txt` y no repitas ninguno (añade allí los nuevos).
-     Regístralo con `python3 pipeline/estado.py registrar <lote> pipeline/textos_<lote>.json animado`, commit + push.
-   - Se repite cada vez que la cola baje a 2 o menos, hasta que Xavi pase capítulos nuevos. Los resúmenes tienen prioridad en la cola: en cuanto haya, salen antes que los animados.
-   - Si no hay vídeo para un hueco (falla el lote), déjalo vacío y avísalo. NUNCA repitas un vídeo.
-   - Cuando crees un lote animado, notifica a Xavi (lote creado y que puede pasarte capítulos 1 cuando quiera para volver a los resúmenes).
+4. **Cuándo crear vídeos nuevos (Xavi, 18/12)**: solo cuando `python3 pipeline/estado.py quedan` da **2 o menos**. Entonces, por este orden:
+   a) **Resúmenes con los capítulos 1 de Drive.** Xavi deja los PDF en la carpeta de Google Drive **"Manga Tracker - Capitulos 1"**
+      (id `1NdrcuflTuo8Rfup5Bvq2gVu0cr75WLke`). El nombre del PDF es el nombre de la obra.
+      - Lista la carpeta (`search_files`, query `parentId = '1NdrcuflTuo8Rfup5Bvq2gVu0cr75WLke' and mimeType = 'application/pdf'`) y descarta los ids que ya estén
+        en `pipeline/resumen/capitulos_usados.txt`. Coge los **2 más antiguos** (por fecha de subida).
+      - Descárgalo con `download_file_content` (el PDF se guarda en disco, la ruta sale en el resultado; cópialo a una carpeta de trabajo fuera del repo).
+      - Haz el resumen entero siguiendo `pipeline/README.md` → "Hacer un resumen" (y las reglas 2, 5 y 6), de uno en uno. Slug corto de la obra para los archivos.
+      - Da de alta (`estado.py alta`), commit + push. **El PDF y las imágenes del capítulo NUNCA se suben al repo** (es público y son de terceros).
+      - Después: añade `<id_drive> <slug> <fecha>` a `pipeline/resumen/capitulos_usados.txt`, borra el PDF y la carpeta de trabajo del disco
+        y manda el PDF a la papelera de Drive (`trash_file`). Si Drive no deja (pasa con los archivos subidos a mano), no insistas: queda en
+        `capitulos_usados.txt` y no se vuelve a usar; díselo a Xavi en el resumen para que lo borre él.
+      - Si un PDF no sirve (no es un capítulo 1, ilegible, contenido sexual explícito…), apúntalo igual en `capitulos_usados.txt` con el motivo y pasa al siguiente.
+   b) **Si no hay capítulos 1 en Drive** (o salen menos de los que hacen falta para cubrir los huecos libres de hoy y mañana), crea un lote de
+      **4 vídeos de estilo "todo animado"** siguiendo `pipeline/satira/GUIA_ANIMADO.md` (sección "1. ¿Hace falta un lote nuevo?" y reglas de estilo 3–9: personaje,
+      escenario y animación distintos en cada vídeo, gancho en el fotograma 0, voz revisada con Whisper, una sola voz por tema, 2 "contenido" sin app + 2 con la app integrada).
+      Lote de referencia: `pipeline/satira/lote_2026-12-14c.py`. Temas nuevos de verdad: comprueba `pipeline/satira/temas_usados.txt` y no repitas ninguno (añade allí los nuevos).
+      Regístralo con `python3 pipeline/estado.py registrar <lote> pipeline/textos_<lote>.json animado`, commit + push, y notifica a Xavi
+      (lote animado creado porque no quedan capítulos 1 en Drive).
+   - Los resúmenes tienen prioridad en la cola: en cuanto haya, salen antes que los animados.
+   - Renderiza de uno en uno. Si no hay vídeo para un hueco (falla todo), déjalo vacío y avísalo. NUNCA repitas un vídeo.
 5. **Voz de los resúmenes (16/12)**: Qwen3-TTS con las voces fijas de `pipeline/resumen/voces/` (`VOZ = "qw"`, `VOZ_PERFIL`), elegida según la sinopsis:
    `misteriosa` (terror, suspense, drama oscuro), `locutor` (acción/épica; la favorita de Xavi y la de por defecto), `joven` (comedia, romance ligero, isekai desenfadado),
    `latino` (reserva). Nunca voz de chica. Música propia distinta en cada vídeo según el ambiente (`MUSICA`, ver pipeline/README.md). Los vídeos animados de reserva siguen con sus voces Supertonic (st5/st0/st4).
@@ -52,7 +63,8 @@ Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:
 3. Escríbelo en `revisiones/<fecha>.md` (tabla + conclusiones + qué cambiar en los próximos resúmenes).
 4. Notifica a Xavi el resumen (media de visitas vs la semana anterior, mejor y peor vídeo, qué cambiarías).
 
-## 4. Cuando Xavi pasa capítulos nuevos (sesión en directo, no la tarea automática)
+## 4. Cuando Xavi pasa capítulos nuevos en una sesión en directo
+Lo normal desde el 18/12 es que los deje en Drive y los haga la tarea automática (regla 4a). Si los pasa en directo:
 Sigue `pipeline/README.md` → "Hacer un resumen". Por cada vídeo: `videos/resumen_<obra>_cap1.mp4` + `pipeline/resumen/<obra>_cap1.py` +
 `pipeline/resumen/<obra>_cap1_post.json`, y `python3 pipeline/estado.py alta resumen_<obra>_cap1 pipeline/resumen/<obra>_cap1_post.json`.
 Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de terceros).
@@ -67,3 +79,4 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 17/12/2026: 3 resúmenes nuevos (Xavi pide que manden las imágenes, no los bocadillos): heroe (locutor), trigo (locutor), ataques (locutor). Cola: futuro, heroe, trigo, ataques.
 - 18/12/2026 (tarea automática): 18/12 ya estaba programado. Programados 19/12 14:30 (futuro) y 21:00 (heroe). Cola: trigo, ataques (2).
 - 18/12/2026: Xavi cambia el umbral del lote animado de reserva: se crea cuando `quedan` da 2 o menos (antes, menos de 4).
+- 18/12/2026: Xavi deja los capítulos 1 en la carpeta de Drive "Manga Tracker - Capitulos 1"; la tarea automática hace 2 resúmenes cada vez que quedan 2 o menos, y solo si no hay capítulos hace el lote animado (regla 4).

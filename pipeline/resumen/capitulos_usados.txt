@@ -1,0 +1,1 @@
+# Capítulos 1 de Drive ya usados (id_drive slug fecha [motivo si se descartó]). No volver a usar.
