@@ -226,4 +226,21 @@ LOOKS = {
  "akira": dict(skin=(214, 168, 128), hair=(20, 18, 22), hair_l=(66, 60, 70), hair_style="spiky", hat="bandana", hat_c=(245, 245, 245),
                top="uniform", top_c=(40, 50, 100), top_d=(28, 36, 76), top_l=(70, 84, 140), inner=(245, 245, 245),
                bottom="track", bottom_c=(24, 24, 30), stripe_b=(24, 24, 30), shoe=(40, 30, 24), sole=(20, 14, 10)),
+ # --- lote 2026-12-19d ---
+ # chico del coliseo: pelo de punta blanco, cinta roja, camiseta de tirantes negra, chándal azul
+ "riku": dict(skin=(222, 176, 136), hair=(235, 235, 240), hair_l=(255, 255, 255), hair_style="spiky", hat="headband", hat_c=(210, 40, 50),
+              top="tank", top_c=(30, 30, 36), top_d=(20, 20, 24), top_l=(70, 70, 80), inner=(30, 30, 36),
+              bottom="track", bottom_c=(40, 70, 160), stripe_b=(250, 250, 250), shoe=(250, 250, 250), sole=(40, 70, 160)),
+ # chico de la habitación a las 3 a. m.: pelo rizado negro, gafas, sudadera verde menta, pantalón corto gris
+ "sota": dict(skin=(176, 124, 90), hair=(26, 22, 26), hair_l=(80, 70, 80), hair_style="curly", glasses=(30, 30, 40),
+              top="hoodie", top_c=(120, 200, 170), top_d=(90, 170, 140), top_l=(160, 230, 200), inner=(120, 200, 170),
+              bottom="shorts", bottom_c=(110, 110, 120), socks=(250, 250, 250), shoe=(60, 60, 70), sole=(250, 250, 250)),
+ # chica de la panadería: media melena pelirroja, delantal, camiseta blanca, falda marrón
+ "hotaru": dict(skin=(250, 220, 196), hair=(200, 80, 40), hair_l=(240, 130, 80), hair_style="bob", lashes=True, iris=(70, 110, 70),
+                top="tee", top_c=(250, 250, 250), top_d=(220, 220, 225), top_l=(255, 255, 255), inner=(250, 250, 250), apron=(240, 170, 90),
+                bottom="skirt", bottom_c=(120, 80, 50), socks=(250, 250, 250), shoe=(90, 50, 30), sole=(40, 24, 14), blush=(255, 150, 140)),
+ # chico de la plaza en Nochevieja: pelo corto castaño, jersey rojo, vaqueros
+ "taiga": dict(skin=(240, 204, 172), hair=(110, 70, 40), hair_l=(160, 110, 70), hair_style="short",
+               top="sweater", top_c=(200, 40, 50), top_d=(160, 26, 36), top_l=(240, 90, 90), inner=(250, 250, 250),
+               bottom="jeans", bottom_c=(50, 70, 120), shoe=(110, 70, 40), sole=(40, 26, 18)),
 }

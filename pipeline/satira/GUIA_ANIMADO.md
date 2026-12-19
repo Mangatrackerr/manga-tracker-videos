@@ -373,3 +373,10 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
   vitrina con cinta de vídeo, pantalla plana, tarta con 12 velas, recetas volando, receta "EL DE SIEMPRE", velocímetro x2, botón x2 pulsado, bocadillo que chilla,
   bandera de cuadros, tres siluetas PROTA/VILLANO/SECUNDARIO, trazo de pincel, lápida que se graba, batería de ánimo) y `chat(...)` genérico.
 - Clips: Mi Lista 90.1–92.6 (Ep. 0.09/0.594), ficha + añadir 13.5–17.5 (sin callout), perfil fijo 127.75 (100 Completados 0.73/0.487), mis listas 105.0–107.4.
+
+
+## Lote 2026-12-19d (19/12/2026, reserva: no quedaban capítulos 1 en Drive)
+- `pipeline/satira/escenarios8.py`: 4 escenarios nuevos con variante (coliseo/coliseo_tarde, habitacion/habitacion_alba, panaderia/panaderia_noche, plaza/plaza_noche). `EC8.instalar8()` (registra también los de escenarios3–7); hoja: `python3 pipeline/satira/escenarios8.py hoja.jpg`.
+- `looks.py`: 4 personajes nuevos (riku, sota, hotaru, taiga).
+- `lote_2026-12-19d.py`: props nuevos (choque de bolas de energía, medidor de AIRE, ¡CLAP!, cartel K.O., móvil con scroll de manhwa, despertador digital 23:40→03:00, bol de ramen que cae, onigiris que botan, pan que brilla con ¡CRUNCH!, platos ANIME vs REAL, tablillas 2026→2027, tarjetas de pausa apiladas, checklist).
+- Ojo: lo que se dibuja a la derecha no debe pasar de x≈1050 (el contador de 4 cifras se salía y no se veía el "7").

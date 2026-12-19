@@ -81,3 +81,5 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 18/12/2026: Xavi cambia el umbral del lote animado de reserva: se crea cuando `quedan` da 2 o menos (antes, menos de 4).
 - 18/12/2026: Xavi deja los capítulos 1 en la carpeta de Drive "Manga Tracker - Capitulos 1"; la tarea automática hace 2 resúmenes cada vez que quedan 2 o menos, y solo si no hay capítulos hace el lote animado (regla 4).
 - 19/12/2026 (tarea automática): 19/12 ya estaba programado. Programados 20/12 14:30 (trigo) y 21:00 (ataques). Cola: 0. Carpeta de Drive de capítulos 1 vacía → lote animado de reserva.
+  Lote de reserva 2026-12-19d (4 animados, una voz por tema): pelea_respirar (contenido, st5), tres_de_la_manana (app, st5), comida_anime (contenido, st0), propositos_2027 (app, st5).
+  Escenarios nuevos en `pipeline/satira/escenarios8.py` (coliseo/coliseo_tarde, habitacion/habitacion_alba, panaderia/panaderia_noche, plaza/plaza_noche; `EC8.instalar8()`), personajes nuevos riku, sota, hotaru, taiga. Revisados con Whisper y tira de fotogramas. Cola: 4 (los 4 animados).

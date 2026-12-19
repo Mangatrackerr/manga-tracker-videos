@@ -131,3 +131,7 @@
 2026-12-14c_velocidad_x2 | sin publicar | Ver anime a x2 no es verlo ⏩
 2026-12-14c_personaje_favorito | sin publicar | Tu personaje favorito dice mucho de ti 👀
 2026-12-14c_frase_memoria | sin publicar | Una frase de anime que nunca olvidas 🖌️
+2026-12-19d_pelea_respirar | sin publicar | Una pelea de anime que viste sin respirar 🥊
+2026-12-19d_tres_de_la_manana | sin publicar | Solo un capítulo más… y son las 3 de la mañana 🌙
+2026-12-19d_comida_anime | sin publicar | La comida de anime SIEMPRE parece más rica 🍜
+2026-12-19d_propositos_2027 | sin publicar | Propósito para 2027: terminar lo que empiezas 🎆
