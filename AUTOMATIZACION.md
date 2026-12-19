@@ -80,3 +80,4 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 18/12/2026 (tarea automática): 18/12 ya estaba programado. Programados 19/12 14:30 (futuro) y 21:00 (heroe). Cola: trigo, ataques (2).
 - 18/12/2026: Xavi cambia el umbral del lote animado de reserva: se crea cuando `quedan` da 2 o menos (antes, menos de 4).
 - 18/12/2026: Xavi deja los capítulos 1 en la carpeta de Drive "Manga Tracker - Capitulos 1"; la tarea automática hace 2 resúmenes cada vez que quedan 2 o menos, y solo si no hay capítulos hace el lote animado (regla 4).
+- 19/12/2026 (tarea automática): 19/12 ya estaba programado. Programados 20/12 14:30 (trigo) y 21:00 (ataques). Cola: 0. Carpeta de Drive de capítulos 1 vacía → lote animado de reserva.
