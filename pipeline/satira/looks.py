@@ -243,4 +243,21 @@ LOOKS = {
  "taiga": dict(skin=(240, 204, 172), hair=(110, 70, 40), hair_l=(160, 110, 70), hair_style="short",
                top="sweater", top_c=(200, 40, 50), top_d=(160, 26, 36), top_l=(240, 90, 90), inner=(250, 250, 250),
                bottom="jeans", bottom_c=(50, 70, 120), shoe=(110, 70, 40), sole=(40, 26, 18)),
+ # --- lote 2026-12-21e ---
+ # chica del pasillo de taquillas: coleta morada, uniforme azul marino, falda gris
+ "suzu": dict(skin=(246, 214, 190), hair=(130, 70, 170), hair_l=(180, 120, 220), hair_style="ponytail", lashes=True, iris=(90, 60, 130),
+              top="uniform", top_c=(40, 50, 90), top_d=(28, 36, 66), top_l=(70, 84, 130), inner=(250, 250, 250),
+              bottom="skirt", bottom_c=(120, 120, 130), socks=(30, 30, 40), shoe=(60, 40, 30), sole=(30, 20, 14), blush=(255, 150, 160)),
+ # chico de la cabaña: pelo largo castaño claro, gorro (cinta) verde, jersey mostaza, pantalón de chándal marrón
+ "kazu": dict(skin=(232, 190, 150), hair=(170, 120, 70), hair_l=(210, 165, 110), hair_style="long", hat="headband", hat_c=(40, 120, 80),
+              top="sweater", top_c=(220, 170, 50), top_d=(180, 135, 30), top_l=(245, 205, 100), inner=(250, 250, 250),
+              bottom="track", bottom_c=(110, 80, 60), stripe_b=(110, 80, 60), shoe=(60, 40, 30), sole=(30, 20, 14)),
+ # chico del laboratorio: pelo de punta azul, gafas, bata (chef) blanca, vaqueros
+ "hayato": dict(skin=(200, 150, 110), hair=(40, 90, 200), hair_l=(90, 140, 240), hair_style="spiky", glasses=(30, 30, 40),
+                top="chef", top_c=(245, 245, 250), top_d=(215, 215, 225), top_l=(255, 255, 255), inner=(245, 245, 250),
+                bottom="jeans", bottom_c=(40, 60, 110), shoe=(30, 30, 36), sole=(250, 250, 250)),
+ # chica del fuerte de mantas: moños rosas, sudadera lila, pantalón corto azul
+ "momiji": dict(skin=(236, 196, 160), hair=(240, 130, 170), hair_l=(255, 180, 210), hair_style="buns", lashes=True, iris=(80, 60, 110),
+                top="hoodie", top_c=(180, 150, 230), top_d=(150, 120, 200), top_l=(210, 185, 250), inner=(180, 150, 230),
+                bottom="shorts", bottom_c=(70, 100, 180), socks=(250, 250, 250), shoe=(250, 250, 250), sole=(240, 130, 170), blush=(255, 140, 160)),
 }

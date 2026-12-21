@@ -380,3 +380,10 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
 - `looks.py`: 4 personajes nuevos (riku, sota, hotaru, taiga).
 - `lote_2026-12-19d.py`: props nuevos (choque de bolas de energía, medidor de AIRE, ¡CLAP!, cartel K.O., móvil con scroll de manhwa, despertador digital 23:40→03:00, bol de ramen que cae, onigiris que botan, pan que brilla con ¡CRUNCH!, platos ANIME vs REAL, tablillas 2026→2027, tarjetas de pausa apiladas, checklist).
 - Ojo: lo que se dibuja a la derecha no debe pasar de x≈1050 (el contador de 4 cifras se salía y no se veía el "7").
+
+
+## Lote 2026-12-21e (21/12/2026, reserva: no quedaban capítulos 1 en Drive)
+- `pipeline/satira/escenarios9.py`: 4 escenarios nuevos con variante (taquillas/taquillas_tarde, cabana/cabana_noche, laboratorio/laboratorio_noche, fuerte/fuerte_luz). `EC9.instalar9()` (registra también los de escenarios3–8); hoja: `python3 pipeline/satira/escenarios9.py hoja.jpg`.
+- `looks.py`: 4 personajes nuevos (suzu, kazu, hayato, momiji).
+- `lote_2026-12-21e.py`: props nuevos (foco que pasa del PROTA al SECUNDARIO, cronómetro de 5 MIN con barra "TODO EL CAPÍTULO", barras PROTA vs SECUNDARIO, silueta que se borra en píxeles, carpetas con caras PARA LLORAR/PARA REÍR/ÉPICAS, nube con lluvia y pañuelos, medidor de ánimo :( → :D, cerebro con barra BORRANDO… %, tele que se enciende con EPISODIO 1, tarjetas con candado GIRO FINAL/¿QUIÉN MUERE?, botón OTRA VEZ con flechas, dedo en los labios ¡SHHH!, barra de brillo 100 %→1 %, móvil que se gira a calculadora con ojos que asoman).
+- Ojo: Whisper entendió "¿Día triste?" como "Di a triste" → "¿Un día triste?". Todo lo que se dibuja a la derecha, centrado en x≈720–740 para no pasar de x≈1050.

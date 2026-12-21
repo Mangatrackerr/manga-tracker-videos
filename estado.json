@@ -151,6 +151,50 @@
     "2026-12-22T21:00"
    ],
    "tipo": "app"
+  },
+  {
+   "id": "2026-12-21e_secundario_chica",
+   "lote": "2026-12-21e",
+   "tema": "2026-12-21e_secundario",
+   "voz": "chica",
+   "url": "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/2026-12-21e_secundario_chica.mp4",
+   "titulo": "Ese secundario que merecía su propia serie 🎭",
+   "texto": "Sale cinco minutos y se come el capítulo entero. Mejor historia, mejor diseño, mejores frases que el prota… y el autor se olvida de él 😤 Dime un secundario que merecía su propia serie 👇\n#anime #manga #personajes #otaku #parati",
+   "estilo": "animado",
+   "programado": []
+  },
+  {
+   "id": "2026-12-21e_lista_animo_chico",
+   "lote": "2026-12-21e",
+   "tema": "2026-12-21e_lista_animo",
+   "voz": "chico",
+   "url": "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/2026-12-21e_lista_animo_chico.mp4",
+   "titulo": "Una lista de anime para cada estado de ánimo 🌧️😂",
+   "texto": "¿Día triste? Algo para llorar a gusto. ¿Día de bajón? Una comedia que te salve 🍿 ¿Qué pondrías en tu lista para llorar? Dímelo 👇 Crea tus propias listas en Manga Tracker, gratis en Play Store, link en mi perfil 👆\n#anime #recomendaciones #otaku #animeespañol #parati",
+   "estilo": "animado",
+   "programado": []
+  },
+  {
+   "id": "2026-12-21e_borrar_memoria_chico",
+   "lote": "2026-12-21e",
+   "tema": "2026-12-21e_borrar_memoria",
+   "voz": "chico",
+   "url": "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/2026-12-21e_borrar_memoria_chico.mp4",
+   "titulo": "Borrarías este anime de tu memoria para verlo otra vez 🧠",
+   "texto": "Sin saber el giro final, sin saber quién muere… volver a sentir ese primer capítulo como la primera vez ✨ ¿Qué anime borrarías de tu memoria para verlo de nuevo? Dímelo 👇\n#anime #otaku #animeespañol #recomendaciones #parati",
+   "estilo": "animado",
+   "programado": []
+  },
+  {
+   "id": "2026-12-21e_lectura_secreta_chica",
+   "lote": "2026-12-21e",
+   "tema": "2026-12-21e_lectura_secreta",
+   "voz": "chica",
+   "url": "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/2026-12-21e_lectura_secreta_chica.mp4",
+   "titulo": "Ese manhwa que lees y no le cuentas a nadie 🤫",
+   "texto": "A escondidas, con el brillo al mínimo… y si alguien se acerca, cambias de pantalla 👀 Confiesa: ¿cuál es tu manhwa secreto? 👇 Guárdalo en una lista privada en Manga Tracker, gratis en Play Store, link en mi perfil 👆\n#manhwa #webtoon #otaku #manhwaespañol #parati",
+   "estilo": "animado",
+   "programado": []
   }
  ]
 }
