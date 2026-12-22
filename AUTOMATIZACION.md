@@ -88,3 +88,4 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
   lote de reserva 2026-12-21e (4 animados, una voz por tema): secundario (contenido, st4), lista_animo (app, st5), borrar_memoria (contenido, st5), lectura_secreta (app, st0).
   Escenarios nuevos en `pipeline/satira/escenarios9.py` (taquillas/taquillas_tarde, cabana/cabana_noche, laboratorio/laboratorio_noche, fuerte/fuerte_luz; `EC9.instalar9()`), personajes nuevos suzu, kazu, hayato, momiji.
   Revisión semanal en `revisiones/2026-12-21.md` (TikTok: media 434 vs 803 la semana anterior; resúmenes 309 de media frente a 528 de los animados; "Ese anime que todos aman… y tú no" viral en Instagram con 39.114 reproducciones).
+- 22/12/2026 (tarea automática): 22/12 ya estaba programado (comida_anime, propositos_2027). Programados 23/12 14:30 (secundario, animado) y 21:00 (lista_animo, animado con app). Cola: 2 (borrar_memoria, lectura_secreta). Drive de capítulos 1 vacío.
