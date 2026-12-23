@@ -260,4 +260,21 @@ LOOKS = {
  "momiji": dict(skin=(236, 196, 160), hair=(240, 130, 170), hair_l=(255, 180, 210), hair_style="buns", lashes=True, iris=(80, 60, 110),
                 top="hoodie", top_c=(180, 150, 230), top_d=(150, 120, 200), top_l=(210, 185, 250), inner=(180, 150, 230),
                 bottom="shorts", bottom_c=(70, 100, 180), socks=(250, 250, 250), shoe=(250, 250, 250), sole=(240, 130, 170), blush=(255, 140, 160)),
+ # --- lote 2026-12-23f ---
+ # chico de la cena de Navidad: pelo corto negro, jersey verde, pantalón marrón
+ "noel": dict(skin=(226, 182, 146), hair=(24, 20, 24), hair_l=(70, 60, 70), hair_style="short",
+              top="sweater", top_c=(40, 130, 80), top_d=(26, 100, 60), top_l=(80, 170, 110), inner=(250, 250, 250),
+              bottom="jeans", bottom_c=(110, 80, 60), shoe=(40, 30, 24), sole=(20, 14, 10)),
+ # chica del estudio de fotos: media melena negra, chaqueta amarilla, falda negra
+ "ayame": dict(skin=(244, 210, 184), hair=(20, 18, 26), hair_l=(70, 66, 90), hair_style="bob", lashes=True, iris=(60, 40, 30),
+               top="jacket", top_c=(250, 200, 50), top_d=(215, 165, 30), top_l=(255, 225, 110), inner=(250, 250, 250),
+               bottom="skirt", bottom_c=(30, 30, 40), socks=(250, 250, 250), shoe=(30, 30, 36), sole=(20, 20, 24), blush=(255, 150, 150)),
+ # chica del puerto: pelo largo plateado, jersey azul marino, vaqueros claros
+ "shiori": dict(skin=(250, 222, 200), hair=(200, 204, 215), hair_l=(240, 242, 250), hair_style="long", lashes=True, iris=(70, 100, 160),
+                top="sweater", top_c=(40, 50, 100), top_d=(26, 34, 74), top_l=(70, 84, 140), inner=(250, 250, 250),
+                bottom="jeans", bottom_c=(110, 150, 200), shoe=(250, 250, 250), sole=(200, 200, 210), blush=(255, 160, 160)),
+ # chico del circo: pelo rizado pelirrojo, cinta roja, camiseta a rayas (tee) azul, chándal negro
+ "tetsu": dict(skin=(240, 200, 170), hair=(210, 90, 40), hair_l=(250, 140, 80), hair_style="curly", hat="headband", hat_c=(220, 40, 50),
+               top="tee", top_c=(60, 120, 220), top_d=(40, 90, 180), top_l=(110, 160, 250), inner=(60, 120, 220),
+               bottom="track", bottom_c=(30, 30, 40), stripe_b=(250, 250, 250), shoe=(220, 40, 50), sole=(250, 250, 250)),
 }

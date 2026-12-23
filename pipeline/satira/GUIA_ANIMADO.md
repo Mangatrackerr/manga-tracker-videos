@@ -387,3 +387,12 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
 - `looks.py`: 4 personajes nuevos (suzu, kazu, hayato, momiji).
 - `lote_2026-12-21e.py`: props nuevos (foco que pasa del PROTA al SECUNDARIO, cronómetro de 5 MIN con barra "TODO EL CAPÍTULO", barras PROTA vs SECUNDARIO, silueta que se borra en píxeles, carpetas con caras PARA LLORAR/PARA REÍR/ÉPICAS, nube con lluvia y pañuelos, medidor de ánimo :( → :D, cerebro con barra BORRANDO… %, tele que se enciende con EPISODIO 1, tarjetas con candado GIRO FINAL/¿QUIÉN MUERE?, botón OTRA VEZ con flechas, dedo en los labios ¡SHHH!, barra de brillo 100 %→1 %, móvil que se gira a calculadora con ojos que asoman).
 - Ojo: Whisper entendió "¿Día triste?" como "Di a triste" → "¿Un día triste?". Todo lo que se dibuja a la derecha, centrado en x≈720–740 para no pasar de x≈1050.
+
+
+## Lote 2026-12-23f (23/12/2026, reserva: no quedaban capítulos 1 en Drive)
+- `pipeline/satira/escenarios10.py`: 4 escenarios nuevos con variante (comedor/comedor_velas, fotoestudio/fotoestudio_oscuro, puerto/puerto_noche, circo/circo_pista). `EC10.instalar10()` (registra también los de escenarios3–9); hoja: `python3 pipeline/satira/escenarios10.py hoja.jpg`.
+- `looks.py`: 4 personajes nuevos (noel, ayame, shiori, tetsu).
+- `lote_2026-12-23f.py`: props nuevos (petardo navideño con confeti, reloj 0:00→10:00 con palabras girando, abuelo dormido en el butacón con zetas, portada que se rasga ¡ENGAÑO!, portada rosa que se gira a DRAMA, portada seria con espada y ¡JAJA!, barco TEMPORADA 2 que se aleja, tele CONTINUARÁ… + SILENCIO, cartel 1→3 AÑOS con telarañas, móvil de noticias T2: NADA, malabares de 5 pantallas, tarjetas LUN–VIE, dos siluetas que se funden ¿DE CUÁL ERA?).
+- Clips: ficha fija 97.3 (NOTA 0.47/0.316), Mi Lista 90.1–92.6 (EPISODIO 0.09/0.594).
+- Ojo: Whisper entendía "Manga Tracker" como "manga trae que" con la voz st0 → en la línea de voz "En Manga Tráquer… miras…" (pausa después de la marca) y ya sale bien.
+- `estado.py registrar` con estilo animado reordena por voces: se reordenó estado.json a mano para que salga primero familia_navidad (25/12).
