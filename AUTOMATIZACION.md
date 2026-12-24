@@ -92,3 +92,4 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 23/12/2026 (tarea automática): 23/12 ya estaba programado (secundario, lista_animo). Programados 24/12 14:30 (borrar_memoria) y 21:00 (lectura_secreta). Cola a 0 y Drive de capítulos 1 vacío →
   lote de reserva 2026-12-23f (4 animados, una voz por tema): familia_navidad (contenido, st5), portada (app, st0), segunda_temporada (contenido, st4), cinco_a_la_vez (app, st5).
   Escenarios nuevos en `pipeline/satira/escenarios10.py` (comedor/comedor_velas, fotoestudio/fotoestudio_oscuro, puerto/puerto_noche, circo/circo_pista; `EC10.instalar10()`), personajes nuevos noel, ayame, shiori, tetsu. Revisados con Whisper y tira de fotogramas. Cola: 4.
+- 24/12/2026 (tarea automática): 24/12 ya estaba programado (borrar_memoria, lectura_secreta). Programados 25/12 14:30 (familia_navidad) y 21:00 (portada). Cola: 2 (no se crean vídeos; Drive de capítulos 1 vacío).
