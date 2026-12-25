@@ -143,3 +143,7 @@
 2026-12-23f_portada | sin publicar | No juzgues un anime por su portada 🎀💔
 2026-12-23f_segunda_temporada | sin publicar | Años esperando la segunda temporada ⏳
 2026-12-23f_cinco_a_la_vez | sin publicar | Cuando ves cinco animes a la vez 🤹
+2026-12-25g_olvidar_nombre | sin publicar | ¿Cómo se llamaba ese anime? 🤔
+2026-12-25g_spoiler_comentarios | sin publicar | Spoiler en los comentarios 😭
+2026-12-25g_mascota_anime | sin publicar | ¿Qué mascota de anime adoptarías? 🐾
+2026-12-25g_lista_nochevieja | sin publicar | Tu lista de anime para Nochevieja 🎆

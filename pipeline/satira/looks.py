@@ -277,4 +277,21 @@ LOOKS = {
  "tetsu": dict(skin=(240, 200, 170), hair=(210, 90, 40), hair_l=(250, 140, 80), hair_style="curly", hat="headband", hat_c=(220, 40, 50),
                top="tee", top_c=(60, 120, 220), top_d=(40, 90, 180), top_l=(110, 160, 250), inner=(60, 120, 220),
                bottom="track", bottom_c=(30, 30, 40), stripe_b=(250, 250, 250), shoe=(220, 40, 50), sole=(250, 250, 250)),
+ # --- lote 2026-12-25g ---
+ # chica de objetos perdidos: media melena castaña rojiza, chaqueta verde oliva, vaqueros
+ "akane": dict(skin=(242, 206, 178), hair=(150, 60, 40), hair_l=(200, 100, 70), hair_style="bob", lashes=True, iris=(90, 50, 30),
+               top="jacket", top_c=(110, 120, 60), top_d=(84, 92, 44), top_l=(150, 160, 90), inner=(250, 250, 250),
+               bottom="jeans", bottom_c=(60, 80, 130), shoe=(250, 250, 250), sole=(200, 200, 210), blush=(255, 150, 140)),
+ # chico de la redacción: pelo de punta negro azulado, gafas, camiseta gris, chándal azul marino
+ "kaoru": dict(skin=(236, 196, 162), hair=(30, 34, 60), hair_l=(70, 80, 120), hair_style="spiky", glasses=(30, 30, 40),
+               top="tee", top_c=(150, 150, 160), top_d=(120, 120, 130), top_l=(190, 190, 200), inner=(150, 150, 160),
+               bottom="track", bottom_c=(30, 40, 80), stripe_b=(250, 250, 250), shoe=(250, 250, 250), sole=(60, 60, 70)),
+ # chica del refugio de animales: coleta rubia, delantal verde sobre camiseta blanca, pantalón corto marrón
+ "hikari": dict(skin=(248, 216, 190), hair=(240, 200, 90), hair_l=(255, 230, 150), hair_style="ponytail", lashes=True, iris=(60, 120, 90),
+                top="tee", top_c=(250, 250, 250), top_d=(220, 220, 225), top_l=(255, 255, 255), inner=(250, 250, 250), apron=(80, 170, 110),
+                bottom="shorts", bottom_c=(130, 90, 60), socks=(250, 250, 250), shoe=(130, 90, 60), sole=(60, 40, 30), blush=(255, 150, 150)),
+ # chico de la feria en Nochevieja: pelo rizado castaño oscuro, chaqueta azul eléctrico, pantalón negro
+ "daigo": dict(skin=(210, 160, 120), hair=(60, 40, 30), hair_l=(110, 80, 60), hair_style="curly",
+               top="jacket", top_c=(40, 90, 220), top_d=(26, 66, 180), top_l=(90, 140, 250), inner=(250, 250, 250),
+               bottom="jeans", bottom_c=(30, 30, 36), shoe=(250, 250, 250), sole=(40, 40, 46)),
 }

@@ -396,3 +396,12 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
 - Clips: ficha fija 97.3 (NOTA 0.47/0.316), Mi Lista 90.1–92.6 (EPISODIO 0.09/0.594).
 - Ojo: Whisper entendía "Manga Tracker" como "manga trae que" con la voz st0 → en la línea de voz "En Manga Tráquer… miras…" (pausa después de la marca) y ya sale bien.
 - `estado.py registrar` con estilo animado reordena por voces: se reordenó estado.json a mano para que salga primero familia_navidad (25/12).
+
+
+## Lote 2026-12-25g (25/12/2026, reserva: no quedaban capítulos 1 en Drive)
+- `pipeline/satira/escenarios11.py`: 4 escenarios nuevos con variante (perdidos/perdidos_noche, redaccion/redaccion_noche, refugio/refugio_tarde, noria/noria_noche). `EC11.instalar11()` (registra también los de escenarios3–10); hoja: `python3 pipeline/satira/escenarios11.py hoja.jpg`.
+- `looks.py`: 4 personajes nuevos (akane, kaoru, hikari, daigo).
+- `lote_2026-12-25g.py`: props nuevos (cartel SE BUSCA con NOMBRE: ???, tarjetas de recuerdos chico/espada/gato, buscador que se escribe solo con 0 RESULTADOS y reloj de 2 HORAS, móvil de comentarios con sello ¡SPOILER!, móvil con vídeo que ríe y JAJA, comentario bomba con ondas, barra CAP 3/200 con ojo FINAL: YA LO SABES, caja ADÓPTAME con criatura inventada, tarjetas gato/zorro/de bolsillo, ¡A LUCHAR! vs ÑAM… ZZZ, podio LA FAVORITA con corazones, reloj 23:59:55→00:00:00 ¡2027!, FIESTA vs SOFÁ + MANTA, doce uvas numeradas con +1 CAP). Criaturas `_bicho` y `_gato` reutilizables.
+- Clips: Mi Lista 90.1–92.6 (0.09/0.594, "APUNTADO"), mis listas 105.0–107.4 (0.40/0.35).
+- Ojo: Whisper entendía "Doce uvas… y entre uva y uva" como "Dos Eubas… entre Uba y Uba" → "Las doce uvas… y entre una y otra…".
+- `estado.py registrar` reordena por voces: se reordenó estado.json a mano (olvidar_nombre primero, para el 27/12 14:30).
