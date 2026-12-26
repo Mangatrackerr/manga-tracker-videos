@@ -96,3 +96,5 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 25/12/2026 (tarea automática): 25/12 ya estaba programado (familia_navidad, portada). Programados 26/12 14:30 (segunda_temporada) y 21:00 (cinco_a_la_vez). Cola a 0 y Drive de capítulos 1 vacío →
   lote de reserva 2026-12-25g (4 animados, una voz por tema): olvidar_nombre (app, st0), spoiler_comentarios (contenido, st5), mascota_anime (contenido, st4), lista_nochevieja (app, st5).
   Escenarios nuevos en `pipeline/satira/escenarios11.py` (perdidos/perdidos_noche, redaccion/redaccion_noche, refugio/refugio_tarde, noria/noria_noche; `EC11.instalar11()`), personajes nuevos akane, kaoru, hikari, daigo. Revisados con Whisper y tira de fotogramas. Cola: 4.
+- 26/12/2026 (tarea automática): 26/12 ya estaba programado (segunda_temporada, cinco_a_la_vez). Cola a 4 al empezar → sin vídeos nuevos. Drive de capítulos 1 vacío.
+  Programados 27/12 14:30 (spoiler_comentarios, contenido) y 21:00 (olvidar_nombre, app). Cola: 2.
