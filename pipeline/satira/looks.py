@@ -294,4 +294,21 @@ LOOKS = {
  "daigo": dict(skin=(210, 160, 120), hair=(60, 40, 30), hair_l=(110, 80, 60), hair_style="curly",
                top="jacket", top_c=(40, 90, 220), top_d=(26, 66, 180), top_l=(90, 140, 250), inner=(250, 250, 250),
                bottom="jeans", bottom_c=(30, 30, 36), shoe=(250, 250, 250), sole=(40, 40, 46)),
+ # --- lote 2026-12-27h ---
+ # chica del autobús: pelo largo morado oscuro, sudadera mostaza, vaqueros
+ "mirai": dict(skin=(246, 212, 186), hair=(80, 50, 110), hair_l=(130, 90, 170), hair_style="long", lashes=True, iris=(90, 60, 120),
+               top="hoodie", top_c=(230, 170, 50), top_d=(200, 140, 30), top_l=(250, 200, 100), inner=(230, 170, 50),
+               bottom="jeans", bottom_c=(70, 90, 140), shoe=(250, 250, 250), sole=(200, 200, 210), blush=(255, 150, 150)),
+ # chico de la cascada: pelo de punta negro con cinta blanca, camiseta de tirantes roja, chándal gris
+ "ryuji": dict(skin=(214, 166, 124), hair=(26, 22, 26), hair_l=(70, 60, 70), hair_style="spiky", hat="headband", hat_c=(250, 250, 250),
+               top="tank", top_c=(210, 50, 50), top_d=(170, 30, 30), top_l=(240, 100, 100), inner=(210, 50, 50),
+               bottom="track", bottom_c=(110, 110, 120), stripe_b=(250, 250, 250), shoe=(30, 30, 36), sole=(250, 250, 250)),
+ # chico del puente: pelo corto blanco, chaqueta roja, vaqueros oscuros
+ "kenshin": dict(skin=(240, 204, 172), hair=(235, 235, 240), hair_l=(255, 255, 255), hair_style="short",
+                 top="jacket", top_c=(200, 40, 50), top_d=(160, 26, 36), top_l=(240, 90, 100), inner=(30, 30, 36),
+                 bottom="jeans", bottom_c=(40, 50, 80), shoe=(30, 30, 36), sole=(250, 250, 250)),
+ # chica de la mansión: media melena negra, jersey morado oscuro, falda gris
+ "yoru": dict(skin=(250, 226, 206), hair=(18, 16, 24), hair_l=(60, 56, 80), hair_style="bob", lashes=True, iris=(110, 40, 60),
+              top="sweater", top_c=(80, 40, 110), top_d=(60, 26, 86), top_l=(120, 70, 150), inner=(250, 250, 250),
+              bottom="skirt", bottom_c=(90, 90, 100), socks=(30, 30, 36), shoe=(30, 30, 36), sole=(20, 20, 24), blush=(255, 160, 170)),
 }

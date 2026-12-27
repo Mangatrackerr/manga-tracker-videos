@@ -98,3 +98,6 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
   Escenarios nuevos en `pipeline/satira/escenarios11.py` (perdidos/perdidos_noche, redaccion/redaccion_noche, refugio/refugio_tarde, noria/noria_noche; `EC11.instalar11()`), personajes nuevos akane, kaoru, hikari, daigo. Revisados con Whisper y tira de fotogramas. Cola: 4.
 - 26/12/2026 (tarea automática): 26/12 ya estaba programado (segunda_temporada, cinco_a_la_vez). Cola a 4 al empezar → sin vídeos nuevos. Drive de capítulos 1 vacío.
   Programados 27/12 14:30 (spoiler_comentarios, contenido) y 21:00 (olvidar_nombre, app). Cola: 2.
+- 27/12/2026 (tarea automática): 27/12 ya estaba programado (spoiler_comentarios, olvidar_nombre). Programados 28/12 14:30 (mascota_anime, contenido) y 21:00 (lista_nochevieja, app). Cola a 0 y Drive de capítulos 1 vacío →
+  lote de reserva 2026-12-27h (4 animados, una voz por tema): a_la_par (app, st0), arco_entrenamiento (contenido, st5), rival_amigo (contenido, st5), anime_miedo (app, st4).
+  Escenarios nuevos en `pipeline/satira/escenarios12.py` (bus/bus_noche, cascada/cascada_niebla, puente/puente_atardecer, mansion/mansion_tormenta; `EC12.instalar12()`), personajes nuevos mirai, ryuji, kenshin, yoru. Revisados con Whisper y tira de fotogramas. Cola: 4.

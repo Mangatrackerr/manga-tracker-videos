@@ -147,3 +147,7 @@
 2026-12-25g_spoiler_comentarios | sin publicar | Spoiler en los comentarios 😭
 2026-12-25g_mascota_anime | sin publicar | ¿Qué mascota de anime adoptarías? 🐾
 2026-12-25g_lista_nochevieja | sin publicar | Tu lista de anime para Nochevieja 🎆
+2026-12-27h_a_la_par | sin publicar | Tu amigo se adelantó en el anime 😤
+2026-12-27h_arco_entrenamiento | sin publicar | El mejor arco de entrenamiento del anime 💪
+2026-12-27h_rival_amigo | sin publicar | De rival a amigo 🤝
+2026-12-27h_anime_miedo | sin publicar | ¿Qué anime te dio miedo de verdad? 👻

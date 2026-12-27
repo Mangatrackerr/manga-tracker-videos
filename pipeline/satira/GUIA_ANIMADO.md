@@ -405,3 +405,11 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
 - Clips: Mi Lista 90.1–92.6 (0.09/0.594, "APUNTADO"), mis listas 105.0–107.4 (0.40/0.35).
 - Ojo: Whisper entendía "Doce uvas… y entre uva y uva" como "Dos Eubas… entre Uba y Uba" → "Las doce uvas… y entre una y otra…".
 - `estado.py registrar` reordena por voces: se reordenó estado.json a mano (olvidar_nombre primero, para el 27/12 14:30).
+
+
+## Lote 2026-12-27h (27/12/2026, reserva: no quedaban capítulos 1 en Drive)
+- `pipeline/satira/escenarios12.py`: 4 escenarios nuevos con variante (bus/bus_noche, cascada/cascada_niebla, puente/puente_atardecer, mansion/mansion_tormenta). `EC12.instalar12()` (registra también los de escenarios3–11); hoja: `python3 pipeline/satira/escenarios12.py hoja.jpg`.
+- `looks.py`: 4 personajes nuevos (mirai, ryuji, kenshin, yoru).
+- `lote_2026-12-27h.py`: props nuevos (barras TÚ/AMIGO con EP. 5 → 11 y ¡SE ADELANTÓ!, dos móviles EP. 5 unidos A LA PAR, luna + móvil del amigo con contador +6, contador de FLEXIONES hasta 100, tarjetas PESAS/CASCADA/CORRER, barra de PODER x10, semana LUN–SÁB con tics y cruces LO DEJAS, choque de puños VS, ojos enfadados con rayo y PELEAS: N, sombra enorme ¡¿Y ESE?!, siluetas espalda con espalda +1 AMIGO, fantasma ¡BUU!, lámpara ON→OFF con ojos en la oscuridad, cama con manta hasta los ojos y puerta entreabierta NO DUERMES).
+- Clips: perfil de un amigo fijo 121.4–121.5 (VIENDO 0.81/0.46), filtros 26.6–28.8 (GÉNEROS 0.32/0.589).
+- Ojo: Whisper entendía "Ibais a la par" como "y vais a la par" y "se ve seis capítulos" como "se beséis capítulos" → "Los dos, a la par" y "se traga seis capítulos".
