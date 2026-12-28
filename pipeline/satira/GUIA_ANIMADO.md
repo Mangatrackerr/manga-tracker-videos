@@ -11,7 +11,7 @@ Instrucciones para la tarea programada (se ejecuta cada día a las 07:54 hora de
 1. **2 publicaciones al día: 14:30 y 21:00** (Europe/Madrid), las dos en **TikTok + Instagram (Reel) + YouTube (Short)**. Se acabaron los huecos de 10:00, 19:00 y 22:00.
 2. **Nunca se repite un vídeo ni un tema.** No hay resubidas. De cada tema se hace **UNA sola versión** con la voz que mejor le encaje:
    chico 1 = `st5`, chica 1 = `st0`, chica 5 = `st4` (las dos chicas que gustan a Xavi). Reparte las voces de forma variada a lo largo del lote.
-3. **La mitad de los vídeos NO son publicidad**: contenido puro de anime/manga/manhwa (dato, ranking, polémica, pregunta) SIN demo de la app,
+3. **[ANULADA 28/12: ahora TODOS llevan la app, ver regla 8 de AUTOMATIZACION.md]** ~~La mitad de los vídeos NO son publicidad~~: contenido puro de anime/manga/manhwa (dato, ranking, polémica, pregunta) SIN demo de la app,
    SIN nombrar Manga Tracker en la voz y SIN "Gratis en Play Store" en el vídeo ni en el texto. Cierre: solo el logo pequeño 1 s, o nada.
    La otra mitad sí lleva la app, pero integrada en la historia (no como anuncio final). Alterna: un día el de 14:30 es "contenido" y el de 21:00 "app", al día siguiente al revés.
 4. **Vídeos que inciten a comentar y compartir**: debates ("¿A o B?"), tops discutibles, "etiqueta a tu amigo que…", "di uno peor", preguntas con respuesta fácil.

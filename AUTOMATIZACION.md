@@ -23,7 +23,7 @@ El repo se vació y se rehízo desde cero el 16/12/2026: solo queda el formato n
       - Si un PDF no sirve (no es un capítulo 1, ilegible, contenido sexual explícito…), apúntalo igual en `capitulos_usados.txt` con el motivo y pasa al siguiente.
    b) **Si no hay capítulos 1 en Drive** (o salen menos de los que hacen falta para cubrir los huecos libres de hoy y mañana), crea un lote de
       **4 vídeos de estilo "todo animado"** siguiendo `pipeline/satira/GUIA_ANIMADO.md` (sección "1. ¿Hace falta un lote nuevo?" y reglas de estilo 3–9: personaje,
-      escenario y animación distintos en cada vídeo, gancho en el fotograma 0, voz revisada con Whisper, una sola voz por tema, 2 "contenido" sin app + 2 con la app integrada).
+      escenario y animación distintos en cada vídeo, gancho en el fotograma 0, voz revisada con Whisper, una sola voz por tema; desde el 28/12 los 4 con la app integrada, regla 8).
       Lote de referencia: `pipeline/satira/lote_2026-12-14c.py`. Temas nuevos de verdad: comprueba `pipeline/satira/temas_usados.txt` y no repitas ninguno (añade allí los nuevos).
       Regístralo con `python3 pipeline/estado.py registrar <lote> pipeline/textos_<lote>.json animado`, commit + push, y notifica a Xavi
       (lote animado creado porque no quedan capítulos 1 en Drive).
@@ -34,6 +34,11 @@ El repo se vació y se rehízo desde cero el 16/12/2026: solo queda el formato n
    `latino` (reserva). Nunca voz de chica. Música propia distinta en cada vídeo según el ambiente (`MUSICA`, ver pipeline/README.md). Los vídeos animados de reserva siguen con sus voces Supertonic (st5/st0/st4).
 6. **Texto del post**: el nombre de la obra va en el texto y en el primer comentario, nunca en pantalla. El texto acaba con la pregunta para comentarios.
 7. **Revisión semanal (cada lunes)**: sección 3.
+8. **Publicidad de la app en TODOS los vídeos (Xavi, 28/12 — manda sobre la regla 4b y sobre GUIA_ANIMADO.md)**: se acaban los vídeos "contenido" sin app.
+   Cada vídeo animado nuevo lleva la app integrada en mitad (`A_app`/`A_send` con una función real de la app ligada al tema) y el cierre con `A_fin` +
+   logo + "Gratis en Play Store". El gancho sigue siendo de contenido (es lo que da visitas), pero la app tiene que aparecer en todos.
+   El texto de TODOS los posts acaba con la pregunta + una función real de la app relacionada con el tema + "Manga Tracker, gratis en Play Store, link en mi perfil 👆".
+   Al programar, si algún vídeo de la cola aún no lleva esa línea en el texto, añádesela antes de publicarlo.
 
 ## 1. Programar publicaciones (siempre)
 Mantén programados en Metricool los huecos de **hoy y mañana a las 14:30 y 21:00**, saltando los que ya hayan pasado.
@@ -104,3 +109,4 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 28/12/2026 (tarea automática): 28/12 ya estaba programado (mascota_anime, lista_nochevieja). Cola a 4 al empezar → sin vídeos nuevos. Drive de capítulos 1 vacío.
   Programados 29/12 14:30 (arco_entrenamiento, contenido) y 21:00 (a_la_par, app). Cola: 2 (rival_amigo, anime_miedo).
   Revisión semanal en `revisiones/2026-12-28.md` (TikTok: media 702 vs 452 la semana anterior, +55 %; "¿Qué anime borrarías de tu memoria?" viral en Instagram con 21.195 reproducciones y 1.041 comentarios).
+- 28/12/2026 (Xavi en directo): "no estamos agregando suficiente publicidad de la app". Nueva regla 8: todos los vídeos llevan la app (se acaban los "contenido" sin app) y todos los textos llevan la llamada a Manga Tracker. Añadida la llamada al texto de mascota_anime (28/12 14:30), arco_entrenamiento (29/12 14:30) y rival_amigo (en cola).
