@@ -366,6 +366,20 @@
    "motivo": "formato antiguo (sin sello ni A_fin2); retirado de Metricool el 29/12 a petición de Xavi"
   },
   {
+   "id": "2026-12-29i_primer_anime_2027_chica",
+   "lote": "2026-12-29i",
+   "tema": "2026-12-29i_primer_anime_2027",
+   "voz": "chica",
+   "url": "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/2026-12-29i_primer_anime_2027_chica.mp4",
+   "titulo": "¿Cuál será tu primer anime de 2027? 🎆",
+   "texto": "Año nuevo, mantita, mandarinas… y ese anime que llevas siglos aplazando 🍊 ¿Cuál será tu primer anime de 2027? Dímelo 👇 Apúntalo en Planificado en Manga Tracker, gratis en Play Store, link en mi perfil 👆\n#anime #añonuevo #otaku #animeespañol #parati",
+   "estilo": "animado",
+   "programado": [],
+   "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
+   "formato": "2d",
+   "tipo": "gancho"
+  },
+  {
    "id": "2026-12-29i_ultimo_segundo_chico",
    "lote": "2026-12-29i",
    "tema": "2026-12-29i_ultimo_segundo",
@@ -377,9 +391,7 @@
    "programado": [],
    "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
    "formato": "2d",
-   "descartado": true,
-   "rehacer": true,
-   "motivo": "formato antiguo: rehacer con marca() + A_fin2 antes de usar (lote_2026-12-29i.py)"
+   "tipo": "gancho"
   },
   {
    "id": "2026-12-29i_pasarse_manga_chica",
@@ -393,25 +405,7 @@
    "programado": [],
    "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
    "formato": "2d",
-   "descartado": true,
-   "rehacer": true,
-   "motivo": "formato antiguo: rehacer con marca() + A_fin2 antes de usar (lote_2026-12-29i.py)"
-  },
-  {
-   "id": "2026-12-29i_primer_anime_2027_chica",
-   "lote": "2026-12-29i",
-   "tema": "2026-12-29i_primer_anime_2027",
-   "voz": "chica",
-   "url": "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/2026-12-29i_primer_anime_2027_chica.mp4",
-   "titulo": "¿Cuál será tu primer anime de 2027? 🎆",
-   "texto": "Año nuevo, mantita, mandarinas… y ese anime que llevas siglos aplazando 🍊 ¿Cuál será tu primer anime de 2027? Dímelo 👇 Apúntalo en Planificado en Manga Tracker, gratis en Play Store, link en mi perfil 👆\n#anime #añonuevo #otaku #animeespañol #parati",
-   "estilo": "animado",
-   "programado": [],
-   "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
-   "formato": "2d",
-   "descartado": true,
-   "rehacer": true,
-   "motivo": "formato antiguo: rehacer con marca() + A_fin2 antes de usar (lote_2026-12-29i.py)"
+   "tipo": "gancho"
   },
   {
    "id": "2026-12-29i_protagonista_denso_chico",
@@ -425,9 +419,7 @@
    "programado": [],
    "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
    "formato": "2d",
-   "descartado": true,
-   "rehacer": true,
-   "motivo": "formato antiguo: rehacer con marca() + A_fin2 antes de usar (lote_2026-12-29i.py)"
+   "tipo": "gancho"
   },
   {
    "id": "2026-12-29j_notas_movil_chico",
@@ -460,6 +452,48 @@
    "programado": [
     "2026-12-30T18:00"
    ]
+  },
+  {
+   "id": "2026-12-30k_perfil_otaku_chico",
+   "lote": "2026-12-30k",
+   "tema": "2026-12-30k_perfil_otaku",
+   "voz": "chico",
+   "url": "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/2026-12-30k_perfil_otaku_chico.mp4",
+   "titulo": "Así es el perfil de un otaku organizado 📊",
+   "texto": "Así es el perfil de un otaku organizado 📊 En Manga Tracker ves todo lo que has visto y leído contado solo (anime, manga, manhwa), tu lista por estados y las medallas que vas ganando. ¿Cuántos completados tienes tú? 👇 Manga Tracker, gratis en Play Store, link en mi perfil 👆\n#anime #manga #manhwa #otaku #app #parati",
+   "estilo": "anuncio",
+   "tipo": "anuncio",
+   "formato": "real",
+   "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
+   "programado": []
+  },
+  {
+   "id": "2026-12-30k_en_pausa_chica",
+   "lote": "2026-12-30k",
+   "tema": "2026-12-30k_en_pausa",
+   "voz": "chica",
+   "url": "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/2026-12-30k_en_pausa_chica.mp4",
+   "titulo": "¿Cuántos animes tienes en pausa desde hace meses? ⏸️",
+   "texto": "Los pausaste 'un momentito'… y ya ni sabes en qué episodio ibas ⏸️ Con Manga Tracker los tienes todos juntos en En pausa y vuelves justo al episodio donde lo dejaste. ¿Cuántos tienes en pausa? Di el número 👇 Manga Tracker, gratis en Play Store, link en mi perfil 👆\n#anime #manga #otaku #app #parati",
+   "estilo": "anuncio",
+   "tipo": "anuncio",
+   "formato": "2d",
+   "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
+   "programado": []
+  },
+  {
+   "id": "2026-12-30k_antojo_filtros_chica",
+   "lote": "2026-12-30k",
+   "tema": "2026-12-30k_antojo_filtros",
+   "voz": "chica",
+   "url": "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/2026-12-30k_antojo_filtros_chica.mp4",
+   "titulo": "¿Te apetece un isekai con magia? Fíltralo 🔮",
+   "texto": "¿Media hora buscando un isekai con magia… y nada? 🔮 En Manga Tracker filtras por género, temas y demografía y te sale justo lo que buscas: anime, manga, manhwa y novelas. ¿Qué combinación buscarías tú? 👇 Manga Tracker, gratis en Play Store, link en mi perfil 👆\n#anime #isekai #manhwa #app #parati",
+   "estilo": "anuncio",
+   "tipo": "anuncio",
+   "formato": "2d",
+   "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
+   "programado": []
   }
  ]
 }

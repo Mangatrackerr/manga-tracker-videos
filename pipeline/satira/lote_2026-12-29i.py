@@ -307,7 +307,7 @@ V["01_ultimo_segundo"] = ("takeru", "st5", "lofi11", "app", [
     ([2], A("crater_oscuro", [K(0.0, "sit_dizzy", "tired"), K(q(0, 0.45), "arms_up", "proud", O)], cx=220, sc=0.82,
             props=[dict(k="draw", fn=lambda im, T, u: pelo_nuevo(im, T, u, x=770, y=1140), t=0.05)], fx=[dict(k="stars", t=q(0, 0.6))]), 0),
     ([3], A_app2(*FICHA_NOTA, "crater", callout=(0.47, 0.316, "TU NOTA", q(0, 0.45)), mode="still"), 0),
-    ([4], A_preg2("¿QUÉ TRANSFORMACIÓN TE PUSO LOS PELOS DE PUNTA?", "crater_oscuro", sub="TE LEO", logo=True), 1.4)])
+    ([4], A_preg2("¿QUÉ TRANSFORMACIÓN TE PUSO LOS PELOS DE PUNTA?", "crater_oscuro", sub="TE LEO"), 1.4)])
 
 # 2) JARDÍN CON HAMACA — Sumire, voz st0, APP (el anime se acabó a mitad y te pasas al manga: pestaña Manga)
 V["02_pasarse_manga"] = ("sumire", "st0", "lofi12", "app", [
@@ -324,7 +324,7 @@ V["02_pasarse_manga"] = ("sumire", "st0", "lofi12", "app", [
     ([2], A("jardin_noche", [K(0.0, "sit_phone", "happy"), K(q(0, 0.6), "sit_phone", "tired")], cx=220, sc=0.82,
             props=[dict(k="draw", fn=lambda im, T, u: lectura_noche(im, T, u, x=780, y=1100), t=0.05)]), 0),
     ([3], A_app2(*MANGA, "jardin", callout=(0.46, 0.165, "MANGA", q(0, 0.45))), 0),
-    ([4], A_preg2("¿QUÉ ANIME TE HIZO PASARTE AL MANGA?", "jardin_noche", sub="TE LEO", logo=True), 1.4)])
+    ([4], A_preg2("¿QUÉ ANIME TE HIZO PASARTE AL MANGA?", "jardin_noche", sub="TE LEO"), 1.4)])
 
 # 3) KOTATSU DE AÑO NUEVO — Kokoro, voz st4, APP (¿cuál será tu primer anime de 2027? lista Planificado)
 V["03_primer_anime_2027"] = ("kokoro", "st4", "lofi13", "app", [
@@ -341,7 +341,7 @@ V["03_primer_anime_2027"] = ("kokoro", "st4", "lofi13", "app", [
     ([2], A("kotatsu", [K(0.0, "scratch", "confused"), K(q(0, 0.55), "shock", "happy", O)], cx=220, sc=0.82,
             props=[dict(k="draw", fn=lambda im, T, u: caja_aplazado(im, T, u, x=770, y=1200), t=0.05)], fx=[dict(k="sparkle", t=q(0, 0.6))]), 0),
     ([3], A_app2(*PERFIL, "kotatsu", callout=(0.80, 0.577, "PLANIFICADO", q(0, 0.45)), mode="still"), 0),
-    ([4], A_preg2("¿CUÁL SERÁ TU PRIMER ANIME DE 2027?", "kotatsu_noche", sub="TE LEO", logo=True), 1.4)])
+    ([4], A_preg2("¿CUÁL SERÁ TU PRIMER ANIME DE 2027?", "kotatsu_noche", sub="TE LEO"), 1.4)])
 
 # 4) TIENDA 24 H — Yamato, voz st5, APP (el protagonista que nunca se entera: recomendaciones para ti)
 V["04_protagonista_denso"] = ("yamato", "st5", "lofi14", "app", [
@@ -358,7 +358,18 @@ V["04_protagonista_denso"] = ("yamato", "st5", "lofi14", "app", [
     ([2], A("konbini_noche", [K(0.0, "stand", "neutral"), K(q(0, 0.55), "scratch", "confused")], cx=210, sc=0.8,
             props=[dict(k="draw", fn=lambda im, T, u: sonrojo(im, T, u, x=770, y=1120), t=0.05)]), 0),
     ([3], A_app2(*INICIO, "konbini", callout=(0.28, 0.795, "PARA TI", q(0, 0.4))), 0),
-    ([4], A_preg2("¿EL PROTA MÁS DENSO DEL ANIME?", "konbini_noche", sub="DILO TÚ", logo=True), 1.4)])
+    ([4], A_preg2("¿EL PROTA MÁS DENSO DEL ANIME?", "konbini_noche", sub="DILO TÚ"), 1.4)])
+
+# ---------- 30/12/2026: formato nuevo (regla C de AUTOMATIZACION.md) ----------
+# Sello marca() en todas las escenas, la pregunta (A_preg2) corta y cierre A_fin2 con la voz "Manga Tracker. Gratis en Play Store."
+import importlib.util as _ilu
+_sp = _ilu.spec_from_file_location("lote29j", os.path.join(HERE, "lote_2026-12-29j.py")); _J = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_J)
+marca, A_fin2 = _J.marca, _J.A_fin2
+_FIN = {"01_ultimo_segundo": "crater", "02_pasarse_manga": "jardin", "03_primer_anime_2027": "kotatsu", "04_protagonista_denso": "konbini"}
+for _k, (_lk, _vo, _mu, _ti, _lines, _sc) in list(V.items()):
+    _lines = _lines + [("*Manga Tracker*. Gratis en Play Store.", "Manga Tráquer. Gratis, en Play Store.")]
+    _sc = [(ls, marca(sc), ex) for (ls, sc, ex) in _sc[:-1]] + [(_sc[-1][0], marca(_sc[-1][1]), 0.3), ([len(_lines) - 1], A_fin2(_FIN[_k]), 1.6)]
+    V[_k] = (_lk, _vo, _mu, _ti, _lines, _sc)
 
 VOZ = lambda v: "chico" if v == "st5" else "chica"
 

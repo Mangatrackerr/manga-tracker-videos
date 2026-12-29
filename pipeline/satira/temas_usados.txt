@@ -157,3 +157,6 @@
 2026-12-29i_protagonista_denso | sin publicar | El protagonista que NUNCA se entera 🙄
 2026-12-29j_notas_movil | anuncio | Deja de apuntar tus animes en las notas del móvil 📝
 2026-12-29j_capturas | anuncio | ¿200 capturas de mangas 'para luego'? 📸
+2026-12-30k_perfil_otaku | anuncio | Así es el perfil de un otaku organizado 📊 (estadísticas + estados + medallas, estilo real)
+2026-12-30k_en_pausa | anuncio | ¿Cuántos animes tienes en pausa desde hace meses? ⏸️ (estado En pausa + episodio exacto)
+2026-12-30k_antojo_filtros | anuncio | ¿Te apetece un isekai con magia? Fíltralo 🔮 (filtros género/temas/demografía)
