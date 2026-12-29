@@ -51,6 +51,13 @@ G. **3D con personajes 3D (Xavi en directo, 29/12/2026: "fondo 3D y personajes 3
    - En la investigación diaria (regla E) busca sobre todo **cómo se ven y cómo se animan** los vídeos que petan (3D chibi, toon, tweening, edits a ritmo,
      cortes, cámara…) y apunta en `revisiones/tendencias.md` qué técnica copias en el próximo lote. Cada lote imita al menos una técnica de animación nueva.
 
+## ACTUALIZACIÓN v2 DE LA APP (Xavi, 29/12/2026: "en nada actualizaremos la app, cambiaremos muchas cosas y agregaremos funciones nuevas")
+- Lista de cambios en el doc del proyecto `claude/funciones-rediseno-v2.md` (Inicio con coverflow y +1 episodio, "Orden para ver" temporadas/películas/OVAs,
+  nivel por puntos con rangos, medallas por categorías, listas públicas para descubrir y listas compartidas con amigos, vistas nuevas de Mi Lista, paletas…).
+- **Hasta que Xavi diga que la v2 está publicada**: solo se anuncian las funciones de ahora (las de pipeline/README.md) con la grabación de siempre. Nada de enseñar ni prometer la v2.
+- **Cuando esté publicada**: usar la grabación nueva de Xavi (carpeta `grabaciones/` del repo o la que diga; si no hay, avisarle) para todos los móviles con la app y el estilo `real`,
+  actualizar la lista de funciones reales de pipeline/README.md y hacer un lote de anuncios de lanzamiento con las funciones nuevas (una por anuncio).
+
 ## REGLAS VIGENTES (16/12/2026 — mandan sobre todo lo demás, también sobre lo que diga el texto de la tarea programada)
 1. **2 publicaciones al día: 14:30 y 21:00** (Europe/Madrid), las dos en **TikTok + Instagram (Reel) + YouTube (Short)**.
 2. **Formato único: resumen del capítulo 1 de una obra** (manhwa/manga/manhua), hecho con `pipeline/resumen/` (ver `pipeline/README.md`).
