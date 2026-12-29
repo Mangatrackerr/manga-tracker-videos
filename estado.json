@@ -348,9 +348,9 @@
    "titulo": "De rival a amigo 🤝",
    "texto": "Al principio se odian y pelean en cada capítulo… hasta que aparece un enemigo peor y te cubre la espalda 🔥 Dime un rival de anime que acabó siendo amigo 👇 Y apunta en qué capítulo de su historia vas en Manga Tracker, gratis en Play Store, link en mi perfil 👆\n#anime #rival #otaku #animeespañol #parati",
    "estilo": "animado",
-   "programado": [
-    "2026-12-30T14:30"
-   ]
+   "programado": [],
+   "descartado": true,
+   "motivo": "formato antiguo (sin sello ni A_fin2); retirado de Metricool el 29/12 a petición de Xavi"
   },
   {
    "id": "2026-12-27h_anime_miedo_chica",
@@ -361,9 +361,9 @@
    "titulo": "¿Qué anime te dio miedo de verdad? 👻",
    "texto": "Lo pusiste de noche, con la luz apagada… y luego ni dormir ni mirar al pasillo 😨 ¿Qué anime te dio miedo de verdad? Dímelo 👇 Filtra por género y elige si te atreves en Manga Tracker, gratis en Play Store, link en mi perfil 👆\n#anime #terror #otaku #animeespañol #parati",
    "estilo": "animado",
-   "programado": [
-    "2026-12-30T21:00"
-   ]
+   "programado": [],
+   "descartado": true,
+   "motivo": "formato antiguo (sin sello ni A_fin2); retirado de Metricool el 29/12 a petición de Xavi"
   },
   {
    "id": "2026-12-29i_ultimo_segundo_chico",
@@ -376,7 +376,10 @@
    "estilo": "animado",
    "programado": [],
    "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
-   "formato": "2d"
+   "formato": "2d",
+   "descartado": true,
+   "rehacer": true,
+   "motivo": "formato antiguo: rehacer con marca() + A_fin2 antes de usar (lote_2026-12-29i.py)"
   },
   {
    "id": "2026-12-29i_pasarse_manga_chica",
@@ -389,7 +392,10 @@
    "estilo": "animado",
    "programado": [],
    "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
-   "formato": "2d"
+   "formato": "2d",
+   "descartado": true,
+   "rehacer": true,
+   "motivo": "formato antiguo: rehacer con marca() + A_fin2 antes de usar (lote_2026-12-29i.py)"
   },
   {
    "id": "2026-12-29i_primer_anime_2027_chica",
@@ -402,7 +408,10 @@
    "estilo": "animado",
    "programado": [],
    "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
-   "formato": "2d"
+   "formato": "2d",
+   "descartado": true,
+   "rehacer": true,
+   "motivo": "formato antiguo: rehacer con marca() + A_fin2 antes de usar (lote_2026-12-29i.py)"
   },
   {
    "id": "2026-12-29i_protagonista_denso_chico",
@@ -415,7 +424,10 @@
    "estilo": "animado",
    "programado": [],
    "primer_comentario": "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆",
-   "formato": "2d"
+   "formato": "2d",
+   "descartado": true,
+   "rehacer": true,
+   "motivo": "formato antiguo: rehacer con marca() + A_fin2 antes de usar (lote_2026-12-29i.py)"
   },
   {
    "id": "2026-12-29j_notas_movil_chico",
