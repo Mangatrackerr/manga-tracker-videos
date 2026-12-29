@@ -160,3 +160,8 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 29/12/2026 (Xavi en directo): "deja los de hoy, elimina los de mañana y que mañana ya salga el formato nuevo". Pasados a borrador en Metricool los del 30/12 14:30 (rival_amigo) y 21:00 (anime_miedo), y retirados de la cola (descartados).
   Los 4 del lote 2026-12-29i quedan fuera de la cola (`"rehacer": true`): cuando haga falta un vídeo de gancho, se pueden re-renderizar con `marca()` en cada escena y `A_fin2` al final (editando `lote_2026-12-29i.py`) y volver a activarlos quitando `descartado`.
   Se lanza la tarea a mano el 29/12 para que haga ya el primer lote con las reglas nuevas y llene el 30/12 14:30 y 21:00.
+- 29/12/2026 (tarea lanzada a mano, reglas A–F): 29/12 ya estaba lleno (arco_entrenamiento, notas_movil, a_la_par) y el 30/12 18:00 también (capturas). Drive de capítulos 1 vacío y cola a 0/0 → lote 2026-12-30k:
+  3 anuncios (`lote_2026-12-30k.py`): perfil_otaku (ESTILO NUEVO `real`: la app a pantalla completa con zooms, círculo y texto cinético, sin muñeco; `R_real`/`R_fin`, st5), en_pausa (2d, habitacion + sara, st4), antojo_filtros (2d, libreria + kaede, st0);
+  y los 4 de gancho del 29i rehechos con `marca()` + pregunta corta + `A_fin2` con voz "Manga Tracker. Gratis en Play Store" (bloque del 30/12 en `lote_2026-12-29i.py`; vuelven a la cola como `tipo: gancho`). Revisados con Whisper y tira de fotogramas.
+  Programados 30/12 14:30 (primer_anime_2027, gancho 2d) y 21:00 (perfil_otaku, anuncio real). Cola: 2 anuncios + 3 ganchos.
+  Ojo: Whisper entendía "Y medallas…" como "Dime rayas" → "Y además… ganas medallas". No lanzar dos renders a la vez con `pgrep -f` como espera (la propia shell coincide con el patrón); esperar por PID.
