@@ -429,3 +429,16 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
   Estructura: gancho-problema → problema → 2 × `A_app2` largos con callout → `A_fin2` (1,6 s de cola). Reutiliza escenarios/personajes antiguos (cafe/cafe_mesa + ren, metro/anden + hina; `EC2.instalar2()`).
 - Props: notas del móvil caóticas con tachones, tarjetas EP. 7 / EP. 17 ¿CUÁL ERA?, galería que se llena hasta 200 CAPTURAS, lupa sobre capturas NO LA ENCUENTRAS.
 - En los de gancho, desde ahora: `marca()` en todas las escenas menos el cierre, y tras `A_preg2` añade `A_fin2` como última escena.
+
+
+## Estilo 3D v2 con personajes CHIBI 3D (30/12/2026, Xavi en directo: "fondo 3D y personajes 3D") — EL ESTILO ACTUAL de ganchos y anuncios no `real`
+- Motor `v3d2.py` + guiones `v3d2_videos.py` (cada escena va con su línea: `3d` / `app` / `preg` / `fin`; voz por vídeo st5/st0/st4; sello `marca` en todas menos `fin`).
+- Personajes `v3d/chibi.js`: `L.chibi(scene, {hairStyle: 'spiky'|'bob'|'buns'|'long'|'short', hair, top, bottom, eyes, girl, acc: 'headband'|'apron', scale})`,
+  poses `L.cpose(c, 'idle'|'wave'|'point'|'cheer'|'shock'|'think'|'phone'|'sit'|'present'|'shrug', t, k, prev)`, caras `L.cface(c, 'smile'|'open'|'frown'|'happy'|'blush')`.
+  Materiales toon + contorno con `L.tmesh(parent, geo, color, x, y, z, grosor)`; luces `L.toonLights` (quita el tone mapping: colores vivos). Carteles `L.sign`, partículas `L.particles`.
+- Pasos: `python3 pipeline/satira/v3d2.py <n> voz` → prueba `node pipeline/satira/v3d/render.js <n> 0 99999 45` (hoja de fotogramas) → render completo → `python3 pipeline/satira/v3d2.py <n> render`.
+  ~0,4 s por fotograma (25 s de vídeo ≈ 5 min) + montaje ~2 min. De uno en uno.
+- Ojo (lote 30m): la cámara no puede empezar dentro de un personaje (fotograma negro); el FOV horizontal es estrecho (~30°): para que salgan dos personajes, cámara lejos;
+  los textos 2D de mitad de escena van abajo (y≈1420), que en medio tapan las caras; las tarjetas que flotan, con `lookAt(L.cam.position)` (si no, el texto sale en espejo);
+  los conos aditivos de aura con opacidad ≤0,1 (si no, queman al personaje); el "PARA LUEGO" y similares no deben tapar la tele.
+- Lote de referencia: 2026-12-30m (kotatsu de Año Nuevo, cráter con aura, habitación con tomo gigante, konbini con corazones, salón con la tele en pausa, biblioteca mágica con portal).

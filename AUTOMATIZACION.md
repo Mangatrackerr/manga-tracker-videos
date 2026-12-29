@@ -43,6 +43,13 @@ F. **"Formato" = el estilo VISUAL del vídeo (la animación y cómo se ve)** —
      "tweening"/edit con cortes al ritmo de la música, texto cinético grande (kinetic typography), slideshow al ritmo, pixel art, papel recortado…
      (todo dibujado o generado con código aquí). Vídeo realista con personas generado con IA no está disponible gratis aquí: no lo inventes.
    - En la revisión semanal compara por formato y tipo, y en los lotes siguientes haz más del estilo que más visualizaciones y clics en el perfil saque.
+G. **3D con personajes 3D (Xavi en directo, 29/12/2026: "fondo 3D y personajes 3D"; "investiga también las ANIMACIONES que están de moda y las imitas", no solo los temas)**:
+   - Desde el 30/12 los vídeos de gancho y los anuncios que no sean `real` se hacen en **3D**: escenario 3D + personajes **chibi 3D** con sombreado toon y
+     contorno negro (estilo anime 3D / cel-shading), cámara que se mueve suave entre planos y gancho visual en el fotograma 0. Motor `pipeline/satira/v3d2.py`
+     (guiones en `v3d2_videos.py`, escenas `v3d/scene_<nombre>.js`, personajes `v3d/chibi.js`: `L.chibi`, `L.cpose`, `L.cface`, `L.toonLights`, `L.sign`, `L.particles`).
+     Lote de referencia: 2026-12-30m. `"formato": "3d"` en los textos json. El estilo 2D del muñeco queda retirado salvo que Xavi diga otra cosa.
+   - En la investigación diaria (regla E) busca sobre todo **cómo se ven y cómo se animan** los vídeos que petan (3D chibi, toon, tweening, edits a ritmo,
+     cortes, cámara…) y apunta en `revisiones/tendencias.md` qué técnica copias en el próximo lote. Cada lote imita al menos una técnica de animación nueva.
 
 ## REGLAS VIGENTES (16/12/2026 — mandan sobre todo lo demás, también sobre lo que diga el texto de la tarea programada)
 1. **2 publicaciones al día: 14:30 y 21:00** (Europe/Madrid), las dos en **TikTok + Instagram (Reel) + YouTube (Short)**.
@@ -165,3 +172,7 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
   y los 4 de gancho del 29i rehechos con `marca()` + pregunta corta + `A_fin2` con voz "Manga Tracker. Gratis en Play Store" (bloque del 30/12 en `lote_2026-12-29i.py`; vuelven a la cola como `tipo: gancho`). Revisados con Whisper y tira de fotogramas.
   Programados 30/12 14:30 (primer_anime_2027, gancho 2d) y 21:00 (perfil_otaku, anuncio real). Cola: 2 anuncios + 3 ganchos.
   Ojo: Whisper entendía "Y medallas…" como "Dime rayas" → "Y además… ganas medallas". No lanzar dos renders a la vez con `pgrep -f` como espera (la propia shell coincide con el patrón); esperar por PID.
+- 29/12/2026 (Xavi en directo, tras el lote 30k): "para los otros, animaciones 3D, el fondo y los personajes 3D; investiga también las animaciones que están de moda y las imitas". Nueva regla G.
+  Lote 2026-12-30m (motor `v3d2.py`, personajes chibi 3D toon en `v3d/chibi.js`): rehechos en 3D los 4 de gancho (primer_anime_2027, ultimo_segundo, pasarse_manga, protagonista_denso)
+  y los 2 anuncios 2D (en_pausa, antojo_filtros); las versiones 2D quedan `descartado`. El post del 30/12 14:30 en Metricool se actualizó con la versión 3D de primer_anime_2027.
+  Revisados con Whisper y tira de fotogramas ("un isekai" salía "unis ecai" con st0 → "ver un isekai"). Cola: 2 anuncios (3D) + 3 ganchos (3D); perfil_otaku (real) sigue el 30/12 21:00.
