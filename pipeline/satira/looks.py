@@ -311,4 +311,21 @@ LOOKS = {
  "yoru": dict(skin=(250, 226, 206), hair=(18, 16, 24), hair_l=(60, 56, 80), hair_style="bob", lashes=True, iris=(110, 40, 60),
               top="sweater", top_c=(80, 40, 110), top_d=(60, 26, 86), top_l=(120, 70, 150), inner=(250, 250, 250),
               bottom="skirt", bottom_c=(90, 90, 100), socks=(30, 30, 36), shoe=(30, 30, 36), sole=(20, 20, 24), blush=(255, 160, 170)),
+ # --- lote 2026-12-29i ---
+ # chico del cráter: pelo de punta azul marino, camiseta naranja, pantalón de chándal azul oscuro
+ "takeru": dict(skin=(236, 190, 150), hair=(34, 40, 84), hair_l=(70, 84, 150), hair_style="spiky",
+                top="tee", top_c=(240, 130, 40), top_d=(200, 100, 26), top_l=(255, 170, 90), inner=(240, 130, 40),
+                bottom="track", bottom_c=(30, 40, 90), stripe_b=(240, 130, 40), shoe=(40, 40, 50), sole=(250, 250, 250)),
+ # chica del jardín: melena larga lila, camiseta verde menta, pantalón corto vaquero
+ "sumire": dict(skin=(248, 220, 196), hair=(170, 130, 210), hair_l=(210, 180, 240), hair_style="long", lashes=True, iris=(90, 60, 140),
+                top="tee", top_c=(150, 225, 200), top_d=(110, 190, 165), top_l=(190, 245, 225), inner=(150, 225, 200),
+                bottom="shorts", bottom_c=(70, 110, 170), socks=(250, 250, 250), shoe=(250, 250, 252), sole=(200, 120, 160), blush=(255, 160, 170)),
+ # chica del kotatsu: moños castaños, gafas, jersey rojo, vaqueros claros
+ "kokoro": dict(skin=(244, 212, 184), hair=(110, 70, 44), hair_l=(160, 110, 74), hair_style="buns", lashes=True, glasses=(60, 40, 30), iris=(80, 50, 30),
+                top="sweater", top_c=(210, 50, 60), top_d=(170, 34, 44), top_l=(240, 100, 110), inner=(250, 250, 250),
+                bottom="jeans", bottom_c=(120, 150, 200), socks=(250, 250, 250), shoe=(250, 250, 252), sole=(200, 60, 70), blush=(255, 150, 150)),
+ # chico de la tienda 24 h: pelo rizado castaño, camiseta azul con delantal verde
+ "yamato": dict(skin=(226, 180, 140), hair=(90, 56, 36), hair_l=(140, 96, 66), hair_style="curly",
+                top="tee", top_c=(70, 110, 200), top_d=(50, 84, 160), top_l=(110, 150, 230), inner=(70, 110, 200), apron=(40, 150, 100),
+                bottom="jeans", bottom_c=(40, 44, 60), shoe=(30, 30, 36), sole=(250, 250, 250)),
 }
