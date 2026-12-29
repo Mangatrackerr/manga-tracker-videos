@@ -3,10 +3,10 @@
 Uso:
   python3 pipeline/estado.py alta <id> <post.json> [estilo=resumen]   # añade videos/<id>.mp4 con el título/texto/primer comentario de post.json
   python3 pipeline/estado.py registrar <lote> <textos.json> animado   # reserva: alta de un lote animado (videos/<lote>_*.mp4)
-  python3 pipeline/estado.py elegir <n>                            # los n siguientes vídeos sin publicar (JSON)
+  python3 pipeline/estado.py elegir <n> [anuncio|gancho]           # los n siguientes vídeos sin publicar (JSON); con tipo, solo anuncios puros o solo vídeos de gancho
   python3 pipeline/estado.py marcar <id> <YYYY-MM-DDTHH:MM>        # registra que <id> se ha programado para esa fecha
   python3 pipeline/estado.py desmarcar <id> <YYYY-MM-DDTHH:MM>
-  python3 pipeline/estado.py quedan                                # nº de vídeos aún sin publicar
+  python3 pipeline/estado.py quedan [anuncio|gancho]               # nº de vídeos aún sin publicar (de ese tipo)
   python3 pipeline/estado.py resumen
 Reglas: nunca se repite un vídeo; se publica en orden de alta.
 """
@@ -14,6 +14,7 @@ import json, os, sys, glob
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 EST = os.path.join(ROOT, "estado.json")
+COMENTARIO_APP = "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆"
 RAW = "https://raw.githubusercontent.com/Mangatrackerr/manga-tracker-videos/main/videos/"
 
 
@@ -21,7 +22,7 @@ def load():
     if os.path.exists(EST):
         return json.load(open(EST, encoding="utf-8"))
     return {"blogId": "7829643", "zona": "Europe/Madrid",
-            "horarios": ["14:30", "21:00"], "videos": []}
+            "horarios": ["14:30", "18:00", "21:00"], "videos": []}
 
 
 def save(e):
@@ -36,7 +37,9 @@ def registrar(lote, textos_path, estilo="clasico"):
     temas = list(textos.items())
     # clásico: primero todos los "chico" y luego los "chica".
     # gancho: primera pasada alternando voz por tema (chica, chico, chica…), segunda pasada con la otra voz.
-    if estilo in ("gancho", "satira", "animado"):
+    if estilo in ("animado", "anuncio", "3d", "real"):   # una sola voz por tema: se respeta el orden del json
+        orden = [(v, tema, t) for tema, t in temas for v in ("chico", "chica") if os.path.exists(os.path.join(ROOT, "videos", f"{lote}_{tema}_{v}.mp4"))]
+    elif estilo in ("gancho", "satira"):
         orden = [(v, tema, t) for pas in (0, 1) for i, (tema, t) in enumerate(temas) for v in [("chica", "chico")[(i + pas) % 2]]]
     else:
         orden = [(v, tema, t) for v in ("chico", "chica") for tema, t in temas]
@@ -47,7 +50,8 @@ def registrar(lote, textos_path, estilo="clasico"):
                 continue
             nuevos.append({"id": vid, "lote": lote, "tema": f"{lote}_{tema}", "voz": voz,
                            "url": RAW + vid + ".mp4", "titulo": t["titulo"], "texto": t["texto"], "estilo": estilo,
-                           "programado": []})
+                           "tipo": t.get("tipo", "app"), "formato": t.get("formato", "2d"),
+                           "primer_comentario": t.get("primer_comentario", COMENTARIO_APP), "programado": []})
     e["videos"] += nuevos; save(e); print(f"registrados {len(nuevos)}")
 
 
@@ -60,13 +64,18 @@ def alta(vid, post_path, estilo="resumen"):
     save(e); print("ok")
 
 
-def elegir(n):
+def es_anuncio(v): return v.get("tipo") == "anuncio"
+
+
+def elegir(n, tipo=None):
     """Desde el 14/11/2026: SIN resubidas. Solo temas que nunca se han publicado (con ninguna voz).
     De cada tema se usa UNA sola versión (la primera registrada). Si faltan, avisa para crear un lote nuevo."""
     e = load(); vs = e["videos"]
     usados = {v["tema"] for v in vs if v["programado"]}
     prio = {"resumen": 0, "animado": 1, "satira": 2, "gancho": 3, "clasico": 4}
     libres = [v for v in vs if v["tema"] not in usados and not v.get("descartado")]
+    if tipo == "anuncio": libres = [v for v in libres if es_anuncio(v)]
+    elif tipo == "gancho": libres = [v for v in libres if not es_anuncio(v)]
     libres.sort(key=lambda v: prio.get(v.get("estilo", "clasico"), 9))  # estable: respeta orden de alta
     out, temas = [], set()
     for v in libres:
@@ -78,10 +87,13 @@ def elegir(n):
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
-def quedan():
+def quedan(tipo=None):
     e = load(); vs = e["videos"]
     usados = {v["tema"] for v in vs if v["programado"]}
-    print(len({v["tema"] for v in vs if v["tema"] not in usados and not v.get("descartado")}))
+    libres = [v for v in vs if v["tema"] not in usados and not v.get("descartado")]
+    if tipo == "anuncio": libres = [v for v in libres if es_anuncio(v)]
+    elif tipo == "gancho": libres = [v for v in libres if not es_anuncio(v)]
+    print(len({v["tema"] for v in libres}))
 
 
 def desmarcar(vid, fecha):
@@ -112,7 +124,7 @@ if __name__ == "__main__":
     {"alta": lambda: alta(sys.argv[2], sys.argv[3], *sys.argv[4:5]),
      "registrar": lambda: registrar(sys.argv[2], sys.argv[3], *sys.argv[4:5]),
      "desmarcar": lambda: desmarcar(sys.argv[2], sys.argv[3]),
-     "elegir": lambda: elegir(int(sys.argv[2])),
+     "elegir": lambda: elegir(int(sys.argv[2]), *sys.argv[3:4]),
      "marcar": lambda: marcar(sys.argv[2], sys.argv[3]),
-     "quedan": quedan,
+     "quedan": lambda: quedan(*sys.argv[2:3]),
      "resumen": resumen}[c]()

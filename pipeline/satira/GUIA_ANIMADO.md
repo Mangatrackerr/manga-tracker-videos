@@ -421,3 +421,11 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
 - `lote_2026-12-29i.py`: props nuevos (aura que estalla con rayos lentos ¡AAAH!, barra de VIDA a golpes ¡PAM! hasta el 1 %, cabeza con pelo que crece de punta y se vuelve dorado NIVEL 2, tele que se apaga FIN DE TEMPORADA ¿Y AHORA?, tomo que se abre soltando páginas AL MANGA, móvil con viñetas CAP. 61→98 y reloj 23:00→04:00, fuegos lentos con 2027, nota 1 DE ENERO con casillas MANTA/MANDARINAS/¿ANIME?, caja PARA LUEGO con telarañas de la que salta una tele EP. 1, corazones que rebotan en una cabeza con ?, semana LUN–DOM con corazones x7, cara que se sonroja ¿TIENES FIEBRE?).
 - Clips: ficha fija 97.3 (NOTA 0.47/0.316, "TU NOTA"), manga 72.0–74.6 (0.46/0.165), perfil fijo 129.45 (PLANIFICADO 0.80/0.577), inicio 19.5–24 (PARA TI 0.28/0.795).
 - Ojo: Whisper se comía "puntúas cada anime" ("manga tracker.cadanime") → "le pones nota a cada anime"; "y tú sí, te enteras" salía "tu site enteras" → "y así, tú sí que te enteras"; "¿…primer anime… de dos mil veintisiete?" con pausa partía la pregunta → sin "…".
+
+
+## Lote 2026-12-29j (29/12/2026, Xavi en directo): ANUNCIOS PUROS (formato de referencia, regla B de AUTOMATIZACION.md)
+- `lote_2026-12-29j.py`: `marca(escena)` = logo pequeño + pill MANGA TRACKER en la esquina inferior derecha toda la escena (úsalo en TODOS los vídeos desde ahora);
+  `A_fin2(escenario)` = cierre de anuncio sobre el escenario difuminado (logo grande, MANGA TRACKER, GRATIS EN PLAY STORE, DESCÁRGALA GRATIS, ENLACE EN MI PERFIL).
+  Estructura: gancho-problema → problema → 2 × `A_app2` largos con callout → `A_fin2` (1,6 s de cola). Reutiliza escenarios/personajes antiguos (cafe/cafe_mesa + ren, metro/anden + hina; `EC2.instalar2()`).
+- Props: notas del móvil caóticas con tachones, tarjetas EP. 7 / EP. 17 ¿CUÁL ERA?, galería que se llena hasta 200 CAPTURAS, lupa sobre capturas NO LA ENCUENTRAS.
+- En los de gancho, desde ahora: `marca()` en todas las escenas menos el cierre, y tras `A_preg2` añade `A_fin2` como última escena.

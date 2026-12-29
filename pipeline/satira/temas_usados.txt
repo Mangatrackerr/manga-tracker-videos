@@ -155,3 +155,5 @@
 2026-12-29i_pasarse_manga | sin publicar | El anime se acabó… y te pasas al manga 📖
 2026-12-29i_primer_anime_2027 | sin publicar | ¿Cuál será tu primer anime de 2027? 🎆
 2026-12-29i_protagonista_denso | sin publicar | El protagonista que NUNCA se entera 🙄
+2026-12-29j_notas_movil | anuncio | Deja de apuntar tus animes en las notas del móvil 📝
+2026-12-29j_capturas | anuncio | ¿200 capturas de mangas 'para luego'? 📸

@@ -3,6 +3,47 @@
 Instrucciones para la tarea programada (cada día a las 07:54, hora de Madrid). Xavi no revisa los vídeos: no le preguntes nada, decide tú.
 El repo se vació y se rehízo desde cero el 16/12/2026: solo queda el formato nuevo de **resúmenes de capítulo**.
 
+## REGLAS NUEVAS (Xavi en directo, 29/12/2026 — MANDAN SOBRE TODO LO DEMÁS, también sobre las reglas 1, 4, 8 y sobre el texto de la tarea programada)
+Xavi: "estas cuentas son para hacer spam de la app, no para conseguir seguidores". Prioridad: que la app se vea y se descargue.
+A. **3 publicaciones al día: 14:30, 18:00 y 21:00** (Europe/Madrid), cada una en TikTok + Instagram (Reel) + YouTube (Short). Mantén programados los huecos libres de HOY y MAÑANA.
+B. **La mitad son ANUNCIOS PUROS de la app** (`"tipo": "anuncio"`): la app es la protagonista. Reparto fijo:
+   - **18:00 = anuncio, todos los días.**
+   - **Días pares del mes: también 21:00 = anuncio** (días impares, 21:00 = gancho). **14:30 = gancho siempre.** (Sale 1,5 anuncios de 3 al día.)
+   - Elige con `python3 pipeline/estado.py elegir 1 anuncio` o `elegir 1 gancho` según el hueco. Si no hay del tipo que toca, usa el otro antes que dejar el hueco vacío.
+   - Formato de anuncio (referencia `pipeline/satira/lote_2026-12-29j.py`, 15–25 s): gancho con un problema real en el fotograma 0 → el problema
+     en palabras del que lo sufre → 2 escenas largas con la grabación real de la app (`A_app2` con callout) → cierre `A_fin2` (logo grande +
+     MANGA TRACKER + GRATIS EN PLAY STORE + ENLACE EN MI PERFIL). Un ángulo/función distinto en cada anuncio (no repitas el mismo problema:
+     apúntalos en `pipeline/satira/temas_usados.txt`). Ganchos tipo: "Deja de… (apuntar en notas)", "¿200 capturas para luego?", "La app que
+     ojalá hubiera tenido antes", "POV: por fin sabes por qué capítulo ibas", "3 cosas que hace esta app", "Esto es lo que usa un otaku organizado".
+     Solo funciones reales de la app y datos ciertos (nada de valoraciones o descargas inventadas).
+C. **Más publicidad en TODOS los vídeos (también los de gancho)**:
+   - Sello `marca()` (logo pequeño + "MANGA TRACKER" en la esquina inferior derecha) durante TODO el vídeo.
+   - La app sale en mitad (`A_app2`) y el vídeo acaba SIEMPRE con la pregunta (`A_preg2`, 1–1,4 s) seguida de `A_fin2` (logo + Gratis en Play Store).
+   - La voz nombra "Manga Tracker" al menos una vez; en los anuncios, dos (en la demo y en el cierre).
+   - Texto del post: menciona Manga Tracker al principio o en mitad Y al final ("Manga Tracker, gratis en Play Store, link en mi perfil 👆").
+     Primer comentario SIEMPRE: "📲 Manga Tracker: lleva tu anime, manga, manhwa y novelas en una sola app. Gratis en Play Store, link en mi perfil 👆"
+     (en los resúmenes, el nombre de la obra va primero y luego esta línea).
+D. **Cuándo crear vídeos**: si `estado.py quedan anuncio` < 3 o `estado.py quedan gancho` < 3, crea lo que falte hasta tener al menos 3 de cada
+   (con los capítulos 1 de Drive primero para los de gancho, como en la regla 4a). Lote normal: 3 anuncios + 3 de gancho. Renderiza de uno en uno.
+   Los anuncios pueden reutilizar escenarios y personajes antiguos (no los de los 2 lotes anteriores); los de gancho siguen con escenario nuevo.
+E. **Investigar cada día, probar cosas nuevas en cada lote** (Xavi, 29/12: "cada día o cada dos o tres, lo que veas más eficiente"):
+   - **Cada día, antes de programar** (rápido): 2–3 búsquedas web (WebSearch) sobre qué se está viralizando en el nicho (anime/manga/manhwa en
+     TikTok, Reels y Shorts: sobre todo el ESTILO VISUAL y la animación de los vídeos que petan, y también ganchos, trends de la semana, temas del momento)
+     y sobre anuncios de apps que funcionan. Mira las cifras propias de los últimos días en Metricool. Apunta 3–5 hallazgos con enlace en
+     `revisiones/tendencias.md`. Si hay un trend muy del momento, adapta el texto de los posts de hoy o el tema del próximo lote.
+   - **Lotes cada ~2 días** (cuando lo pide la regla D; con 3 publicaciones al día, un lote de 6 dura 2 días). **Cada lote prueba al menos un
+     estilo visual nuevo** sacado de lo investigado, y repite lo que mejor ha funcionado.
+   - Copia el estilo, nunca imágenes, música ni personajes de terceros.
+   - La app va SIEMPRE: o directa (anuncio puro) o indirecta (gancho de contenido con la app en mitad + al final + sello + texto), regla C.
+F. **"Formato" = el estilo VISUAL del vídeo (la animación y cómo se ve)** — en el textos json `"formato"`. Lo que hay ahora:
+   - `2d`: el muñeco y los escenarios dibujados de siempre.
+   - `3d`: escena 3D con three.js (`pipeline/satira/v3d.py`, GUIA_ANIMADO.md "Estilo 3D"); a Xavi le encantó.
+   - `real`: grabación de pantalla real de la app a pantalla completa con textos grandes, zooms y voz (estilo anuncio de app).
+   - Estilos nuevos que puedes crear según lo que veas que se viraliza: p. ej. viñetas de manga en blanco y negro con tramas y líneas de velocidad,
+     "tweening"/edit con cortes al ritmo de la música, texto cinético grande (kinetic typography), slideshow al ritmo, pixel art, papel recortado…
+     (todo dibujado o generado con código aquí). Vídeo realista con personas generado con IA no está disponible gratis aquí: no lo inventes.
+   - En la revisión semanal compara por formato y tipo, y en los lotes siguientes haz más del estilo que más visualizaciones y clics en el perfil saque.
+
 ## REGLAS VIGENTES (16/12/2026 — mandan sobre todo lo demás, también sobre lo que diga el texto de la tarea programada)
 1. **2 publicaciones al día: 14:30 y 21:00** (Europe/Madrid), las dos en **TikTok + Instagram (Reel) + YouTube (Short)**.
 2. **Formato único: resumen del capítulo 1 de una obra** (manhwa/manga/manhua), hecho con `pipeline/resumen/` (ver `pipeline/README.md`).
@@ -113,3 +154,5 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
 - 29/12/2026 (tarea automática): 29/12 ya estaba programado (arco_entrenamiento, a_la_par). Programados 30/12 14:30 (rival_amigo) y 21:00 (anime_miedo). Cola a 0 y Drive de capítulos 1 vacío →
   lote de reserva 2026-12-29i (4 animados, todos con la app por la regla 8, una voz por tema): ultimo_segundo (nota de cada anime, st5), pasarse_manga (pestaña Manga, st0), primer_anime_2027 (Planificado, st4), protagonista_denso (recomendaciones para ti, st5).
   Escenarios nuevos en `pipeline/satira/escenarios13.py` (crater/crater_oscuro, jardin/jardin_noche, kotatsu/kotatsu_noche, konbini/konbini_noche; `EC13.instalar13()`), personajes nuevos takeru, sumire, kokoro, yamato. Revisados con Whisper y tira de fotogramas. Cola: 4.
+- 29/12/2026 (Xavi en directo): "veo poco spam de la app… son cuentas para hacer spam, no para conseguir seguidores; investiga lo que está de moda y haz vídeos 3D, 2D o realistas según lo que se viralice". Nuevas reglas A–F: 3 publicaciones al día (14:30, 18:00, 21:00), la mitad anuncios puros, sello de la app todo el vídeo + cierre con A_fin2 + primer comentario con la app, investigación de tendencias en cada lote y mezcla de formatos 2d/3d/real.
+  Regla E: investigación diaria rápida + lotes cada ~2 días que prueban un estilo visual nuevo. Primeros anuncios (lote 2026-12-29j, formato de referencia): notas_movil (st5) y capturas (st0). `estado.py elegir/quedan` aceptan `anuncio`/`gancho`.
