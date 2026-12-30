@@ -183,3 +183,8 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
   Lote 2026-12-30m (motor `v3d2.py`, personajes chibi 3D toon en `v3d/chibi.js`): rehechos en 3D los 4 de gancho (primer_anime_2027, ultimo_segundo, pasarse_manga, protagonista_denso)
   y los 2 anuncios 2D (en_pausa, antojo_filtros); las versiones 2D quedan `descartado`. El post del 30/12 14:30 en Metricool se actualizó con la versión 3D de primer_anime_2027.
   Revisados con Whisper y tira de fotogramas ("un isekai" salía "unis ecai" con st0 → "ver un isekai"). Cola: 2 anuncios (3D) + 3 ganchos (3D); perfil_otaku (real) sigue el 30/12 21:00.
+- 30/12/2026 (tarea automática): 30/12 ya estaba lleno (primer_anime_2027 3D, capturas, perfil_otaku). Cola al empezar: 2 anuncios + 3 ganchos; Drive de capítulos 1 vacío → lote 2026-12-30n (3D chibi):
+  técnica de animación NUEVA "edit a ritmo" (golpe de zoom en cada pulso y cortes secos de cámara en los pulsos; músicas nuevas lofi21–26 más rápidas; `ritmo=True`, `v3d/ritmo.js`) y plano POV.
+  3 anuncios: tres_webs (manhwa en 3 webs → capítulo exacto, st5), ficha_terminado (episodios/finalizado/secuela en la ficha, st0), cuando_lo_viste (fechas + puntuación + notas, st4);
+  3 ganchos: esperas_2027 (próximos estrenos invierno 2027, st4), deseo_genio (trend del genio/deseo 2027 → listas, st5), enganche_cap1 (POV, episodios, st0). Revisados con Whisper y tira de fotogramas.
+  Programados 31/12 14:30 (ultimo_segundo, gancho), 18:00 (en_pausa, anuncio) y 21:00 (pasarse_manga, gancho). Cola: 4 anuncios + 4 ganchos.
