@@ -6,6 +6,11 @@ PERFIL = (129.45, 129.55); MANGA = (72.0, 74.6); INICIO = (19.5, 24.0); FICHA_NO
 FILTROS = (26.6, 28.8); RESULTADOS = (33.0, 35.6)
 FIN = ("*Manga Tracker*. Gratis en Play Store.", "Manga Tráquer. Gratis, en Play Store.")
 L = "2026-12-30m"
+L2 = "2026-12-30n"
+# clips del lote 30n (grabacion_2026-11-02): buscar manhwa, añadir con capítulo, ficha DAN DA DAN (12 ep. finalizado + secuela),
+# añadir con fechas/puntuación/notas, añadir con episodios, mis listas, próximos estrenos invierno 2027
+MANHWA = (77.6, 80.4); ANADIR_CAP = (84.5, 84.6); FICHA_DDD = (53.0, 53.1); ANADIR_FECHAS = (15.5, 15.6)
+EPISODIOS = (61.5, 64.0); LISTAS = (105.0, 107.4); ESTRENOS = (1.3, 5.0)
 
 VIDEOS = {
  # GANCHO — kotatsu de Año Nuevo con fuegos artificiales (chica, st4)
@@ -92,5 +97,91 @@ VIDEOS = {
           dict(k="3d", over=[("count", "{} MIN", 0, 30, 1420, 140, "q0.05", "q0.8"), ("stamp", "Y NADA", 1600, "q0.8", RED, 110)]),
           dict(k="app", clip=FILTROS, mode="fit", callouts=[(0.32, 0.589, "GÉNEROS", 0.35)]),
           dict(k="app", clip=RESULTADOS, mode="fit", callouts=[]),
+          dict(k="fin")]),
+
+ # ===================== LOTE 2026-12-30n (tarea del 30/12): técnica nueva "edit a ritmo" (ritmo=True: cortes de cámara y golpe de zoom en cada pulso
+ # de una música más rápida, lofi21–26) + plano POV (enganche_cap1). Personajes chibi 3D y escenarios nuevos.
+ # ANUNCIO — escritorio con tres pantallas flotantes, cada una con un capítulo distinto (chico, st5)
+ "tres_webs": dict(file=f"{L2}_tres_webs_chico", voice="st5", music="lofi21", tipo="anuncio", ritmo=True, lines=[
+    ("¿Lees *manhwas* en *tres webs* distintas?", "¿Lees manhwas… en tres webs distintas?"),
+    ("Y en cada una… *un capítulo diferente*. ¿Por cuál ibas?", "Y en cada una… un capítulo diferente. ¿Por cuál ibas?"),
+    ("En *Manga Tracker* buscas tu *manhwa*… y lo añades en un segundo.", "En Manga Tráquer… buscas tu manhwa… y lo añades en un segundo."),
+    ("Apuntas *el capítulo exacto*… y da igual *dónde lo leas*.", "Apuntas el capítulo exacto… y da igual dónde lo leas."),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "¿3 WEBS", 600, 160, -0.12), ("big", "DISTINTAS?", 770, 140, 0.05)]),
+          dict(k="3d", over=[("stamp", "¿POR CUÁL IBAS?", 1460, "q0.7", RED, 100)]),
+          dict(k="app", clip=MANHWA, mode="fit", callouts=[(0.68, 0.16, "MANHWA", 0.35)]),
+          dict(k="app", clip=ANADIR_CAP, mode="still", callouts=[(0.5, 0.445, "CAPÍTULO", 0.3)]),
+          dict(k="fin")]),
+
+ # ANUNCIO — maratón en el sofá: el anime se acaba en el 12 y no sabes si hay más → ficha (chica, st0)
+ "ficha_terminado": dict(file=f"{L2}_ficha_terminado_chica", voice="st0", music="lofi22", tipo="anuncio", ritmo=True, lines=[
+    ("¿Empiezas un anime… sin saber *cuántos episodios* tiene?", "¿Empiezas un anime… sin saber cuántos episodios tiene?"),
+    ("Te enganchas… y en el doce, *se acaba*. ¿Hay más? *Ni idea*.", "Te enganchas… y en el doce, se acaba. ¿Hay más? Ni idea."),
+    ("En *Manga Tracker* lo ves en la ficha: *episodios*… y si está *finalizado*.", "En Manga Tráquer… lo ves en la ficha: episodios… y si está finalizado."),
+    ("Y si tiene *secuela*… te sale justo debajo.", "Y si tiene secuela… te sale justo debajo."),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "¿CUÁNTOS", 600, 160, -0.12), ("big", "EPISODIOS?", 770, 140, 0.05)]),
+          dict(k="3d", over=[("count", "EP. {}", 1, 12, 1420, 130, "q0.05", "q0.4"), ("stamp", "¿HAY MÁS?", 1600, "q0.6", RED, 100)]),
+          dict(k="app", clip=FICHA_DDD, mode="still", callouts=[(0.80, 0.316, "EPISODIOS", 0.35)]),
+          dict(k="app", clip=FICHA_DDD, mode="still", callouts=[(0.20, 0.80, "SECUELA", 0.3)]),
+          dict(k="fin")]),
+
+ # ANUNCIO — calendario gigante que pierde hojas: ¿cuándo viste ese anime? → fechas + nota (chica, st4)
+ "cuando_lo_viste": dict(file=f"{L2}_cuando_lo_viste_chica", voice="st4", music="lofi23", tipo="anuncio", ritmo=True, lines=[
+    ("¿*Cuándo* viste ese anime… que tanto te gustó?", "¿Cuándo viste ese anime… que tanto te gustó?"),
+    ("¿Hace dos años? ¿O hace cinco? ¿Y *qué te pareció*? *Ni idea*.", "¿Hace dos años? ¿O hace cinco? ¿Y qué te pareció? Ni idea."),
+    ("En *Manga Tracker* apuntas *la fecha* en que empiezas… y en que terminas.", "En Manga Tráquer… apuntas la fecha en que empiezas… y en que terminas."),
+    ("Tu *puntuación*… y una nota tuya, *para acordarte*.", "Tu puntuación… y una nota tuya, para acordarte."),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "¿CUÁNDO", 600, 170, -0.12), ("big", "LO VISTE?", 770, 150, 0.05)]),
+          dict(k="3d", over=[("count", "{}", 2026, 2019, 1420, 150, "q0.05", "q0.55"), ("stamp", "NI IDEA", 1600, "q0.8", RED, 110)]),
+          dict(k="app", clip=ANADIR_FECHAS, mode="still", callouts=[(0.30, 0.80, "FECHAS", 0.3)]),
+          dict(k="app", clip=ANADIR_FECHAS, mode="still", callouts=[(0.5, 0.58, "PUNTUACIÓN", 0.1), (0.5, 0.686, "TU NOTA", 0.55)]),
+          dict(k="fin")]),
+
+ # GANCHO — lámpara mágica: un genio te concede un deseo de anime (chico, st5) [trend "¿qué deseas para 2027?" / "genie wishes"]
+ "deseo_genio": dict(file=f"{L2}_deseo_genio_chico", voice="st5", music="lofi24", tipo="gancho", ritmo=True, lines=[
+    ("Un genio te concede… *un deseo de anime*.", "Un genio te concede… un deseo de anime."),
+    ("¿*Segunda temporada*? ¿*Borrar tu memoria*… y verlo otra vez?", "¿Segunda temporada? ¿Borrar tu memoria… y verlo otra vez?"),
+    ("¿O *vivir dentro*… de tu anime favorito?", "¿O vivir dentro… de tu anime favorito?"),
+    ("Mientras llega el genio… guarda tus deseos en una lista de *Manga Tracker*.", "Mientras llega el genio… guarda tus deseos… en una lista de Manga Tráquer."),
+    ("¿Qué deseo le pides? Dímelo.", "¿Qué deseo le pides? Dímelo."),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "UN DESEO", 600, 170, -0.12), ("big", "DE ANIME", 770, 150, 0.05)]),
+          dict(k="3d", over=[("pill", "¿TEMPORADA 2?", 1380, "q0.1", YEL), ("pill", "¿BORRAR MEMORIA?", 1500, "q0.45", YEL)]),
+          dict(k="3d", over=[("stamp", "¡CONCEDIDO!", 1460, "q0.7", YEL, 120)]),
+          dict(k="app", clip=LISTAS, mode="fit", callouts=[(0.35, 0.23, "TUS LISTAS", 0.4)]),
+          dict(k="preg", q=["¿QUÉ DESEO", "LE PIDES?"], sub="DÍMELO"),
+          dict(k="fin")]),
+
+ # GANCHO — POV: solo ibas a probar el capítulo 1… (chica, st0) [técnica nueva: plano POV desde sus ojos + edit a ritmo]
+ "enganche_cap1": dict(file=f"{L2}_enganche_cap1_chica", voice="st0", music="lofi25", tipo="gancho", ritmo=True, lines=[
+    ("Hay animes que te enganchan… *en el primer capítulo*.", "Hay animes que te enganchan… en el primer capítulo."),
+    ("Solo ibas a *probar*… cinco minutitos.", "Solo ibas a probar… cinco minutitos."),
+    ("Y cuando te das cuenta… ya vas *por el episodio doce*.", "Y cuando te das cuenta… ya vas por el episodio doce."),
+    ("En *Manga Tracker* lo añades a tu lista… y marcas *cada episodio* que ves.", "En Manga Tráquer… lo añades a tu lista… y marcas cada episodio que ves."),
+    ("¿Qué anime te enganchó en el primer capítulo?", "¿Qué anime te enganchó… en el primer capítulo?"),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "EN EL PRIMER", 600, 140, -0.12), ("big", "CAPÍTULO", 770, 160, 0.05)]),
+          dict(k="3d", over=[("pill", "POV: SOLO 5 MINUTOS", 1420, "q0.2", YEL)]),
+          dict(k="3d", over=[("count", "EP. {}", 1, 12, 1420, 140, "q0.2", "q0.9")]),
+          dict(k="app", clip=EPISODIOS, mode="fit", callouts=[(0.13, 0.27, "VIENDO", 0.3), (0.25, 0.42, "EPISODIOS", 0.6)]),
+          dict(k="preg", q=["¿QUÉ ANIME TE", "ENGANCHÓ EN EL", "PRIMER CAPÍTULO?"], sub="TE LEO"),
+          dict(k="fin")]),
+
+ # GANCHO — azotea con cuenta atrás y fuegos: ¿qué anime esperas más en 2027? → Próximos estrenos (chica, st4)
+ "esperas_2027": dict(file=f"{L2}_esperas_2027_chica", voice="st4", music="lofi26", tipo="gancho", ritmo=True, lines=[
+    ("¿Qué anime esperas *más*… en 2027?", "¿Qué anime esperas más… en dos mil veintisiete?"),
+    ("*Nuevas temporadas*, *secuelas*… y alguno que llevas *años* esperando.", "Nuevas temporadas, secuelas… y alguno que llevas años esperando."),
+    ("Cuenta atrás… tres, dos, uno…", "Cuenta atrás… tres… dos… uno…"),
+    ("En *Manga Tracker* ya tienes los *próximos estrenos*… de *invierno 2027*.", "En Manga Tráquer… ya tienes los próximos estrenos… de invierno, dos mil veintisiete."),
+    ("¿Qué anime esperas más en 2027? Dímelo.", "¿Qué anime esperas más en dos mil veintisiete? Dímelo."),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "¿QUÉ ANIME", 600, 150, -0.12), ("big", "ESPERAS EN 2027?", 760, 110, 0.05)]),
+          dict(k="3d", over=[("pill", "TEMPORADAS", 1340, "q0.1", YEL), ("pill", "SECUELAS", 1450, "q0.3", YEL), ("pill", "AÑOS ESPERANDO", 1560, "q0.7", RED, WHITE)]),
+          dict(k="3d", over=[("stamp", "¡2027!", 1460, "q0.85", YEL, 150)]),
+          dict(k="app", clip=ESTRENOS, mode="fit", callouts=[(0.40, 0.15, "INVIERNO 2027", 0.45)]),
+          dict(k="preg", q=["¿QUÉ ANIME", "ESPERAS MÁS", "EN 2027?"], sub="DÍMELO"),
           dict(k="fin")]),
 }

@@ -31,6 +31,19 @@ def _cached(text, voice, fn):
     shutil.copy(c, fn); return sf.info(c).duration
 M.tts = _cached
 TAIL = {"preg": 0.3, "fin": 1.6}
+import lofi as _lofi
+
+
+def bpm_of(v): return _lofi.TRACKS[v["music"]]["bpm"] if v.get("ritmo") else None
+
+
+def beat_punch(im, gt, bpm, amt=0.035):
+    # "edit a ritmo" (lote 2026-12-30n): golpe de zoom en cada pulso de la música (más fuerte al empezar el compás)
+    b = 60.0 / bpm; n = int(gt / b); dt = gt - n * b; k = (1.0 if n % 4 == 0 else 0.55) * math.exp(-dt / 0.11)
+    if k < 0.02: return im
+    z = 1 + amt * k; w, h = im.size; nw, nh = int(w * z), int(h * z)
+    big_ = im.resize((nw, nh), Image.BILINEAR); x0, y0 = (nw - w) // 2, (nh - h) // 2
+    return big_.crop((x0, y0, x0 + w, y0 + h))
 
 
 def marca_over(im):
@@ -42,7 +55,7 @@ class V3:
     def __init__(self, name):
         self.name = name; self.v = VIDEOS[name]; self.B = os.path.abspath(os.path.join(HERE, "..", "build", "v3d", name)); os.makedirs(self.B, exist_ok=True)
         self.lines = self.v["lines"]; self.voice = self.v["voice"]; self.FR = {}
-        self.extra = [TAIL.get(s["k"], 0) for s in self.v["scenes"]]
+        self.extra = [TAIL.get(s["k"], 0) for s in self.v["scenes"]]; self.bpm = bpm_of(self.v)
 
     def plan(self):
         dur = [M.tts(say, self.voice, f"{self.B}/tmp.wav") for _, say in self.lines]
@@ -87,6 +100,7 @@ class V3:
     def s3(self, si, over=None, sfx=(), sello=True):
         def draw(T, d, o):
             im = self.frame(self.SC[si]["s0"] + T)
+            if self.bpm and self.v["scenes"][si]["k"] == "3d": im = beat_punch(im, self.SC[si]["s0"] + T, self.bpm)
             if over: over(im, T, d, o)
             if sello: marca_over(im)
             return im
@@ -147,7 +161,7 @@ if __name__ == "__main__":
     name, mode = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "render")
     V = V3(name); SC, TOTAL = V.plan()
     if mode == "voz":
-        json.dump(dict(scenes=SC, total=TOTAL, fps=FPS3), open(f"{V.B}/timeline.json", "w"), indent=1)
+        json.dump(dict(scenes=SC, total=TOTAL, fps=FPS3, bpm=V.bpm), open(f"{V.B}/timeline.json", "w"), indent=1)
         print(name, json.dumps([round(s["s0"], 2) for s in SC]), round(TOTAL, 2)); sys.exit()
     sc = V.scenes()
     if mode == "chk":

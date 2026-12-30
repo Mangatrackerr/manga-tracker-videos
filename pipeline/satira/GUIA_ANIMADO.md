@@ -442,3 +442,16 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
   los textos 2D de mitad de escena van abajo (y≈1420), que en medio tapan las caras; las tarjetas que flotan, con `lookAt(L.cam.position)` (si no, el texto sale en espejo);
   los conos aditivos de aura con opacidad ≤0,1 (si no, queman al personaje); el "PARA LUEGO" y similares no deben tapar la tele.
 - Lote de referencia: 2026-12-30m (kotatsu de Año Nuevo, cráter con aura, habitación con tomo gigante, konbini con corazones, salón con la tele en pausa, biblioteca mágica con portal).
+
+## Lote 2026-12-30n (30/12/2026, tarea automática): 3D chibi + "EDIT A RITMO" + POV
+- Técnica nueva copiada de lo que se viraliza (estética "audio-reactive"/edit): `ritmo=True` en el guion (`v3d2_videos.py`) → `v3d2.py` mete el bpm de la música en `timeline.json`
+  y da un golpe de zoom en cada pulso a las escenas 3D (`beat_punch`, más fuerte al empezar el compás). En las escenas, `v3d/ritmo.js` (incluido en `scene.html`):
+  `L.snap(t)` (pulso más cercano), `L.pulse(t)`, `L.hop(t)` (saltitos a ritmo), `L.cutKeys(planos, fin)` (cortes SECOS entre planos que se mueven suave), `L.firework`, `L.qmark`.
+  Corta de plano en los pulsos (`L.snap`) cada 1,5–2 s.
+- Músicas nuevas lofi21–26 (96–105 bpm, sin swing) en `lofi.py`; generarlas con `python3 pipeline/satira/lofi.py lofi21 …` (la carpeta `music/` no está en el repo).
+- Plano POV (enganche_cap1): se oculta a la chica, cámara a la altura de sus ojos y un grupo `pov` con manos + bol fijo delante de la cámara.
+- Ojo: la cámara de detrás del personaje necesita estar alta y lejos (si no, la cabeza tapa medio plano); con FOV estrecho, un primer plano de cara a ≥2,3 de distancia;
+  un plano a una tele de 2,5 de ancho necesita ~4,5 de distancia; `scene.background` admite un degradado (`L.grad`). Los clips de la grabación pueden llevar transiciones: revisa la tira del tramo (`ESTRENOS` = 1.3–5.0, después navega a la ficha de One Piece).
+- Clips nuevos: MANHWA 77.6–80.4 (pestaña 0.68/0.16), ANADIR_CAP 84.5 (CAPÍTULO 0.5/0.445), FICHA_DDD 53.0 (12 EP. FINALIZADO 0.80/0.316, SECUELA 0.20/0.80),
+  ANADIR_FECHAS 15.5 (FECHA 0.30/0.80, PUNTUACIÓN 0.5/0.58, NOTAS 0.5/0.686), EPISODIOS 61.5–64.0 (VIENDO 0.13/0.27, EPISODIOS 0.25/0.42), LISTAS 105.0–107.4 (TOP TIER 0.35/0.23).
+- Voz: st0 dice "Viendo" como "viento" → evitar la palabra; "¿Cinco?" suelto se pierde → "¿O hace cinco?".

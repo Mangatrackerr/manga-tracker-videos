@@ -88,6 +88,11 @@ for i in range(7, 21):
     b = _base[(i * 5) % 6]; tr = [-3, -2, 2, 3, -1, 1, 4, -4][i % 8]
     TRACKS[f"lofi{i}"] = dict(bpm=int(b["bpm"] + [-6, -3, 0, 3, 5, -8, 2][i % 7]), chords=[[n + tr for n in c] for c in b["chords"]],
                               lead=_leads[i % 4], seed=100 + i * 7, mel_density=[0.3, 0.4, 0.5][i % 3])
+# lofi21..lofi26 (lote 2026-12-30n, "edit a ritmo"): más rápidas y rectas (sin swing) para cortar y hacer zoom en cada pulso
+for i in range(21, 27):
+    b = _base[(i * 7) % 6]; tr = [2, -3, 4, -1, 1, -4][i % 6]
+    TRACKS[f"lofi{i}"] = dict(bpm=96 + (i % 4) * 3, chords=[[n + tr for n in c] for c in b["chords"]],
+                              lead=_leads[(i + 1) % 4], seed=300 + i * 11, mel_density=0.5, swing=0.5)
 if __name__ == "__main__":
     import sys
     os.makedirs(OUTD, exist_ok=True)
