@@ -188,3 +188,5 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
   3 anuncios: tres_webs (manhwa en 3 webs → capítulo exacto, st5), ficha_terminado (episodios/finalizado/secuela en la ficha, st0), cuando_lo_viste (fechas + puntuación + notas, st4);
   3 ganchos: esperas_2027 (próximos estrenos invierno 2027, st4), deseo_genio (trend del genio/deseo 2027 → listas, st5), enganche_cap1 (POV, episodios, st0). Revisados con Whisper y tira de fotogramas.
   Programados 31/12 14:30 (ultimo_segundo, gancho), 18:00 (en_pausa, anuncio) y 21:00 (pasarse_manga, gancho). Cola: 4 anuncios + 4 ganchos.
+- 31/12/2026 (tarea automática): 31/12 ya estaba lleno (ultimo_segundo, en_pausa, pasarse_manga). Cola al empezar: 4 anuncios + 4 ganchos → sin lote. Drive de capítulos 1 vacío.
+  Programados 01/01 14:30 (esperas_2027, gancho 3D a ritmo; texto con "¡Feliz 2027!"), 18:00 (antojo_filtros, anuncio 3D) y 21:00 (protagonista_denso, gancho 3D). Cola: 3 anuncios + 2 ganchos → la tarea del 01/01 hará lote.
