@@ -46,6 +46,39 @@ def beat_punch(im, gt, bpm, amt=0.035):
     return big_.crop((x0, y0, x0 + w, y0 + h))
 
 
+_RETRO = {}
+
+
+def retro_fx(im, gt, full=True):
+    """estilo RETRO 90s / VHS (lote 2027-01-01o, lo que se viraliza: anime de los 90 con grano, colores cálidos y cinta VHS):
+    gradación cálida con negros levantados, aberración cromática, líneas de barrido, grano, banda de tracking que baja, viñeta y OSD de vídeo."""
+    import numpy as np
+    if "vig" not in _RETRO:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
+        _RETRO["vig"] = np.clip(1.15 - 0.55 * r ** 2, 0.45, 1.0)[..., None]
+        sl = np.ones((H, 1, 1), np.float32); sl[::4] = 0.86; sl[1::4] = 0.93; _RETRO["scan"] = sl
+    a = np.asarray(im.convert("RGB")).astype(np.float32)
+    rng = np.random.default_rng(int(gt * 30) + 7)
+    if full:
+        a = a * np.array([1.04, 0.98, 0.86], np.float32) + np.array([18, 10, 14], np.float32)          # cálido, negros levantados
+        m = a.mean(axis=2, keepdims=True); a = m + (a - m) * 0.88                                       # algo menos saturado (cinta)
+        a[:, 5:, 0] = a[:, :-5, 0]; a[:, :-5, 2] = a[:, 5:, 2]                                           # aberración cromática
+        a *= _RETRO["vig"]
+        ty = int((gt * 260) % (H + 300)) - 150                                                          # banda de tracking
+        if 0 < ty < H - 40:
+            band = slice(ty, ty + 36); sh = int(10 + 8 * math.sin(gt * 17))
+            a[band] = np.roll(a[band], sh, axis=1) * 1.08 + 12
+    a *= _RETRO["scan"]
+    a += rng.normal(0, 9 if full else 5, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)                  # grano
+    out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+    if full:
+        blink = (gt % 1.0) < 0.6
+        if blink: ImageDraw.Draw(out).polygon([(70, 95), (70, 145), (112, 120)], fill=(235, 235, 235), outline=(20, 20, 20))
+        paste_c(out, text_img("PLAY", MB, 52, fill=(235, 235, 235), stroke=3), 200, 122, 1.0)
+        paste_c(out, text_img("ENE. 01 1997", MB, 46, fill=(235, 235, 235), stroke=3), W - 230, 122, 1.0)
+    return out
+
+
 def marca_over(im):
     paste_c(im, LOGO.resize((110, 110), Image.LANCZOS), W - 95, 1800, 1.0)
     paste_c(im, pill("MANGA TRACKER", 38, fg=WHITE, bg=PUR), W - 270, 1800, 1.0)
@@ -100,8 +133,11 @@ class V3:
     def s3(self, si, over=None, sfx=(), sello=True):
         def draw(T, d, o):
             im = self.frame(self.SC[si]["s0"] + T)
-            if self.bpm and self.v["scenes"][si]["k"] == "3d": im = beat_punch(im, self.SC[si]["s0"] + T, self.bpm)
+            k3 = self.v["scenes"][si]["k"]
+            if self.bpm and k3 == "3d": im = beat_punch(im, self.SC[si]["s0"] + T, self.bpm)
+            if self.v.get("retro") and k3 == "3d": im = retro_fx(im, self.SC[si]["s0"] + T, True)
             if over: over(im, T, d, o)
+            if self.v.get("retro") and k3 in ("app", "preg"): im = retro_fx(im, self.SC[si]["s0"] + T, False)
             if sello: marca_over(im)
             return im
         return draw, lambda d, o: list(sfx)

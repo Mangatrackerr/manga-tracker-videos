@@ -93,6 +93,13 @@ for i in range(21, 27):
     b = _base[(i * 7) % 6]; tr = [2, -3, 4, -1, 1, -4][i % 6]
     TRACKS[f"lofi{i}"] = dict(bpm=96 + (i % 4) * 3, chords=[[n + tr for n in c] for c in b["chords"]],
                               lead=_leads[(i + 1) % 4], seed=300 + i * 11, mel_density=0.5, swing=0.5)
+# lofi27..lofi32 (lote 2027-01-01o): 27–29 lentas con swing y tono "cinta de los 90" (estilo retro VHS); 30–32 rápidas y rectas (edit a ritmo / real a ritmo)
+for i in range(27, 33):
+    b = _base[(i * 5 + 1) % 6]; tr = [1, -2, 3, -3, 2, -1][i % 6]
+    if i <= 29:
+        TRACKS[f"lofi{i}"] = dict(bpm=80 + (i % 3) * 4, chords=[[n + tr for n in c] for c in b["chords"]], lead=_leads[i % 4], seed=500 + i * 13, mel_density=0.35)
+    else:
+        TRACKS[f"lofi{i}"] = dict(bpm=98 + (i % 3) * 3, chords=[[n + tr for n in c] for c in b["chords"]], lead=_leads[(i + 2) % 4], seed=700 + i * 17, mel_density=0.5, swing=0.5)
 if __name__ == "__main__":
     import sys
     os.makedirs(OUTD, exist_ok=True)

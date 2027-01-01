@@ -455,3 +455,14 @@ Escena 3D real con three.js r160 (UMD, `build/torre3d/three.min.js`, sale de `np
 - Clips nuevos: MANHWA 77.6–80.4 (pestaña 0.68/0.16), ANADIR_CAP 84.5 (CAPÍTULO 0.5/0.445), FICHA_DDD 53.0 (12 EP. FINALIZADO 0.80/0.316, SECUELA 0.20/0.80),
   ANADIR_FECHAS 15.5 (FECHA 0.30/0.80, PUNTUACIÓN 0.5/0.58, NOTAS 0.5/0.686), EPISODIOS 61.5–64.0 (VIENDO 0.13/0.27, EPISODIOS 0.25/0.42), LISTAS 105.0–107.4 (TOP TIER 0.35/0.23).
 - Voz: st0 dice "Viendo" como "viento" → evitar la palabra; "¿Cinco?" suelto se pierde → "¿O hace cinco?".
+
+## Lote 2027-01-01o (01/01/2027, tarea automática): ESTILO NUEVO "3d retro VHS" + `real` a ritmo
+- `retro=True` en el guion (`v3d2_videos.py`) → `v3d2.retro_fx` sobre las escenas 3D (y grano/barrido suave en las de app y pregunta): gradación cálida con negros levantados,
+  aberración cromática, líneas de barrido, grano, banda de tracking que baja, viñeta y OSD de vídeo ("PLAY" + "ENE. 01 1997" arriba del todo, y=122, por encima de los subtítulos).
+  Con retro la cámara va LENTA (paneos suaves de anime antiguo, sin cortes a ritmo) y la música es lofi27–29 (más lentas, con swing).
+- `real` a ritmo: `lote_2027-01-01o.py` calcula el inicio global de cada escena (como engine_satira) para poner `beat_punch` en los pulsos reales y cambia el encuadre de R_real
+  justo en los pulsos (`beats_local`). Clips: BUSCAR 36.0–39.0 (rejilla de portadas), INICIO 20.0 (Seguir viendo: etiqueta 0.2/0.15, "Ep. 7" 0.12/0.39).
+- Clips nuevos: ANADIR 13.6 (botón Añadir a mi lista 0.5/0.703), AMIGOS 119.5 (pestaña Amigos 0.27/0.21), AMIGO_STATS 122.9 (perfil de un amigo: completados 0.50/0.25),
+  MIS_LISTAS 105.5 (Pública 0.74/0.227, Privada 0.74/0.35), ESTADOS 129.45 (Abandonado 0.80/0.514, Completado 0.80/0.39).
+- Ojo: con el FOV estrecho, dos plataformas a ±1,5 no caben ni a 8 de distancia (acércalas); los emojis no salen en las texturas de canvas; el verde fuerte de un PointLight tiñe la piel.
+- OJO con retro: el grano dispara el peso (134–166 MB, GitHub rechaza >100 MB). Tras el render, recodificar: `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -crf 23 -maxrate 7M -bufsize 14M -pix_fmt yuv420p -c:a copy -movflags +faststart out.mp4` (queda en ~16–21 MB).

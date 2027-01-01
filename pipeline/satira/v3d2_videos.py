@@ -185,3 +185,81 @@ VIDEOS = {
           dict(k="preg", q=["¿QUÉ ANIME", "ESPERAS MÁS", "EN 2027?"], sub="DÍMELO"),
           dict(k="fin")]),
 }
+
+# ===================== LOTE 2027-01-01o (tarea del 01/01): ESTILO NUEVO "retro 90s / VHS" (retro=True: grano, colores cálidos, aberración cromática,
+# líneas de barrido, banda de tracking, OSD "PLAY ENE. 01 1997" y cámara lenta tipo paneo de anime antiguo) + se repite el "edit a ritmo" (ritmo=True).
+L3 = "2027-01-01o"
+ANADIR = (13.6, 13.7); AMIGOS = (119.5, 119.6); AMIGO_STATS = (122.9, 123.0); MIS_LISTAS = (105.5, 105.6); LISTA_OBRAS = (108.3, 108.4)
+ESTADOS = (129.45, 129.55); PERFIL = (129.45, 129.55)
+VIDEOS.update({
+ # GANCHO (retro VHS) — habitación de los 90 con tele de tubo y cintas VHS (chico, st5)
+ "anime_90s": dict(file=f"{L3}_anime_90s_chico", voice="st5", music="lofi27", tipo="gancho", retro=True, lines=[
+    ("Los animes *de los noventa*… eran otra cosa.", "Los animes de los noventa… eran otra cosa."),
+    ("*Cintas de vídeo*, la tele de tubo… y *openings* que te sabías de memoria.", "Cintas de vídeo, la tele de tubo… y openings que te sabías de memoria."),
+    ("Y esperar *una semana entera*… al siguiente capítulo.", "Y esperar una semana entera… al siguiente capítulo."),
+    ("En *Manga Tracker* buscas esos clásicos… y los añades *a tu lista* para volver a verlos.", "En Manga Tráquer… buscas esos clásicos… y los añades a tu lista, para volver a verlos."),
+    ("¿Qué anime de los noventa verías otra vez?", "¿Qué anime de los noventa… verías otra vez?"),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "LOS ANIMES", 600, 150, -0.12), ("big", "DE LOS 90", 770, 170, 0.05)]),
+          dict(k="3d", over=[("pill", "CINTAS DE VÍDEO", 1340, "q0.05", YEL), ("pill", "TELE DE TUBO", 1450, "q0.3", YEL), ("pill", "OPENINGS", 1560, "q0.6", RED, WHITE)]),
+          dict(k="3d", over=[("count", "DÍA {}", 1, 7, 1420, 140, "q0.1", "q0.9")]),
+          dict(k="app", clip=ANADIR, mode="still", callouts=[(0.5, 0.703, "AÑADIR A MI LISTA", 0.5)]),
+          dict(k="preg", q=["¿QUÉ ANIME", "DE LOS 90", "VERÍAS OTRA VEZ?"], sub="TE LEO"),
+          dict(k="fin")]),
+
+ # GANCHO (retro VHS) — desván: la cinta del anime abandonado llena de polvo; año nuevo (chica, st4)
+ "retomar_abandonado": dict(file=f"{L3}_retomar_abandonado_chica", voice="st4", music="lofi28", tipo="gancho", retro=True, lines=[
+    ("¿Qué anime *abandonaste*… y vas a retomar *en 2027*?", "¿Qué anime abandonaste… y vas a retomar en dos mil veintisiete?"),
+    ("Lo dejaste en el *capítulo tres*… «ya lo seguiré»… y *pasó un año*.", "Lo dejaste en el capítulo tres… ya lo seguiré… y pasó un año."),
+    ("Año nuevo… y hoy *le quitas el polvo*.", "Año nuevo… y hoy, le quitas el polvo."),
+    ("En *Manga Tracker* tienes tus *abandonados* a la vista… y lo recuperas cuando quieras.", "En Manga Tráquer… tienes tus abandonados a la vista… y lo recuperas cuando quieras."),
+    ("¿Cuál vas a retomar este año? Dímelo.", "¿Cuál vas a retomar este año? Dímelo."),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "¿QUÉ ANIME", 600, 150, -0.12), ("big", "ABANDONASTE?", 770, 130, 0.05)]),
+          dict(k="3d", over=[("pill", "CAP. 3", 1340, "q0.1", YEL), ("pill", "«YA LO SEGUIRÉ»", 1450, "q0.35", WHITE), ("stamp", "1 AÑO DESPUÉS", 1600, "q0.8", RED, 100)]),
+          dict(k="3d", over=[("stamp", "¡2027!", 1460, "q0.7", YEL, 140)]),
+          dict(k="app", clip=ESTADOS, mode="still", callouts=[(0.80, 0.514, "ABANDONADO", 0.35)]),
+          dict(k="preg", q=["¿CUÁL VAS A", "RETOMAR", "EN 2027?"], sub="DÍMELO"),
+          dict(k="fin")]),
+
+ # ANUNCIO (retro VHS) — te piden UNA recomendación y mandas 20 mensajes → listas personalizadas (chica, st0)
+ "lista_recomendar": dict(file=f"{L3}_lista_recomendar_chica", voice="st0", music="lofi29", tipo="anuncio", retro=True, lines=[
+    ("¿Te piden *un anime*… y mandas *veinte mensajes*?", "¿Te piden un anime… y mandas veinte mensajes?"),
+    ("Títulos sueltos, capturas… y al final *no ve ninguno*.", "Títulos sueltos, capturas… y al final, no ve ninguno."),
+    ("En *Manga Tracker* haces *una lista* con todos tus favoritos…", "En Manga Tráquer… haces una lista, con todos tus favoritos…"),
+    ("…*pública* o privada, tú eliges. Tus recomendaciones, *por fin ordenadas*.", "pública, o privada, tú eliges. Tus recomendaciones… por fin ordenadas."),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "¿20 MENSAJES", 600, 140, -0.12), ("big", "POR UN ANIME?", 770, 130, 0.05)]),
+          dict(k="3d", over=[("stamp", "NO VE NINGUNO", 1460, "q0.75", RED, 100)]),
+          dict(k="app", clip=MIS_LISTAS, mode="still", callouts=[(0.35, 0.227, "TU LISTA", 0.35)]),
+          dict(k="app", clip=MIS_LISTAS, mode="still", callouts=[(0.74, 0.227, "PÚBLICA O PRIVADA", 0.05)]),
+          dict(k="fin")]),
+
+ # ANUNCIO (3d a ritmo) — dos amigos discuten quién ha visto más anime → amigos + su perfil (chico, st5)
+ "amigo_perfil": dict(file=f"{L3}_amigo_perfil_chico", voice="st5", music="lofi30", tipo="anuncio", ritmo=True, lines=[
+    ("¿Tu amigo dice que ha visto *más anime* que tú?", "¿Tu amigo dice que ha visto más anime que tú?"),
+    ("Él dice *quinientos*… tú dices *mil*… y nadie *lo demuestra*.", "Él dice quinientos… tú dices mil… y nadie lo demuestra."),
+    ("En *Manga Tracker* añades a *tus amigos*…", "En Manga Tráquer… añades a tus amigos…"),
+    ("…y en su perfil ves lo que ha completado *de verdad*.", "y en su perfil… ves lo que ha completado de verdad."),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "¿HA VISTO", 600, 160, -0.12), ("big", "MÁS QUE TÚ?", 770, 140, 0.05)]),
+          dict(k="3d", over=[("stamp", "¿PRUEBAS?", 1500, "q0.75", RED, 120)]),
+          dict(k="app", clip=AMIGOS, mode="still", callouts=[(0.27, 0.21, "AMIGOS", 0.3)]),
+          dict(k="app", clip=AMIGO_STATS, mode="still", callouts=[(0.50, 0.25, "COMPLETADOS", 0.3)]),
+          dict(k="fin")]),
+
+ # GANCHO (3d a ritmo) — trend "exit" de fin de año: sales de 2026 por la puerta EXIT con tu último anime (chica, st0)
+ "despedida_2026": dict(file=f"{L3}_despedida_2026_chica", voice="st0", music="lofi31", tipo="gancho", ritmo=True, lines=[
+    ("¿Con qué anime *te despediste*… de 2026?", "¿Con qué anime te despediste… de dos mil veintiséis?"),
+    ("El último que viste… *antes de las campanadas*.", "El último que viste… antes de las campanadas."),
+    ("Así se sale del año: *por la puerta grande*.", "Así se sale del año: por la puerta grande."),
+    ("En *Manga Tracker* lo marcas como *completado*… y suma a tus estadísticas.", "En Manga Tráquer… lo marcas como completado… y suma a tus estadísticas."),
+    ("¿Con qué anime cerraste 2026? Dímelo.", "¿Con qué anime cerraste dos mil veintiséis? Dímelo."),
+    FIN],
+  scenes=[dict(k="3d", over=[("big", "TU ANIME", 600, 170, -0.12), ("big", "EXIT 2026", 770, 150, 0.05)]),
+          dict(k="3d", over=[("count", "{}", 10, 0, 1420, 170, "q0.1", "q0.95")]),
+          dict(k="3d", over=[("stamp", "¡ADIÓS 2026!", 1460, "q0.6", YEL, 120)]),
+          dict(k="app", clip=PERFIL, mode="still", callouts=[(0.80, 0.39, "COMPLETADO", 0.35)]),
+          dict(k="preg", q=["¿CON QUÉ ANIME", "CERRASTE 2026?"], sub="DÍMELO"),
+          dict(k="fin")]),
+})

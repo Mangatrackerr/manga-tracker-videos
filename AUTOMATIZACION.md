@@ -190,3 +190,9 @@ Los PDF y las imágenes del capítulo NO se suben al repo (es público y son de 
   Programados 31/12 14:30 (ultimo_segundo, gancho), 18:00 (en_pausa, anuncio) y 21:00 (pasarse_manga, gancho). Cola: 4 anuncios + 4 ganchos.
 - 31/12/2026 (tarea automática): 31/12 ya estaba lleno (ultimo_segundo, en_pausa, pasarse_manga). Cola al empezar: 4 anuncios + 4 ganchos → sin lote. Drive de capítulos 1 vacío.
   Programados 01/01 14:30 (esperas_2027, gancho 3D a ritmo; texto con "¡Feliz 2027!"), 18:00 (antojo_filtros, anuncio 3D) y 21:00 (protagonista_denso, gancho 3D). Cola: 3 anuncios + 2 ganchos → la tarea del 01/01 hará lote.
+- 01/01/2027 (tarea automática): 01/01 ya estaba lleno (esperas_2027, antojo_filtros, protagonista_denso). Programados 02/01 (día par) 14:30 (deseo_genio, gancho; texto con "para 2027"), 18:00 (tres_webs, anuncio) y 21:00 (ficha_terminado, anuncio).
+  Cola tras programar: 1 anuncio + 1 gancho (tras el lote: 4 + 4); Drive de capítulos 1 vacío → lote 2027-01-01o (6 vídeos, renderizados de uno en uno, revisados con Whisper y tira de fotogramas):
+  ESTILO NUEVO "3d retro VHS" (`retro=True` en v3d2.py: `retro_fx` = grano, tonos cálidos, aberración cromática, barrido, banda de tracking, OSD PLAY/ENE. 01 1997; paneos lentos): anime_90s (gancho, st5), retomar_abandonado (gancho, st4), lista_recomendar (anuncio, st0);
+  `real` A RITMO (`lote_2027-01-01o.py`: R_real del 30k + golpe de zoom y cambios de encuadre en los pulsos de lofi32): seguir_viendo (anuncio, Inicio → Seguir viendo, st4);
+  3d a ritmo: amigo_perfil (anuncio, amigos + perfil del amigo, st5), despedida_2026 (gancho, trend "exit", st0). Músicas nuevas lofi27–32.
+  Ojo: "volverías a ver" lo entendía Whisper como "volvería a saber" → "verías otra vez"; los carteles 3D altos (marcador del plató, contador) chocan con los subtítulos de arriba: dejarlos por debajo de y≈1,4 en el plano.
